@@ -1,0 +1,1232 @@
+{
+  "all_passed": true,
+  "gates": [
+    {
+      "gate": "duplicate (uid, season) in fbref_player_seasons",
+      "passed": true,
+      "value": 0,
+      "expected": "0"
+    },
+    {
+      "gate": "duplicate (uid, season) in player_season_master",
+      "passed": true,
+      "value": 0,
+      "expected": "0"
+    },
+    {
+      "gate": "master keeps every canonical player-season",
+      "passed": true,
+      "value": "19741/19741",
+      "expected": "equal"
+    },
+    {
+      "gate": "GK rows in outfield tables",
+      "passed": true,
+      "value": 0,
+      "expected": "0"
+    },
+    {
+      "gate": "outfield uids linked to a TM goalkeeper",
+      "passed": true,
+      "value": 0,
+      "expected": "0"
+    },
+    {
+      "gate": "Torrasi 2017-18 is one complete row",
+      "passed": true,
+      "value": [
+        {
+          "mp": 1,
+          "min": 6,
+          "touches": 12.0
+        }
+      ],
+      "expected": "1 row: 1 MP, 6 min, Opta block kept"
+    },
+    {
+      "gate": "player-seasons with more than 38 league matches + 3 (merged homonyms)",
+      "passed": true,
+      "value": 0,
+      "expected": "0"
+    },
+    {
+      "gate": "the two Vitinhas (both 2000, POR) are separate in 2023-24",
+      "passed": true,
+      "value": [
+        "Paris S-G",
+        "Marseille, Genoa"
+      ],
+      "expected": "2 distinct players"
+    },
+    {
+      "gate": "within-season tm_player_id collisions",
+      "passed": true,
+      "value": 0,
+      "expected": "0"
+    },
+    {
+      "gate": "match rate, regulars, overall",
+      "passed": true,
+      "value": 99.99,
+      "expected": ">= 95.0"
+    },
+    {
+      "gate": "match rate, regulars, worst season",
+      "passed": true,
+      "value": "99.93 (2020-21)",
+      "expected": ">= 95.0"
+    },
+    {
+      "gate": "median |FBref - TM| minutes, regulars",
+      "passed": true,
+      "value": 4.0,
+      "expected": "<= 30"
+    },
+    {
+      "gate": "bridge rows without club agreement and minutes/starts agreement",
+      "passed": true,
+      "value": 0,
+      "expected": "0"
+    },
+    {
+      "gate": "minutes and goals conserved from stints to seasons",
+      "passed": true,
+      "value": "25,776,580 min, 38,879 goals",
+      "expected": "stint totals = season totals"
+    },
+    {
+      "gate": "recomputed rates reproduce FBref (one-club regulars, p99.9 abs. error)",
+      "passed": true,
+      "value": {
+        "cmp_pct": 0.05,
+        "sot_pct": 0.05,
+        "tkl_pct": 0.05,
+        "take_ons_succ_pct": 0.05,
+        "aerial_won_pct": 0.05,
+        "g_per_sh": 0.005,
+        "gls_p90": 0.005,
+        "min_pct": 0.05
+      },
+      "expected": "<= 0.06 (min_pct <= 0.5)"
+    },
+    {
+      "gate": "sca_p90 matches FBref except matches without event data",
+      "passed": true,
+      "value": "99/11268 rows differ",
+      "expected": "<= 1%"
+    },
+    {
+      "gate": "position_counts_json malformed or inconsistent",
+      "passed": true,
+      "value": 0,
+      "expected": "0"
+    },
+    {
+      "gate": "mv_entry_date after season cutoff",
+      "passed": true,
+      "value": 0,
+      "expected": "0"
+    },
+    {
+      "gate": "mv_entry older than 540 days",
+      "passed": true,
+      "value": 0,
+      "expected": "0"
+    },
+    {
+      "gate": "mv_prev_date after prior-year cutoff",
+      "passed": true,
+      "value": 0,
+      "expected": "0"
+    },
+    {
+      "gate": "target_mv_plus1y_date outside (cutoff, cutoff + 1y]",
+      "passed": true,
+      "value": 0,
+      "expected": "0"
+    },
+    {
+      "gate": "target_mv_plus2y_date outside (cutoff + 1y, cutoff + 2y]",
+      "passed": true,
+      "value": 0,
+      "expected": "0"
+    },
+    {
+      "gate": "mv_entry differs from a direct SQL re-derivation",
+      "passed": true,
+      "value": 0,
+      "expected": "0"
+    },
+    {
+      "gate": "no snapshot, contract or current-position columns in master",
+      "passed": true,
+      "value": [],
+      "expected": "[]"
+    },
+    {
+      "gate": "spot check mohamed-salah_1992_egy",
+      "passed": true,
+      "value": "2 seasons",
+      "expected": "joined, valued, minutes within 60, goals within 1"
+    },
+    {
+      "gate": "spot check erling-haaland_2000_nor",
+      "passed": true,
+      "value": "2 seasons",
+      "expected": "joined, valued, minutes within 60, goals within 1"
+    },
+    {
+      "gate": "spot check harry-kane_1993_eng",
+      "passed": true,
+      "value": "2 seasons",
+      "expected": "joined, valued, minutes within 60, goals within 1"
+    },
+    {
+      "gate": "spot check joelinton_1996_bra",
+      "passed": true,
+      "value": "5 seasons",
+      "expected": "joined, valued, minutes within 60, goals within 1"
+    }
+  ],
+  "database_mb": 155.9,
+  "table_rows": {
+    "fbref_stints": 20760,
+    "fbref_player_seasons": 19741,
+    "fbref_tm_bridge": 6631,
+    "fbref_tm_club_map": 149,
+    "tm_players": 50149,
+    "tm_valuations": 656300,
+    "tm_transfers": 175165,
+    "tm_clubs": 796,
+    "tm_competitions": 65,
+    "tm_season_workload": 71247,
+    "tm_season_lineups": 272527,
+    "player_season_master": 19741,
+    "build_log": 26
+  },
+  "kpis": {
+    "season_coverage": [
+      {
+        "season_label": "2017-18",
+        "players": 2366,
+        "multi_club": 122,
+        "match_pct_all": 99.96,
+        "regulars": 1516,
+        "regulars_unmatched": 0,
+        "match_pct_regulars": 100.0,
+        "regulars_no_tm_minutes": 0
+      },
+      {
+        "season_label": "2018-19",
+        "players": 2357,
+        "multi_club": 97,
+        "match_pct_all": 99.96,
+        "regulars": 1483,
+        "regulars_unmatched": 0,
+        "match_pct_regulars": 100.0,
+        "regulars_no_tm_minutes": 0
+      },
+      {
+        "season_label": "2019-20",
+        "players": 2411,
+        "multi_club": 116,
+        "match_pct_all": 99.96,
+        "regulars": 1460,
+        "regulars_unmatched": 0,
+        "match_pct_regulars": 100.0,
+        "regulars_no_tm_minutes": 2
+      },
+      {
+        "season_label": "2020-21",
+        "players": 2499,
+        "multi_club": 113,
+        "match_pct_all": 99.88,
+        "regulars": 1521,
+        "regulars_unmatched": 1,
+        "match_pct_regulars": 99.93,
+        "regulars_no_tm_minutes": 15
+      },
+      {
+        "season_label": "2021-22",
+        "players": 2576,
+        "multi_club": 129,
+        "match_pct_all": 99.88,
+        "regulars": 1511,
+        "regulars_unmatched": 0,
+        "match_pct_regulars": 100.0,
+        "regulars_no_tm_minutes": 8
+      },
+      {
+        "season_label": "2022-23",
+        "players": 2523,
+        "multi_club": 158,
+        "match_pct_all": 99.96,
+        "regulars": 1515,
+        "regulars_unmatched": 0,
+        "match_pct_regulars": 100.0,
+        "regulars_no_tm_minutes": 3
+      },
+      {
+        "season_label": "2023-24",
+        "players": 2509,
+        "multi_club": 140,
+        "match_pct_all": 100.0,
+        "regulars": 1499,
+        "regulars_unmatched": 0,
+        "match_pct_regulars": 100.0,
+        "regulars_no_tm_minutes": 0
+      },
+      {
+        "season_label": "2024-25",
+        "players": 2500,
+        "multi_club": 142,
+        "match_pct_all": 100.0,
+        "regulars": 1458,
+        "regulars_unmatched": 0,
+        "match_pct_regulars": 100.0,
+        "regulars_no_tm_minutes": 0
+      }
+    ],
+    "league_coverage": [
+      {
+        "primary_league": "ENG-Premier League",
+        "regulars": 2451,
+        "match_pct": 100.0,
+        "mv_entry_pct": 99.96,
+        "mv_prev_pct": 99.18,
+        "target_1y_pct": 98.61,
+        "target_2y_pct_to_2023_24": 96.24,
+        "avg_mv_entry_meur": 24.18
+      },
+      {
+        "primary_league": "ESP-La Liga",
+        "regulars": 2536,
+        "match_pct": 100.0,
+        "mv_entry_pct": 99.8,
+        "mv_prev_pct": 99.49,
+        "target_1y_pct": 96.96,
+        "target_2y_pct_to_2023_24": 92.96,
+        "avg_mv_entry_meur": 13.35
+      },
+      {
+        "primary_league": "FRA-Ligue 1",
+        "regulars": 2341,
+        "match_pct": 99.96,
+        "mv_entry_pct": 99.66,
+        "mv_prev_pct": 98.29,
+        "target_1y_pct": 96.92,
+        "target_2y_pct_to_2023_24": 93.12,
+        "avg_mv_entry_meur": 10.04
+      },
+      {
+        "primary_league": "GER-Bundesliga",
+        "regulars": 2117,
+        "match_pct": 100.0,
+        "mv_entry_pct": 99.76,
+        "mv_prev_pct": 99.53,
+        "target_1y_pct": 98.02,
+        "target_2y_pct_to_2023_24": 94.89,
+        "avg_mv_entry_meur": 13.5
+      },
+      {
+        "primary_league": "ITA-Serie A",
+        "regulars": 2518,
+        "match_pct": 100.0,
+        "mv_entry_pct": 99.72,
+        "mv_prev_pct": 99.92,
+        "target_1y_pct": 97.1,
+        "target_2y_pct_to_2023_24": 93.63,
+        "avg_mv_entry_meur": 12.45
+      }
+    ],
+    "match_tier_breakdown": [
+      {
+        "match_tier": 1,
+        "players": 6090,
+        "pct_of_matched": 91.84,
+        "avg_confidence": 0.996,
+        "min_confidence": 0.928,
+        "club_agrees_pct": 100.0,
+        "median_min_diff": 3.0
+      },
+      {
+        "match_tier": 2,
+        "players": 13,
+        "pct_of_matched": 0.2,
+        "avg_confidence": 0.909,
+        "min_confidence": 0.897,
+        "club_agrees_pct": 100.0,
+        "median_min_diff": 3.0
+      },
+      {
+        "match_tier": 3,
+        "players": 419,
+        "pct_of_matched": 6.32,
+        "avg_confidence": 0.959,
+        "min_confidence": 0.886,
+        "club_agrees_pct": 100.0,
+        "median_min_diff": 3.0
+      },
+      {
+        "match_tier": 4,
+        "players": 109,
+        "pct_of_matched": 1.64,
+        "avg_confidence": 0.854,
+        "min_confidence": 0.649,
+        "club_agrees_pct": 100.0,
+        "median_min_diff": 3.0
+      }
+    ],
+    "uefa_workload": [
+      {
+        "primary_league": "ENG-Premier League",
+        "season_label": "2017-18",
+        "regulars": 305,
+        "pct_with_uefa_minutes": 35.1,
+        "ucl_players": 77,
+        "uel_players": 33,
+        "uecl_players": 0,
+        "avg_uefa_min_if_any": 522.0
+      },
+      {
+        "primary_league": "ENG-Premier League",
+        "season_label": "2018-19",
+        "regulars": 298,
+        "pct_with_uefa_minutes": 35.9,
+        "ucl_players": 63,
+        "uel_players": 44,
+        "uecl_players": 0,
+        "avg_uefa_min_if_any": 587.0
+      },
+      {
+        "primary_league": "ENG-Premier League",
+        "season_label": "2019-20",
+        "regulars": 308,
+        "pct_with_uefa_minutes": 36.7,
+        "ucl_players": 68,
+        "uel_players": 46,
+        "uecl_players": 0,
+        "avg_uefa_min_if_any": 510.0
+      },
+      {
+        "primary_league": "ENG-Premier League",
+        "season_label": "2020-21",
+        "regulars": 306,
+        "pct_with_uefa_minutes": 38.6,
+        "ucl_players": 65,
+        "uel_players": 68,
+        "uecl_players": 0,
+        "avg_uefa_min_if_any": 563.0
+      },
+      {
+        "primary_league": "ENG-Premier League",
+        "season_label": "2021-22",
+        "regulars": 313,
+        "pct_with_uefa_minutes": 35.8,
+        "ucl_players": 71,
+        "uel_players": 32,
+        "uecl_players": 10,
+        "avg_uefa_min_if_any": 476.0
+      },
+      {
+        "primary_league": "ENG-Premier League",
+        "season_label": "2022-23",
+        "regulars": 308,
+        "pct_with_uefa_minutes": 38.3,
+        "ucl_players": 74,
+        "uel_players": 35,
+        "uecl_players": 12,
+        "avg_uefa_min_if_any": 432.0
+      },
+      {
+        "primary_league": "ENG-Premier League",
+        "season_label": "2023-24",
+        "regulars": 314,
+        "pct_with_uefa_minutes": 40.8,
+        "ucl_players": 68,
+        "uel_players": 48,
+        "uecl_players": 13,
+        "avg_uefa_min_if_any": 401.0
+      },
+      {
+        "primary_league": "ENG-Premier League",
+        "season_label": "2024-25",
+        "regulars": 295,
+        "pct_with_uefa_minutes": 33.9,
+        "ucl_players": 59,
+        "uel_players": 34,
+        "uecl_players": 9,
+        "avg_uefa_min_if_any": 606.0
+      },
+      {
+        "primary_league": "ESP-La Liga",
+        "season_label": "2017-18",
+        "regulars": 324,
+        "pct_with_uefa_minutes": 36.7,
+        "ucl_players": 66,
+        "uel_players": 71,
+        "uecl_players": 0,
+        "avg_uefa_min_if_any": 566.0
+      },
+      {
+        "primary_league": "ESP-La Liga",
+        "season_label": "2018-19",
+        "regulars": 302,
+        "pct_with_uefa_minutes": 36.8,
+        "ucl_players": 64,
+        "uel_players": 64,
+        "uecl_players": 0,
+        "avg_uefa_min_if_any": 567.0
+      },
+      {
+        "primary_league": "ESP-La Liga",
+        "season_label": "2019-20",
+        "regulars": 311,
+        "pct_with_uefa_minutes": 38.3,
+        "ucl_players": 71,
+        "uel_players": 48,
+        "uecl_players": 0,
+        "avg_uefa_min_if_any": 440.0
+      },
+      {
+        "primary_league": "ESP-La Liga",
+        "season_label": "2020-21",
+        "regulars": 302,
+        "pct_with_uefa_minutes": 33.1,
+        "ucl_players": 54,
+        "uel_players": 46,
+        "uecl_players": 0,
+        "avg_uefa_min_if_any": 522.0
+      },
+      {
+        "primary_league": "ESP-La Liga",
+        "season_label": "2021-22",
+        "regulars": 317,
+        "pct_with_uefa_minutes": 37.5,
+        "ucl_players": 82,
+        "uel_players": 62,
+        "uecl_players": 4,
+        "avg_uefa_min_if_any": 522.0
+      },
+      {
+        "primary_league": "ESP-La Liga",
+        "season_label": "2022-23",
+        "regulars": 330,
+        "pct_with_uefa_minutes": 37.3,
+        "ucl_players": 73,
+        "uel_players": 68,
+        "uecl_players": 16,
+        "avg_uefa_min_if_any": 407.0
+      },
+      {
+        "primary_league": "ESP-La Liga",
+        "season_label": "2023-24",
+        "regulars": 318,
+        "pct_with_uefa_minutes": 42.8,
+        "ucl_players": 87,
+        "uel_players": 33,
+        "uecl_players": 17,
+        "avg_uefa_min_if_any": 395.0
+      },
+      {
+        "primary_league": "ESP-La Liga",
+        "season_label": "2024-25",
+        "regulars": 319,
+        "pct_with_uefa_minutes": 37.0,
+        "ucl_players": 66,
+        "uel_players": 41,
+        "uecl_players": 12,
+        "avg_uefa_min_if_any": 540.0
+      },
+      {
+        "primary_league": "FRA-Ligue 1",
+        "season_label": "2017-18",
+        "regulars": 308,
+        "pct_with_uefa_minutes": 29.2,
+        "ucl_players": 46,
+        "uel_players": 57,
+        "uecl_players": 0,
+        "avg_uefa_min_if_any": 519.0
+      },
+      {
+        "primary_league": "FRA-Ligue 1",
+        "season_label": "2018-19",
+        "regulars": 305,
+        "pct_with_uefa_minutes": 30.8,
+        "ucl_players": 46,
+        "uel_players": 50,
+        "uecl_players": 0,
+        "avg_uefa_min_if_any": 434.0
+      },
+      {
+        "primary_league": "FRA-Ligue 1",
+        "season_label": "2019-20",
+        "regulars": 260,
+        "pct_with_uefa_minutes": 30.4,
+        "ucl_players": 40,
+        "uel_players": 40,
+        "uecl_players": 0,
+        "avg_uefa_min_if_any": 387.0
+      },
+      {
+        "primary_league": "FRA-Ligue 1",
+        "season_label": "2020-21",
+        "regulars": 314,
+        "pct_with_uefa_minutes": 29.3,
+        "ucl_players": 48,
+        "uel_players": 44,
+        "uecl_players": 0,
+        "avg_uefa_min_if_any": 327.0
+      },
+      {
+        "primary_league": "FRA-Ligue 1",
+        "season_label": "2021-22",
+        "regulars": 307,
+        "pct_with_uefa_minutes": 31.6,
+        "ucl_players": 51,
+        "uel_players": 49,
+        "uecl_players": 13,
+        "avg_uefa_min_if_any": 416.0
+      },
+      {
+        "primary_league": "FRA-Ligue 1",
+        "season_label": "2022-23",
+        "regulars": 306,
+        "pct_with_uefa_minutes": 27.5,
+        "ucl_players": 40,
+        "uel_players": 48,
+        "uecl_players": 9,
+        "avg_uefa_min_if_any": 389.0
+      },
+      {
+        "primary_league": "FRA-Ligue 1",
+        "season_label": "2023-24",
+        "regulars": 272,
+        "pct_with_uefa_minutes": 37.5,
+        "ucl_players": 49,
+        "uel_players": 63,
+        "uecl_players": 17,
+        "avg_uefa_min_if_any": 457.0
+      },
+      {
+        "primary_league": "FRA-Ligue 1",
+        "season_label": "2024-25",
+        "regulars": 264,
+        "pct_with_uefa_minutes": 40.9,
+        "ucl_players": 64,
+        "uel_players": 33,
+        "uecl_players": 15,
+        "avg_uefa_min_if_any": 554.0
+      },
+      {
+        "primary_league": "GER-Bundesliga",
+        "season_label": "2017-18",
+        "regulars": 273,
+        "pct_with_uefa_minutes": 39.9,
+        "ucl_players": 66,
+        "uel_players": 87,
+        "uecl_players": 0,
+        "avg_uefa_min_if_any": 423.0
+      },
+      {
+        "primary_league": "GER-Bundesliga",
+        "season_label": "2018-19",
+        "regulars": 266,
+        "pct_with_uefa_minutes": 41.0,
+        "ucl_players": 64,
+        "uel_players": 46,
+        "uecl_players": 0,
+        "avg_uefa_min_if_any": 446.0
+      },
+      {
+        "primary_league": "GER-Bundesliga",
+        "season_label": "2019-20",
+        "regulars": 263,
+        "pct_with_uefa_minutes": 42.2,
+        "ucl_players": 62,
+        "uel_players": 68,
+        "uecl_players": 0,
+        "avg_uefa_min_if_any": 539.0
+      },
+      {
+        "primary_league": "GER-Bundesliga",
+        "season_label": "2020-21",
+        "regulars": 266,
+        "pct_with_uefa_minutes": 40.2,
+        "ucl_players": 61,
+        "uel_players": 47,
+        "uecl_players": 0,
+        "avg_uefa_min_if_any": 397.0
+      },
+      {
+        "primary_league": "GER-Bundesliga",
+        "season_label": "2021-22",
+        "regulars": 255,
+        "pct_with_uefa_minutes": 40.4,
+        "ucl_players": 63,
+        "uel_players": 58,
+        "uecl_players": 13,
+        "avg_uefa_min_if_any": 460.0
+      },
+      {
+        "primary_league": "GER-Bundesliga",
+        "season_label": "2022-23",
+        "regulars": 255,
+        "pct_with_uefa_minutes": 47.5,
+        "ucl_players": 80,
+        "uel_players": 45,
+        "uecl_players": 14,
+        "avg_uefa_min_if_any": 463.0
+      },
+      {
+        "primary_league": "GER-Bundesliga",
+        "season_label": "2023-24",
+        "regulars": 275,
+        "pct_with_uefa_minutes": 38.5,
+        "ucl_players": 64,
+        "uel_players": 30,
+        "uecl_players": 12,
+        "avg_uefa_min_if_any": 490.0
+      },
+      {
+        "primary_league": "GER-Bundesliga",
+        "season_label": "2024-25",
+        "regulars": 259,
+        "pct_with_uefa_minutes": 43.6,
+        "ucl_players": 76,
+        "uel_players": 28,
+        "uecl_players": 13,
+        "avg_uefa_min_if_any": 537.0
+      },
+      {
+        "primary_league": "ITA-Serie A",
+        "season_label": "2017-18",
+        "regulars": 306,
+        "pct_with_uefa_minutes": 31.7,
+        "ucl_players": 47,
+        "uel_players": 62,
+        "uecl_players": 0,
+        "avg_uefa_min_if_any": 543.0
+      },
+      {
+        "primary_league": "ITA-Serie A",
+        "season_label": "2018-19",
+        "regulars": 312,
+        "pct_with_uefa_minutes": 35.6,
+        "ucl_players": 59,
+        "uel_players": 76,
+        "uecl_players": 0,
+        "avg_uefa_min_if_any": 441.0
+      },
+      {
+        "primary_league": "ITA-Serie A",
+        "season_label": "2019-20",
+        "regulars": 316,
+        "pct_with_uefa_minutes": 34.8,
+        "ucl_players": 64,
+        "uel_players": 63,
+        "uecl_players": 0,
+        "avg_uefa_min_if_any": 440.0
+      },
+      {
+        "primary_league": "ITA-Serie A",
+        "season_label": "2020-21",
+        "regulars": 317,
+        "pct_with_uefa_minutes": 37.2,
+        "ucl_players": 67,
+        "uel_players": 51,
+        "uecl_players": 0,
+        "avg_uefa_min_if_any": 422.0
+      },
+      {
+        "primary_league": "ITA-Serie A",
+        "season_label": "2021-22",
+        "regulars": 311,
+        "pct_with_uefa_minutes": 36.7,
+        "ucl_players": 68,
+        "uel_players": 49,
+        "uecl_players": 14,
+        "avg_uefa_min_if_any": 388.0
+      },
+      {
+        "primary_league": "ITA-Serie A",
+        "season_label": "2022-23",
+        "regulars": 313,
+        "pct_with_uefa_minutes": 37.4,
+        "ucl_players": 66,
+        "uel_players": 46,
+        "uecl_players": 21,
+        "avg_uefa_min_if_any": 512.0
+      },
+      {
+        "primary_league": "ITA-Serie A",
+        "season_label": "2023-24",
+        "regulars": 320,
+        "pct_with_uefa_minutes": 38.1,
+        "ucl_players": 66,
+        "uel_players": 51,
+        "uecl_players": 21,
+        "avg_uefa_min_if_any": 459.0
+      },
+      {
+        "primary_league": "ITA-Serie A",
+        "season_label": "2024-25",
+        "regulars": 321,
+        "pct_with_uefa_minutes": 42.1,
+        "ucl_players": 88,
+        "uel_players": 34,
+        "uecl_players": 16,
+        "avg_uefa_min_if_any": 497.0
+      }
+    ],
+    "positional_versatility": [
+      {
+        "season_label": "2017-18",
+        "regulars_with_lineups": 1516,
+        "started_2plus_positions": 1066,
+        "pct_2plus": 70.3,
+        "started_3plus_positions": 590,
+        "pct_3plus": 38.9,
+        "players_with_captaincy": 330
+      },
+      {
+        "season_label": "2018-19",
+        "regulars_with_lineups": 1483,
+        "started_2plus_positions": 1043,
+        "pct_2plus": 70.3,
+        "started_3plus_positions": 555,
+        "pct_3plus": 37.4,
+        "players_with_captaincy": 303
+      },
+      {
+        "season_label": "2019-20",
+        "regulars_with_lineups": 1460,
+        "started_2plus_positions": 1011,
+        "pct_2plus": 69.2,
+        "started_3plus_positions": 534,
+        "pct_3plus": 36.6,
+        "players_with_captaincy": 315
+      },
+      {
+        "season_label": "2020-21",
+        "regulars_with_lineups": 1520,
+        "started_2plus_positions": 1084,
+        "pct_2plus": 71.3,
+        "started_3plus_positions": 621,
+        "pct_3plus": 40.9,
+        "players_with_captaincy": 288
+      },
+      {
+        "season_label": "2021-22",
+        "regulars_with_lineups": 1511,
+        "started_2plus_positions": 1067,
+        "pct_2plus": 70.6,
+        "started_3plus_positions": 614,
+        "pct_3plus": 40.6,
+        "players_with_captaincy": 287
+      },
+      {
+        "season_label": "2022-23",
+        "regulars_with_lineups": 1515,
+        "started_2plus_positions": 1030,
+        "pct_2plus": 68.0,
+        "started_3plus_positions": 605,
+        "pct_3plus": 39.9,
+        "players_with_captaincy": 296
+      },
+      {
+        "season_label": "2023-24",
+        "regulars_with_lineups": 1499,
+        "started_2plus_positions": 1071,
+        "pct_2plus": 71.4,
+        "started_3plus_positions": 583,
+        "pct_3plus": 38.9,
+        "players_with_captaincy": 292
+      },
+      {
+        "season_label": "2024-25",
+        "regulars_with_lineups": 1458,
+        "started_2plus_positions": 1042,
+        "pct_2plus": 71.5,
+        "started_3plus_positions": 589,
+        "pct_3plus": 40.4,
+        "players_with_captaincy": 312
+      }
+    ],
+    "valuation_cutoff_audit": [
+      {
+        "season_label": "2017-18",
+        "season_end_cutoff": "2018-06-30",
+        "mv_entry_rows": 2323,
+        "entry_violations": 0,
+        "prev_violations": 0,
+        "target_1y_rows": 2299,
+        "target_1y_violations": 0,
+        "target_2y_rows": 2251,
+        "target_2y_violations": 0,
+        "max_entry_staleness_days": 513
+      },
+      {
+        "season_label": "2018-19",
+        "season_end_cutoff": "2019-06-30",
+        "mv_entry_rows": 2311,
+        "entry_violations": 0,
+        "prev_violations": 0,
+        "target_1y_rows": 2299,
+        "target_1y_violations": 0,
+        "target_2y_rows": 2268,
+        "target_2y_violations": 0,
+        "max_entry_staleness_days": 396
+      },
+      {
+        "season_label": "2019-20",
+        "season_end_cutoff": "2020-06-30",
+        "mv_entry_rows": 2362,
+        "entry_violations": 0,
+        "prev_violations": 0,
+        "target_1y_rows": 2373,
+        "target_1y_violations": 0,
+        "target_2y_rows": 2334,
+        "target_2y_violations": 0,
+        "max_entry_staleness_days": 393
+      },
+      {
+        "season_label": "2020-21",
+        "season_end_cutoff": "2021-06-30",
+        "mv_entry_rows": 2470,
+        "entry_violations": 0,
+        "prev_violations": 0,
+        "target_1y_rows": 2442,
+        "target_1y_violations": 0,
+        "target_2y_rows": 2407,
+        "target_2y_violations": 0,
+        "max_entry_staleness_days": 448
+      },
+      {
+        "season_label": "2021-22",
+        "season_end_cutoff": "2022-06-30",
+        "mv_entry_rows": 2541,
+        "entry_violations": 0,
+        "prev_violations": 0,
+        "target_1y_rows": 2533,
+        "target_1y_violations": 0,
+        "target_2y_rows": 2226,
+        "target_2y_violations": 0,
+        "max_entry_staleness_days": 469
+      },
+      {
+        "season_label": "2022-23",
+        "season_end_cutoff": "2023-06-30",
+        "mv_entry_rows": 2498,
+        "entry_violations": 0,
+        "prev_violations": 0,
+        "target_1y_rows": 2321,
+        "target_1y_violations": 0,
+        "target_2y_rows": 1925,
+        "target_2y_violations": 0,
+        "max_entry_staleness_days": 388
+      },
+      {
+        "season_label": "2023-24",
+        "season_end_cutoff": "2024-06-30",
+        "mv_entry_rows": 2488,
+        "entry_violations": 0,
+        "prev_violations": 0,
+        "target_1y_rows": 2056,
+        "target_1y_violations": 0,
+        "target_2y_rows": 2040,
+        "target_2y_violations": 0,
+        "max_entry_staleness_days": 381
+      },
+      {
+        "season_label": "2024-25",
+        "season_end_cutoff": "2025-06-30",
+        "mv_entry_rows": 2391,
+        "entry_violations": 0,
+        "prev_violations": 0,
+        "target_1y_rows": 2291,
+        "target_1y_violations": 0,
+        "target_2y_rows": 0,
+        "target_2y_violations": 0,
+        "max_entry_staleness_days": 399
+      }
+    ]
+  },
+  "spot_checks": [
+    {
+      "player": "Mohamed Salah",
+      "season_label": "2023-24",
+      "clubs_played": "Liverpool",
+      "mp": 32,
+      "min": 2534,
+      "gls": 18,
+      "tm_min": 2536.0,
+      "tm_gls": 18.0,
+      "tier": 1.0,
+      "age": 32.04,
+      "mv_entry": 55.0,
+      "mv_entry_date": "2024-05-27",
+      "mv_1y": 50.0,
+      "ucl": 0.0,
+      "pos": "Right Winger",
+      "starts_by_position": "{\"Right Winger\": 33}"
+    },
+    {
+      "player": "Mohamed Salah",
+      "season_label": "2024-25",
+      "clubs_played": "Liverpool",
+      "mp": 38,
+      "min": 3371,
+      "gls": 29,
+      "tm_min": 3380.0,
+      "tm_gls": 29.0,
+      "tier": 1.0,
+      "age": 33.04,
+      "mv_entry": 50.0,
+      "mv_entry_date": "2025-05-30",
+      "mv_1y": 22.0,
+      "ucl": 809.0,
+      "pos": "Right Winger",
+      "starts_by_position": "{\"Right Winger\": 47}"
+    },
+    {
+      "player": "Erling Haaland",
+      "season_label": "2023-24",
+      "clubs_played": "Manchester City",
+      "mp": 31,
+      "min": 2552,
+      "gls": 27,
+      "tm_min": 2558.0,
+      "tm_gls": 27.0,
+      "tier": 1.0,
+      "age": 23.94,
+      "mv_entry": 180.0,
+      "mv_entry_date": "2024-05-27",
+      "mv_1y": 180.0,
+      "ucl": 779.0,
+      "pos": "Centre-Forward",
+      "starts_by_position": "{\"Centre-Forward\": 43}"
+    },
+    {
+      "player": "Erling Haaland",
+      "season_label": "2024-25",
+      "clubs_played": "Manchester City",
+      "mp": 31,
+      "min": 2736,
+      "gls": 22,
+      "tm_min": 2743.0,
+      "tm_gls": 22.0,
+      "tier": 1.0,
+      "age": 24.94,
+      "mv_entry": 180.0,
+      "mv_entry_date": "2025-05-30",
+      "mv_1y": 200.0,
+      "ucl": 771.0,
+      "pos": "Centre-Forward",
+      "starts_by_position": "{\"Centre-Forward\": 44}"
+    },
+    {
+      "player": "Harry Kane",
+      "season_label": "2023-24",
+      "clubs_played": "Bayern Munich",
+      "mp": 32,
+      "min": 2839,
+      "gls": 36,
+      "tm_min": 2843.0,
+      "tm_gls": 36.0,
+      "tier": 1.0,
+      "age": 30.92,
+      "mv_entry": 100.0,
+      "mv_entry_date": "2024-05-29",
+      "mv_1y": 75.0,
+      "ucl": 1065.0,
+      "pos": "Centre-Forward",
+      "starts_by_position": "{\"Centre-Forward\": 44}"
+    },
+    {
+      "player": "Harry Kane",
+      "season_label": "2024-25",
+      "clubs_played": "Bayern Munich",
+      "mp": 31,
+      "min": 2381,
+      "gls": 26,
+      "tm_min": 2391.0,
+      "tm_gls": 26.0,
+      "tier": 1.0,
+      "age": 31.92,
+      "mv_entry": 75.0,
+      "mv_entry_date": "2025-06-05",
+      "mv_1y": 60.0,
+      "ucl": 1119.0,
+      "pos": "Centre-Forward",
+      "starts_by_position": "{\"Centre-Forward\": 45}"
+    },
+    {
+      "player": "Joelinton",
+      "season_label": "2019-20",
+      "clubs_played": "Newcastle Utd",
+      "mp": 38,
+      "min": 2683,
+      "gls": 2,
+      "tm_min": 2698.0,
+      "tm_gls": 2.0,
+      "tier": 1.0,
+      "age": 23.88,
+      "mv_entry": 20.0,
+      "mv_entry_date": "2020-04-08",
+      "mv_1y": 17.0,
+      "ucl": 0.0,
+      "pos": "Centre-Forward",
+      "starts_by_position": "{\"Centre-Forward\": 33, \"Left Winger\": 4}"
+    },
+    {
+      "player": "Joelinton",
+      "season_label": "2020-21",
+      "clubs_played": "Newcastle Utd",
+      "mp": 31,
+      "min": 1983,
+      "gls": 4,
+      "tm_min": 1988.0,
+      "tm_gls": 4.0,
+      "tier": 1.0,
+      "age": 24.88,
+      "mv_entry": 17.0,
+      "mv_entry_date": "2021-06-08",
+      "mv_1y": 20.0,
+      "ucl": 0.0,
+      "pos": "Centre-Forward",
+      "starts_by_position": "{\"Centre-Forward\": 16, \"Left Winger\": 5, \"Right Winger\": 3}"
+    },
+    {
+      "player": "Joelinton",
+      "season_label": "2021-22",
+      "clubs_played": "Newcastle Utd",
+      "mp": 35,
+      "min": 2558,
+      "gls": 4,
+      "tm_min": 2559.0,
+      "tm_gls": 4.0,
+      "tier": 1.0,
+      "age": 25.88,
+      "mv_entry": 20.0,
+      "mv_entry_date": "2022-06-15",
+      "mv_1y": 42.0,
+      "ucl": 0.0,
+      "pos": "Attacking Midfield",
+      "starts_by_position": "{\"Attacking Midfield\": 16, \"Centre-Forward\": 6, \"Left Winger\": 5, \"Central Midfield\": 3, \"Right Winger\": 1}"
+    },
+    {
+      "player": "Joelinton",
+      "season_label": "2022-23",
+      "clubs_played": "Newcastle Utd",
+      "mp": 32,
+      "min": 2661,
+      "gls": 6,
+      "tm_min": 2663.0,
+      "tm_gls": 6.0,
+      "tier": 1.0,
+      "age": 26.87,
+      "mv_entry": 42.0,
+      "mv_entry_date": "2023-06-20",
+      "mv_1y": 40.0,
+      "ucl": 0.0,
+      "pos": "Attacking Midfield",
+      "starts_by_position": "{\"Attacking Midfield\": 11, \"Left Winger\": 11, \"Central Midfield\": 7, \"Defensive Midfield\": 2}"
+    },
+    {
+      "player": "Joelinton",
+      "season_label": "2023-24",
+      "clubs_played": "Newcastle Utd",
+      "mp": 20,
+      "min": 1279,
+      "gls": 2,
+      "tm_min": 1282.0,
+      "tm_gls": 2.0,
+      "tier": 1.0,
+      "age": 27.88,
+      "mv_entry": 40.0,
+      "mv_entry_date": "2024-05-27",
+      "mv_1y": 35.0,
+      "ucl": 335.0,
+      "pos": "Central Midfield",
+      "starts_by_position": "{\"Central Midfield\": 17, \"Left Winger\": 2, \"Centre-Forward\": 1}"
+    }
+  ],
+  "build_log": {
+    "fbref_raw_rows": 22929,
+    "fbref_raw_columns": 178,
+    "fbref_duplicated_keys": [
+      "1718|ITA-Serie A|Milan|Emanuele Torrasi"
+    ],
+    "fbref_duplicate_rows_removed": 511,
+    "fbref_gk_rows_excluded": 1658,
+    "fbref_outfield_stints": 20760,
+    "tm_players_implausible_height_nulled": 13,
+    "tm_valuations_dropped_nonpositive_or_undated": 1,
+    "tm_transfers_future_scheduled": 520,
+    "tm_games_season_label_corrected": {
+      "AFAC": 51,
+      "BRA1": 222,
+      "CDR": 1,
+      "CGB": 153,
+      "COPA": 32,
+      "FIWC": 64,
+      "GRP": 1,
+      "JAP1": 117,
+      "KLUB": 53,
+      "MLS1": 146,
+      "NO1": 113,
+      "RSK1": 58,
+      "SE1": 102,
+      "SFA": 3,
+      "UKRS": 1
+    },
+    "big5_2019_20_games_after_june30_2020": 221,
+    "tm_appearances_raw_rows": 1894350,
+    "tm_uncatalogued_competitions_in_appearances": [
+      "CGB",
+      "KLUB",
+      "POCP",
+      "UKRS"
+    ],
+    "intl_tournament_seasons_covered_by_appearances": [
+      2025
+    ],
+    "tm_lineups_raw_rows": 3179016,
+    "club_map_teams": "149/149",
+    "club_map_min_vote_share": 0.853,
+    "homonym_uids_split": {
+      "vitinha_2000_por": {
+        "487469": [
+          "Wolves",
+          "Paris S-G"
+        ],
+        "586853": [
+          "Marseille",
+          "Genoa"
+        ]
+      }
+    },
+    "fbref_player_seasons": 19741,
+    "fbref_players": 6638,
+    "er_candidate_pairs": 1412171,
+    "er_ambiguous_tier4_rejections": 0,
+    "er_matched_players_by_tier": {
+      "1": 6090,
+      "2": 13,
+      "3": 419,
+      "4": 109
+    },
+    "audit_rows": {
+      "matched_but_no_tm_big5_minutes": 28,
+      "matched_minutes_gap_over_250": 2,
+      "unmatched_900plus": 1,
+      "unmatched_under_900": 9
+    },
+    "age_source_counts": {
+      "tm_date_of_birth": 19723,
+      "fbref_age_shifted": 18
+    },
+    "mv_entry_rejected_as_stale_over_540d": 50
+  }
+}

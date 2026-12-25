@@ -1,0 +1,41 @@
+﻿audit_type,fbref_player_uid,player,season_label,season_start,primary_league,clubs_played,primary_pos,born,nation,mp,min,gls,tm_player_id,tm_player_name,match_tier,match_confidence,big5_minutes,big5_apps,big5_goals,min_diff,best_rejected_tm_id,best_rejected_tm_name,name_sim,birth_diff,club_share,median_min_diff,best_rejected_confidence
+matched_but_no_tm_big5_minutes,frenkie-de-jong_1997_ned,Frenkie de Jong,2020-21,2020,ESP-La Liga,Barcelona,"MF,DF",1997,NED,37,3154,3,326330.0,Frenkie de Jong,1.0,0.9951,,,,,,,,,,,
+matched_but_no_tm_big5_minutes,jordi-alba_1989_esp,Jordi Alba,2020-21,2020,ESP-La Liga,Barcelona,"DF,FW",1989,ESP,35,3025,3,69751.0,Jordi Alba,1.0,0.998,,,,,,,,,,,
+matched_but_no_tm_big5_minutes,daniel-wass_1989_den,Daniel Wass,2020-21,2020,ESP-La Liga,Valencia,"MF,DF",1989,DEN,35,2979,4,63463.0,Daniel Wass,1.0,0.9946,,,,,,,,,,,
+matched_but_no_tm_big5_minutes,karim-benzema_1987_fra,Karim Benzema,2020-21,2020,ESP-La Liga,Real Madrid,FW,1987,FRA,34,2894,23,18922.0,Karim Benzema,1.0,0.9912,,,,,,,,,,,
+matched_but_no_tm_big5_minutes,jose-luis-gaya_1995_esp,José Luis Gayà,2020-21,2020,ESP-La Liga,Valencia,DF,1995,ESP,33,2846,1,221322.0,José Gayà,3.0,0.957,,,,,,,,,,,
+matched_but_no_tm_big5_minutes,conor-gallagher_2000_eng,Conor Gallagher,2021-22,2021,ENG-Premier League,Crystal Palace,MF,2000,ENG,34,2845,8,488362.0,Conor Gallagher,1.0,0.997,,,,,,,,,,,
+matched_but_no_tm_big5_minutes,carlos-soler_1997_esp,Carlos Soler,2020-21,2020,ESP-La Liga,Valencia,MF,1997,ESP,32,2735,11,372246.0,Carlos Soler,1.0,0.9941,,,,,,,,,,,
+matched_but_no_tm_big5_minutes,luka-modric_1985_cro,Luka Modrić,2020-21,2020,ESP-La Liga,Real Madrid,MF,1985,CRO,35,2733,5,27992.0,Luka Modrić,1.0,0.9941,,,,,,,,,,,
+matched_but_no_tm_big5_minutes,marc-oliver-kempf_1995_ger,Marc-Oliver Kempf,2022-23,2022,GER-Bundesliga,Hertha BSC,DF,1995,GER,31,2709,1,160938.0,Marc Oliver Kempf,1.0,0.998,,,,,,,,,,,
+matched_but_no_tm_big5_minutes,nacho-monreal_1986_esp,Nacho Monreal,2019-20,2019,ESP-La Liga,"Real Sociedad, Arsenal",DF,1986,ESP,32,2660,2,43003.0,Nacho Monreal,1.0,0.9995,,,,,,,,,,,
+matched_but_no_tm_big5_minutes,ezgjan-alioski_1992_mkd,Ezgjan Alioski,2020-21,2020,ENG-Premier League,Leeds United,"DF,MF",1992,MKD,36,2461,2,129604.0,Ezgjan Alioski,1.0,0.98,,,,,,,,,,,
+matched_but_no_tm_big5_minutes,joan-jordan_1994_esp,Joan Jordán,2020-21,2020,ESP-La Liga,Sevilla,MF,1994,ESP,35,2406,1,263727.0,Joan Jordán,1.0,0.996,,,,,,,,,,,
+matched_but_no_tm_big5_minutes,toni-kroos_1990_ger,Toni Kroos,2020-21,2020,ESP-La Liga,Real Madrid,MF,1990,GER,28,2117,3,31909.0,Toni Kroos,1.0,0.9941,,,,,,,,,,,
+matched_but_no_tm_big5_minutes,nacho-monreal_1986_esp,Nacho Monreal,2020-21,2020,ESP-La Liga,Real Sociedad,DF,1986,ESP,26,2082,1,43003.0,Nacho Monreal,1.0,0.9995,,,,,,,,,,,
+matched_but_no_tm_big5_minutes,nicolas-pepe_1995_civ,Nicolas Pépé,2019-20,2019,ENG-Premier League,Arsenal,FW,1995,CIV,31,2010,5,343052.0,Nicolas Pépé,1.0,0.9936,,,,,,,,,,,
+matched_but_no_tm_big5_minutes,armando-broja_2001_alb,Armando Broja,2021-22,2021,ENG-Premier League,Southampton,FW,2001,ALB,32,1975,6,571743.0,Armando Broja,1.0,0.9956,,,,,,,,,,,
+matched_but_no_tm_big5_minutes,vinicius-junior_2000_bra,Vinicius Júnior,2020-21,2020,ESP-La Liga,Real Madrid,FW,2000,BRA,35,1969,3,371998.0,Vinicius Junior,1.0,0.9907,,,,,,,,,,,
+matched_but_no_tm_big5_minutes,hans-hateboer_1994_ned,Hans Hateboer,2020-21,2020,ITA-Serie A,Atalanta,DF,1994,NED,22,1762,2,275303.0,Hans Hateboer,1.0,0.997,,,,,,,,,,,
+matched_but_no_tm_big5_minutes,jimmy-giraudon_1992_fra,Jimmy Giraudon,2021-22,2021,FRA-Ligue 1,Troyes,DF,1992,FRA,19,1619,0,213052.0,Jimmy Giraudon,1.0,1.0,,,,,,,,,,,
+matched_but_no_tm_big5_minutes,yunus-musah_2002_usa,Yunus Musah,2020-21,2020,ESP-La Liga,Valencia,MF,2002,USA,32,1530,1,503991.0,Yunus Musah,1.0,0.9907,,,,,,,,,,,
+matched_but_no_tm_big5_minutes,agustin-rogel_1997_uru,Agustín Rogel,2022-23,2022,GER-Bundesliga,Hertha BSC,DF,1997,URU,20,1426,0,456535.0,Agustín Rogel,1.0,1.0,,,,,,,,,,,
+matched_but_no_tm_big5_minutes,rafael-czichos_1990_ger,Rafael Czichos,2021-22,2021,GER-Bundesliga,Köln,DF,1990,GER,17,1402,0,84150.0,Rafael Czichos,1.0,0.9985,,,,,,,,,,,
+matched_but_no_tm_big5_minutes,jemerson_1992_bra,Jemerson,2021-22,2021,FRA-Ligue 1,Metz,DF,1992,BRA,15,1202,0,258254.0,Jemerson,1.0,0.998,,,,,,,,,,,
+matched_but_no_tm_big5_minutes,otavio_1994_bra,Otávio,2021-22,2021,FRA-Ligue 1,Bordeaux,MF,1994,BRA,16,1147,0,312314.0,Otávio,1.0,0.9951,,,,,,,,,,,
+matched_but_no_tm_big5_minutes,adrien-silva_1989_por,Adrien Silva,2021-22,2021,ITA-Serie A,Sampdoria,MF,1989,POR,17,1083,0,56810.0,Adrien Silva,1.0,0.999,,,,,,,,,,,
+matched_but_no_tm_big5_minutes,luka-jovic_1997_srb,Luka Jović,2020-21,2020,GER-Bundesliga,"Eint Frankfurt, Real Madrid",FW,1997,SRB,22,1043,4,257462.0,Luka Jović,1.0,0.9922,,,,,,,,,,,
+matched_but_no_tm_big5_minutes,marton-dardai_2002_hun,Márton Dárdai,2022-23,2022,GER-Bundesliga,Hertha BSC,"DF,MF",2002,HUN,17,947,1,432281.0,Márton Dárdai,1.0,0.9985,,,,,,,,,,,
+matched_but_no_tm_big5_minutes,laurent-koscielny_1985_fra,Laurent Koscielny,2021-22,2021,FRA-Ligue 1,Bordeaux,DF,1985,FRA,11,933,0,76277.0,Laurent Koscielny,1.0,0.999,,,,,,,,,,,
+matched_minutes_gap_over_250,johan-vasquez_1998_mex,Johan Vásquez,2021-22,2021,ITA-Serie A,Genoa,DF,1998,MEX,28,2279,1,532937.0,Johan Vásquez,1.0,0.9965,1302.0,16.0,0.0,977.0,,,,,,,
+matched_minutes_gap_over_250,yan-valery_1999_tun,Yan Valery,2018-19,2018,ENG-Premier League,Southampton,DF,1999,TUN,23,1712,2,406008.0,Yan Valery,1.0,0.9951,1289.0,17.0,2.0,423.0,,,,,,,
+unmatched_900plus,vagner-goncalves_1996_cpv,Vagner Gonçalves,2020-21,2020,FRA-Ligue 1,Metz,"FW,MF",1996,CPV,26,967,4,,,,,,,,,355367.0,Vagner Gonçalves,100.0,0,0.0,,0.6
+unmatched_under_900,larra_1997_esp,Larra,2019-20,2019,ESP-La Liga,Athletic Club,"FW,MF",1997,ESP,10,250,0,,,,,,,,,439465.0,Gaizka Larrazabal,47.61905,0,1.0,6.0,0.7846
+unmatched_under_900,vagner-goncalves_1996_cpv,Vagner Gonçalves,2017-18,2017,FRA-Ligue 1,Saint-Étienne,FW,1996,CPV,4,108,0,,,,,,,,,355367.0,Vagner Gonçalves,100.0,0,0.0,,0.6
+unmatched_under_900,vagner-goncalves_1996_cpv,Vagner Gonçalves,2021-22,2021,FRA-Ligue 1,Metz,FW,1996,CPV,3,86,0,,,,,,,,,355367.0,Vagner Gonçalves,100.0,0,0.0,,0.6
+unmatched_under_900,emmanuel-amankwaa-akurugu_2001_gha,Emmanuel Amankwaa Akurugu,2021-22,2021,ESP-La Liga,Getafe,DF,2001,GHA,3,79,0,,,,,,,,,809639.0,Koffi,7.142857,0,1.0,0.0,0.6286
+unmatched_under_900,emmanuel-amankwaa-akurugu_2001_gha,Emmanuel Amankwaa Akurugu,2020-21,2020,ESP-La Liga,Getafe,DF,2001,GHA,1,45,0,,,,,,,,,809639.0,Koffi,7.142857,0,1.0,0.0,0.6286
+unmatched_under_900,cheikh-faye_1999_sen,Cheikh Faye,2022-23,2022,FRA-Ligue 1,Montpellier,FW,1999,SEN,2,37,0,,,,,,,,,478346.0,Matis Carvalho,32.0,0,1.0,98.0,0.6505
+unmatched_under_900,mircea-tirlea_2000_rou,Mircea Ţîrlea,2021-22,2021,ESP-La Liga,Alavés,DF,2000,ROU,1,15,0,,,,,,,,,319253.0,Alexandru Țîrlea,62.068966,0,1.0,,0.8283
+unmatched_under_900,lauti_2001_uru,Lauti,2020-21,2020,ESP-La Liga,Celta Vigo,MF,2001,URU,1,14,0,,,,,,,,,561745.0,Lautaro de León,44.444443,0,1.0,1.0,0.7768
+unmatched_under_900,paul-wade_2000_fra,Paul Wade,2018-19,2018,FRA-Ligue 1,Nice,MF,2000,FRA,1,8,0,,,,,,,,,644144.0,Jawad Dramé,55.555557,0,1.0,,0.8022
