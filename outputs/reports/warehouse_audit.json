@@ -188,7 +188,7 @@
       "expected": "joined, valued, minutes within 60, goals within 1"
     }
   ],
-  "database_mb": 212.3,
+  "database_mb": 224.2,
   "table_rows": {
     "fbref_stints": 20760,
     "fbref_player_seasons": 19741,
@@ -206,7 +206,9 @@
     "player_season_features_eb": 19741,
     "player_tactical_roles": 19741,
     "player_tactical_twins": 44720,
-    "player_conversion_probs": 19741
+    "player_conversion_probs": 19741,
+    "player_valuation_oof": 19384,
+    "age_curves_summary": 5280
   },
   "kpis": {
     "season_coverage": [

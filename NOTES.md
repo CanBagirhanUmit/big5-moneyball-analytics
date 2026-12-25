@@ -102,3 +102,67 @@ Rebuild with `python -m src.roles_and_conversion`, verify with `python -m src.ch
   - **Misses:** Joelinton CF->DM_CM 0.001, Gvardiol under 0.001, Camavinga 0.02, Valverde DM_CM->AM_W 0.02.
   - **Untestable:** Davies (80 minutes before the switch) and Zinchenko (already a left-back in his first season here).
 - Moves into full-back are the weakest common ones: AM_W->FB AUROC 0.77 (median P 0.04, n=45), CB->FB 0.79 (0.08, n=49). A player's numbers show the job he is given, not what he could do elsewhere.
+
+## Session 3 — Intrinsic Valuation, Age Curves & Moneyball Signals
+Rebuild with `python -m src.valuation_and_age_curves` (~2 min; ~20 s when identical fits are cached in `data/processed/`), verify with `python -m src.check_valuation` (35/35 gates, including the Session 1 and 2 gates). Run it after any Session 1 or 2 rebuild. Numbers are in `outputs/reports/valuation_audit.json` unless marked *exploratory*.
+
+**Leakage design**
+- Training data comes through a SQLite connection that refuses `target_mv_*`, `snapshot_*`, `tm_transfers`, contract fields and `tm_players.position`. The only raw file read is `games.csv` (results up to 30 June, for league tables and UEFA stage).
+- The gate reruns the 2022-23 chain with later seasons deleted and the 2022-23 prices replaced by noise. Fair values do not change.
+- **Session 2 role probabilities are not causal** (geometry fitted on all seasons). PCA and GMM are refitted inside each training window here. Cost: none (RMSE 0.435 both ways).
+- Player workload stays NULL where appearance data is missing, with a `workload_missing` flag. Club-level UEFA stage covers those rows.
+- `big5_seasons_to_date` is capped at 3 because history starts in 2016-17.
+- 2017-2019 rows are cross-fitted by player inside 2017-2019 and flagged `crossfit_diagnostic_2017_2019`. They are not forward predictions.
+
+**Accuracy**, forward folds 2020-21 to 2024-25, 7,478 regulars, log EUR
+
+| Model | RMSE | MAE | R² | Spearman | MdAPE |
+|---|---|---|---|---|---|
+| Baseline (age, position, league, minutes) | 0.883 | 0.721 | 0.448 | 0.650 | 59% |
+| Full Ridge | 0.454 | 0.358 | 0.854 | 0.927 | 29% |
+| LightGBM L2 | 0.435 | 0.343 | 0.866 | 0.928 | 28% |
+| LightGBM P50 | 0.441 | 0.347 | 0.862 | 0.926 | 29% |
+| **P50 + drift correction (stored)** | **0.434** | **0.340** | **0.867** | **0.928** | **28%** |
+| Market-anchored P50 (diagnostic) | 0.325 | 0.248 | 0.925 | 0.961 | 19% |
+
+- LightGBM is only about 4% better than the Full Ridge. The gain over the baseline comes from the features, not the algorithm.
+- **Price inertia:** adding last year's price removes 46% of the remaining squared error. Last year's price alone reaches R² 0.62.
+- **Market level.** Without a season term, fair values are 8% too low on average. The model uses a constant-quality price index, extrapolated from past seasons. Using the last known level instead is equally accurate (0.436).
+- **COVID.** Dropping 2019-20 makes results worse (0.441 vs 0.435); down-weighting or flagging it changes nothing. It stays in.
+- **Training threshold.** `>= 450` and `>= 900` minutes tie at 0.435; all minutes gives 0.443. `>= 900` is used. Players under 900 minutes have their own model (RMSE about 0.72) and are not rated.
+- **Drift correction.** Uncorrected forward values were about 15% too high for ages 29-32 in every season, and too low for teenagers and the Premier League. Deleting each player's own past rows left the bias unchanged, so it is not memorised price history. Recency weights did not fix it either (these three checks are *exploratory*). The correction learns from the errors of earlier folds only.
+- The correction, market level and thresholds were chosen by looking at these same folds, so the accuracy figures are slightly optimistic.
+- **Duan smearing** gives a mean of EUR 15.9m against an actual 15.3m (14.7m without smearing). `fair_value_mid_eur` is a median, `fair_value_mean_eur` a mean; signals use the median.
+
+**Intervals.** Raw P20-P80 quantiles cover 52% instead of 60%. Offsets from earlier folds raise that to 65% (58-69% by season; 2022-23 is lowest, with 27% of prices above P80). Coverage by *actual* price is lopsided by construction: 34% of players above EUR 40m are priced over P80. By *predicted* price it is 60-74%.
+
+**Age curves** (7,029 value and 6,270 performance transitions, 95% bootstrap)
+
+| | Performance peak | Value peak | Value change per year after peak |
+|---|---|---|---|
+| All | 24.0 (23.2-24.9) | 26.6 (26.3-26.9) | -16% |
+| CB | 24.2 | 26.8 | -17% |
+| FB | 23.6 | 26.7 | -17% |
+| DM_CM | 23.6 | 26.5 | -16% |
+| AM_W | 24.1 | 26.7 | -17% |
+| CF | 24.0 | 26.5 | -16% |
+
+- Value peaks about 2.6 years after per-90 performance. Performance is flat from 23 to 26, so its exact peak age is soft.
+- **Survivorship.** From 27 to 34 the cross-section shows a performance loss of 0.16 SD; the same players lose 0.77 SD. For value: -1.31 vs -1.89 log points.
+- Differences between positions are mostly within noise, so position and role curves are shrunk strongly towards the pooled curve. Similar role peaks reflect that shrinkage and are not evidence that roles age alike.
+- The performance index is a price-free composite of same-season z-scores by position. A market-weighted version is steadier from year to year but uses prices, so it could not be compared with the value curve fairly. It peaks at 24.6.
+- Performance transitions need the same position in both seasons. Otherwise wingers relabelled as full-backs appear to improve because the comparison group changes; this first produced a false winger peak at 32 (*exploratory*).
+- Value changes are net of the price index. Removing the COVID transitions leaves the peak at 26.5. The curves for 2017-2021 and 2022-2024 correlate at 0.99, and the largest peak shift is 0.5 years.
+- Requiring 900 minutes in both seasons still hides players who lost their place. Counting anyone with Big 5 minutes the next season moves the value peak to 25.9, so `expected_val_retention_*` is somewhat optimistic.
+
+**Signals**
+- `confidence_score` = 40% EB reliability (touch and pass weights excluded), 40% interval tightness, 20% data completeness. It is cut below 900 minutes and for prices older than 180 days. Median error falls from 0.42 in the lowest band to 0.25 in the highest.
+- SHAP values are LightGBM's built-in exact TreeSHAP (`pred_contrib`), the routine `shap.TreeExplainer` calls for LightGBM; the `shap` package is not installed.
+- `gca` has no Empirical Bayes version in Session 2, so shot-creating actions stand in for it.
+
+**Limits for later sessions**
+- **Fair value means "at this club".** Club and league are the main driver for 43% of `Strong Value` players (this and the next figure are *exploratory*). Gündoğan, Lucas Vázquez and Javi Galán look cheap because the model credits them with an elite club, and a buyer would not acquire that premium. Average bias by club tier is close to zero, so this affects interpretation rather than calibration.
+- 67% of `Strong Value` players from 2020-21 on are at ages where value is expected to fall. Session 4 should compare them with controls of the same age and price.
+- Winter movers mix two clubs: Khusanov is scored mostly on Lens but priced as a Manchester City player.
+- `Sell-High` flags also catch what the data cannot see: agreed transfers (Zubimendi), reputation, leadership (Van Dijk), contracts and injuries.
+- **Session 4 must use the `as_of_*` curves** and the stored `expected_val_retention_*` columns. The `2017-2024` and `2022-2024` curves contain prices up to June 2025, which are backtest outcomes. The stability check has already shown their average shape. For 2017-18 no earlier transition exists, so its retention is not causal.
