@@ -1,10 +1,12 @@
-# Python 3.12. Direct dependencies of src/, pinned to the versions the stored results were built with.
+# Python 3.12. Direct dependencies of src/ and app.py, pinned to the versions the stored results were built with.
 joblib==1.6.0
 lightgbm==4.7.0
 numpy==2.5.5
 pandas==3.1.2
+plotly==7.3.0
 pyreadr==0.5.9
 RapidFuzz==4.0.1
 scikit-learn==1.10.0
 scipy==1.18.1
+streamlit==1.69.0
 threadpoolctl==3.8.0

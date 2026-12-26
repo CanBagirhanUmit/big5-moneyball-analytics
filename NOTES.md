@@ -498,3 +498,25 @@ Rebuild with `python -m src.backtest_and_audit` (~40 s), verify with `python -m 
 - Tested on all regulars, stale prices, arrivals and small samples do raise the error. Injury absence, age and club change do not. Release clauses for García and Zubimendi are general knowledge and not verified here.
 
 **Blind spots:** wages; contract years and clauses (only a 2026 snapshot exists); tournaments (`intl_tournament_minutes` is empty in every row, so a World Cup effect could not be tested); off-ball positions and sprint speed; loans, free transfers and add-ons.
+
+## Session 5 — Scouting Workbench
+Start with `streamlit run app.py`, verify with `python -m src.check_app` (~30 s, 47/47 gates). No table was added or changed: the app opens `football.db` read-only and refuses future prices and snapshot fields, except the 2026 contract date, which is shown as context only. Code: `app.py` and `src/workbench/`. The app listens on `localhost` only (`.streamlit/config.toml`).
+
+**Choices that differ from the plan**
+- The app reads `football.db` directly, not a bundle in `outputs/app_data/` as SPEC.md planned.
+- The value signal is not the raw gap. It is the player's gap minus the mean gap of five peers (age and price, same season and position). There is no signal for goalkeepers, stale prices or under 900 minutes.
+- Twins compare standardized role fits, as requested. This finds a player's own next season among the closest 5% for 47% of outfield players and 28% of goalkeepers (chance 5%). Raw percentiles would reach 72%. The gate thresholds (40% and 20%) were set after seeing these results.
+
+**Does the peer signal hold?** Same 5,840 signals as Session 4, so this is a consistency check and not a fresh test. One-year log growth against the player's own five peers:
+
+| Favoured | Leans value | Neutral | Leans dear | Dear |
+|---|---|---|---|---|
+| +0.098 | +0.080 | -0.007 | -0.045 | -0.077 |
+
+Spearman 0.14; the highest of the shuffled runs is 0.04.
+
+**Limits**
+- **The +0.257 up to age 22 is weaker than it looks.** The interval of the median touches zero, and these players are 0.75 years younger than their peers.
+- **Similarity is style, not quality.** Budimir is the closest cheaper twin of Haaland (97 of 100) with a role fit 19 points lower. The tab shows both.
+- **The winter discount is one rule for two groups.** Injured players alone are undecided (-13%, -46 to 12), and so are prices of EUR 5m or more (-10%, -29 to 2). The app says so next to the estimate.
+- Two goalkeeper regulars also have a stale 2024-25 price, in addition to the 35 outfield players.

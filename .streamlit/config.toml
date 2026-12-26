@@ -1,0 +1,19 @@
+# This machine only. Streamlit would otherwise listen on every network interface.
+[server]
+address = "localhost"
+
+[browser]
+gatherUsageStats = false
+
+# No base is forced: the app follows the viewer's light or dark setting. Chart colours for both are in src/workbench/charts.py.
+[theme.light]
+primaryColor = "#257de0"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f5f5f4"
+textColor = "#191919"
+
+[theme.dark]
+primaryColor = "#338ced"
+backgroundColor = "#191919"
+secondaryBackgroundColor = "#262626"
+textColor = "#efefef"
