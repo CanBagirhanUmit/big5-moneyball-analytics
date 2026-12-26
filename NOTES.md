@@ -10,7 +10,7 @@ Running record of empirical findings, edge cases, and limits observed across ses
 - Excluded `contract_expiration_date` from historical model features because Transfermarkt `players.csv` stores only a July 2026 snapshot.
 
 ## Session 1 — Warehouse & Entity Resolution Audit
-Rebuild with `python -m src.build_warehouse` (~25 s), verify with `python -m src.check_warehouse` (42/42 gates pass; the 14 on injuries, workload and set pieces need `python -m src.player_history` first). Full numbers: `outputs/reports/warehouse_audit.json`; edge cases: `outputs/reports/unmatched_audit.csv`.
+Rebuild with `python -m src.build_warehouse` (~25 s), verify with `python -m src.check_warehouse` (61/61 gates pass; the 14 on injuries, workload and set pieces need `python -m src.player_history` first, the 19 on Understat need `python -m src.understat_shots`). Full numbers: `outputs/reports/warehouse_audit.json`; edge cases: `outputs/reports/unmatched_audit.csv`.
 
 **Scope.** 22,929 raw FBref rows − 511 Torrasi duplicates − 1,658 GK rows = 20,760 outfield stints → 19,741 player-seasons (6,638 players, 11,963 player-seasons with >=900 min, "regulars"). `football.db` is 156 MB. The Torrasi rows were two variants (256 with the Opta block, 256 with it NULL); the complete one is kept.
 
@@ -104,7 +104,7 @@ Rebuild with `python -m src.roles_and_conversion`, verify with `python -m src.ch
 - Moves into full-back are the weakest common ones: AM_W->FB AUROC 0.78 (median P 0.05, n=45), CB->FB 0.78 (0.08, n=49). A player's numbers show the job he is given, not what he could do elsewhere.
 
 ## Session 3 — Intrinsic Valuation, Age Curves & Moneyball Signals
-Rebuild with `python -m src.valuation_and_age_curves` (~2 min; ~20 s when identical fits are cached in `data/processed/`), verify with `python -m src.check_valuation` (43/43 gates, including the Session 1 and 2 gates). Run it after any Session 1 or 2 rebuild. Figures below are for the model with injury and set-piece features (last section). Numbers are in `outputs/reports/valuation_audit.json` unless marked *exploratory*.
+Rebuild with `python -m src.valuation_and_age_curves` (~2 min; ~20 s when identical fits are cached in `data/processed/`), verify with `python -m src.check_valuation` (44/44 gates, including the Session 1 and 2 gates). Run it after any Session 1 or 2 rebuild. Figures below are for the model with injury and set-piece features (last section). Numbers are in `outputs/reports/valuation_audit.json` unless marked *exploratory*.
 
 **Leakage design**
 - Training data comes through a SQLite connection that refuses `target_mv_*`, `snapshot_*`, `tm_transfers`, contract fields and `tm_players.position`. The only raw file read is `games.csv` (results up to 30 June, for league tables and UEFA stage).
@@ -168,7 +168,7 @@ Rebuild with `python -m src.valuation_and_age_curves` (~2 min; ~20 s when identi
 - **Session 4 must use the `as_of_*` curves** and the stored `expected_val_retention_*` columns. The `2017-2024` and `2022-2024` curves contain prices up to June 2025, which are backtest outcomes. The stability check has already shown their average shape. For 2017-18 no earlier transition exists, so its retention is not causal.
 
 ## League-Season Calibration (between Sessions 3 and 4)
-Run order after any rebuild: `roles_and_conversion`, `player_history`, `valuation_and_age_curves`, `league_calibration` (~1 min with cached fits, several minutes without), `history_ablation`, then the checks. Numbers: `outputs/reports/league_calibration_audit.json`.
+Run order after any rebuild: `roles_and_conversion`, `player_history`, `understat_shots`, `valuation_and_age_curves`, `league_calibration` (~1 min with cached fits, several minutes without), `history_ablation`, `understat_ablation`, then the checks. Numbers: `outputs/reports/league_calibration_audit.json`.
 
 **What was added**
 - `league_season_baselines`: minute-weighted mean and SD of 52 EB metrics per season, league and position (240 rows; smallest cell 30 players).
@@ -305,3 +305,49 @@ Build with `python -m src.player_history` (~10 s), test the valuation with `pyth
 - **Injuries raise fair value, they do not lower it.** The old model read few minutes as lack of quality. Players who missed more than 120 days were priced 0.25 log points above their fair value on average; that gap is now 0.14. Their `Sell-High` rate falls from 35% to 27%. The model does not price injury *risk*, so Session 4 should look at that separately.
 - Not only fame (*exploratory*): the number of injury records to date, a proxy for how closely a player is followed, brings about a quarter of the gain, and the injury block still adds the rest on top. The missing-data flag has no effect.
 - 17% of regulars changed tier (gap correlation 0.98).
+
+## Understat Shot Origin: Set Pieces & Aerial Threat (between Sessions 3 and 4)
+Build with `python -m src.understat_shots` (~20 s, needs `pyreadr`), test the valuation with `python -m src.understat_ablation`. Numbers: `outputs/reports/understat_setpiece_audit.json`. Tables: `player_understat_shots` (19,741 rows) and `fbref_understat_bridge` (5,704 links).
+
+**Source and time window.** Five `.rds` files (`worldfootballR_data`, September 2025), 502,406 shots from 2014-15 on.
+- Dropped: 137,072 shots before 2017-18, all 4,284 of 2025-26, and 5,629 from the 221 matches played after 30 June 2020. Kept: 355,421 rows, 1,179 of them own goals, which are not counted as shots.
+- **2019-20 is handled differently from the other sources.** `fbref_stints` and `player_performances` are season totals and still contain the 221 late matches. Shots have dates, so here they are cut.
+- **The minutes are cut too.** Dividing cut shots by full-season minutes would lower 2019-20 rates by about 17% in the Premier League, 15% in La Liga and 26% in Serie A, and not at all in Germany and France. The denominator is `us_minutes` = master minutes less those after 30 June 2020 (Transfermarkt match minutes; club share for 4 players it lacks). In the other seven seasons it equals the master minutes.
+- Seven matches are missing in Understat: Kiel - Bochum (9 February 2025) and six Serie A matches of 25 May 2025. Their minutes stay in the rates, so 12 Serie A clubs are understated by up to 1/38 in 2024-25.
+- The column `h_a` is called `home_away` from 2022-23 on. Own goals are listed under the scorer's own side.
+
+**Identity.** Names propose a link, shot and goal totals in the same club-seasons confirm it. FBref's `Sh` leaves out penalties, so non-penalty shots are compared.
+
+| Tier | Players | Rule |
+|---|---|---|
+| 1 | 5,423 | exact name (FBref or Transfermarkt spelling) and totals agree |
+| 2 | 253 | similar name and totals agree |
+| 3 | 20 | other name, 10+ shots, totals almost identical (Alejandro Gomez = Papu Gómez, 398 = 398) |
+| 4 | 8 | other name, few shots, identical totals |
+
+- 73% of links have identical shot totals over all seasons and 98% identical goals. The summed difference is 0.7% of all shots. All 28 links in tiers 3 and 4 were read by hand.
+- **Understat only lists players who took a shot**, so "no link" is not the same as "unknown". `understat_status`: `matched_shots` 17,471, `matched_zero` 1,226 and `zero_shot_player` 1,030 (0 shots in FBref as well) are real values; `unmatched` 14 is NULL with `understat_data_missing = 1`.
+- Covered: 99.93% of player-seasons, 100% of the 11,963 regulars. With a direct Understat id: 94.7% and 99.97%; among player-seasons with an FBref shot 99.93% and 100%. The 14 unmatched rows are all under 900 minutes. Adu Ares, Larra and Tachi are probably Malcom Adu, Gaizka Larrazabal and Alberto Rodríguez, but the evidence missed the rule and no override was added.
+- 2019-20 totals after 30 June are used to decide who a player is, never as a value.
+
+**Metrics.** Everything is on Understat's scale; FBref xG is never subtracted from it. `us_set_piece_xg` = `FromCorner` + `SetPiece`. Direct free kicks and penalties are separate. xG is a plain sum over shots, so it is higher than on Understat's website for players with several shots in one attack.
+- Shares are shrunk towards the same season and position. The sample size is the *effective* number of shots, (sum xG)^2 / sum xG^2, because one big chance says less than ten small ones. The error in predicting a regular's raw share next season falls from 0.155 to 0.130 for set pieces, 0.157 to 0.123 for corners and 0.169 to 0.138 for headers (6,984 pairs).
+- **Attackers are pulled in strongly** (about 20-115 prior shots), because set-piece dependence differs little between them. Beto has a raw share of 36% and a stored one of 19%. Use the stored share to rank and the xG columns to describe a season.
+- Players without a shot have the position average as share, with `us_share_reliability = 0`.
+- Set pieces give 81% of a centre-back's npxG in 2024-25, 14% of a centre-forward's and 8% of a winger's.
+- Rates per 90 are not shrunk. Filter by minutes before ranking.
+
+**Session 3 ablation: not adopted.** Four features (`us_open_play_xg_p90`, `us_set_piece_xg_share`, `us_headed_xg_p90`, `understat_data_missing`) on top of the stored model, same forward folds, 7,478 regulars. About 5 min without cached fits.
+
+| | Baseline (eb679fc, stored) | + Understat | Shuffled control |
+|---|---|---|---|
+| RMSE | 0.4269 | 0.4261 | 0.4266 |
+| RMSE, mean of 6 refits (SD) | 0.42646 (0.00055) | 0.42624 (0.00034) | 0.42725 (0.00054) |
+| Refit pairs better than baseline | | 61% | 19% |
+| P20-P80 coverage | 65.3% | 64.5% | 64.7% |
+| Largest league bias, mean of 6 refits | 0.063 | 0.060 | 0.063 |
+
+- The rule was fixed before the results: the gain must exceed one refit SD and hold in 90% of refit pairs. The mean is 0.0002 lower, which is 0.4 SD, so this counts as a tie. The player bootstrap agrees (-0.0007, 95% CI -0.0018 to +0.0004).
+- `player_valuation_oof` is unchanged. The features do beat the shuffled control, so they carry some information, but the FBref shooting and heading metrics already hold most of it.
+- `understat_data_missing` is 0 for every regular, so it cannot contribute to this test.
+- The table is kept for Session 4 (does set-piece output last?) and the Session 5 cards.

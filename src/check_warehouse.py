@@ -259,6 +259,99 @@ def check_history(con: sqlite3.Connection, g: Gates) -> None:
     g.add("open play + dead ball = the master table's shot-creating actions", err == 0, err, "0")
 
 
+def check_understat(con: sqlite3.Connection, g: Gates) -> None:
+    """Understat shot layer, recounted from the .rds files without the build's own filters."""
+    names = {r[0] for r in con.execute("SELECT name FROM sqlite_master WHERE type = 'table'")}
+    if not {"fbref_understat_bridge", "player_understat_shots"} <= names:
+        g.add("Understat tables present", False, "missing", "run python -m src.understat_shots")
+        return
+    from src import understat_shots as us
+    from src import valuation_and_age_curves as va
+    reads: set = set()
+    raw, inp = us.read_raw(), us.load_inputs(reads)
+    t = pd.read_sql("SELECT * FROM player_understat_shots", con)
+    bridge = pd.read_sql("SELECT * FROM fbref_understat_bridge", con)
+    kept = pd.read_parquet(us.SHOTS_PARQUET, columns=["id", "season_start", "date"])
+
+    # --- time window
+    seasons = sorted(int(x) for x in t["season_start"].unique())
+    g.add("Understat: only seasons 2017-18 to 2024-25", seasons == list(range(2017, 2025)) and set(kept["season_start"]) == set(seasons), seasons, "2017..2024")
+    new = set(raw.loc[raw["season"].gt(2024) | raw["date"].gt("2025-06-30 99"), "id"].astype(int))
+    n = len(new & set(kept["id"]))
+    g.add("Understat: 2025-26 shots kept", n == 0 and len(new) > 0, f"{n} of {len(new):,} in the files", "0")
+    n = int((kept["date"] > (kept["season_start"] + 1).astype(str) + "-06-30").sum())
+    late = raw[raw["season"].eq(2019) & raw["date"].ge("2020-07-01")]
+    g.add("Understat: shots after 30 June t+1", n == 0 and late["match_id"].nunique() == 221, f"{n} kept; {len(late):,} shots of {late['match_id'].nunique()} COVID matches left out", "0")
+    # Recount every stored total with plain dictionaries from the raw rows inside the window.
+    ids = {int(p): u for p, u in zip(bridge["player_id"], bridge["fbref_player_uid"])}
+    metrics = ["shots", "goals", "npxg", "open_play_xg", "corner_xg", "set_piece_xg", "direct_fk_xg", "headed_shots", "headed_goals", "headed_xg"]
+    q = raw[raw["season"].between(2017, 2024) & raw["result"].ne("OwnGoal") & raw["player_id"].isin(ids)]
+    count: dict[tuple, list[float]] = {}
+    for p, s, day, where, how, res, xg in zip(q["player_id"], q["season"], q["date"], q["situation"], q["shotType"], q["result"], q["xG"]):
+        if day[:10] > f"{int(s) + 1}-06-30":
+            continue
+        head, goal = how == "Head", res == "Goal"
+        c = count.setdefault((ids[int(p)], int(s)), [0.0] * len(metrics))
+        for i, v in enumerate((1, goal, xg * (where != "Penalty"), xg * (where == "OpenPlay"), xg * (where == "FromCorner"),
+                               xg * (where in ("FromCorner", "SetPiece")), xg * (where == "DirectFreekick"), head, head and goal, xg * head)):
+            c[i] += v
+    ok = t["understat_data_missing"].eq(0)
+    stored = t.loc[ok, [f"us_{m}" for m in metrics]].to_numpy(float)
+    fresh = np.array([count.pop(k, [0.0] * len(metrics)) for k in zip(t.loc[ok, "fbref_player_uid"], t.loc[ok, "season_start"])])
+    err = float(np.abs(stored - fresh).max())
+    g.add("Understat: stored totals equal a recount of the raw shots", err < 1e-6, f"max diff {err:.1e}", "0")
+    g.add("Understat: shots of linked players outside their FBref seasons", len(count) == 0, f"{len(count)} player-seasons", "0")
+
+    # --- identity and coverage
+    m = t.merge(pd.read_sql("SELECT fbref_player_uid, season_start, tm_player_id, min AS m_min, sh, gls, pkatt FROM player_season_master", con),
+                on=["fbref_player_uid", "season_start"], how="outer", indicator=True)
+    g.add("Understat: one row per player-season of the master table", len(t) == len(m) and m["_merge"].eq("both").all(), len(t), "equal")
+    dup = int(bridge["player_id"].duplicated().sum() + bridge["fbref_player_uid"].duplicated().sum())
+    g.add("Understat: links are one-to-one", dup == 0, dup, "0")
+    ok, reg, shot = m["understat_data_missing"].eq(0), m["m_min"].ge(900), m["sh"].gt(0)
+    linked = m["understat_player_id"].notna()
+    rate = lambda q: 100 * linked[q].mean()
+    by = {s: rate(reg & shot & m["season_start"].eq(s)) for s in seasons}
+    g.add("Understat: linked player-seasons with FBref shots, all", rate(shot) >= MIN_MATCH_RATE, round(rate(shot), 2), ">= 95.0")
+    g.add("Understat: linked player-seasons with FBref shots, regulars, worst season", min(by.values()) >= MIN_MATCH_RATE, round(min(by.values()), 2), ">= 95.0")
+    # Shot totals decided the links outside tier 1 only as confirmation, so agreement per season is a check on wrong links.
+    full = m["season_start"].ne(2019) & linked & reg
+    d_sh, d_g = (m["us_np_shots"] - m["sh"]).abs()[full], (m["us_goals"] - m["gls"]).abs()[full]
+    d_pk = (m["us_pen_shots"] - m["pkatt"]).abs()[full]
+    g.add("Understat: regulars' shots within 3 of FBref, goals within 1, penalties within 1 (2019-20 left out)",
+          min(d_sh.le(3).mean(), d_g.le(1).mean(), d_pk.le(1).mean()) >= 0.99, f"{d_sh.le(3).mean():.2%}, {d_g.le(1).mean():.2%}, {d_pk.le(1).mean():.2%}", ">= 99%")
+
+    # --- values
+    cols = [c for c in t if c.startswith("us_") and not c.startswith("us_minutes")]
+    M = t[cols].to_numpy(float)
+    gone = t["understat_data_missing"].eq(1).to_numpy()
+    g.add("Understat: NaN or inf on covered rows", np.isfinite(M[~gone]).all() and (M[~gone] >= -1e-9).all(), int((~np.isfinite(M[~gone])).sum()), "0")
+    g.add("Understat: every metric NULL on unmatched rows", np.isnan(M[gone]).all() and gone.any(), f"{gone.sum()} rows, {int((~np.isnan(M[gone])).sum())} values", "0 values")
+    want = ~linked & ~m["sh"].eq(0)
+    zero = m["understat_status"].isin(["matched_zero", "zero_shot_player"])
+    g.add("Understat: missing means FBref shots and no link; a real zero has no Understat shot", (m["understat_data_missing"].eq(1) == want).all()
+          and m.loc[zero, "us_shots"].eq(0).all() and m.loc[m["understat_status"].eq("zero_shot_player"), "sh"].eq(0).all(), m["understat_status"].value_counts().to_dict(), "consistent")
+    x = t[~gone]
+    lo, hi = x[us.SHARES].min().min(), x[us.SHARES].max().max()
+    g.add("Understat: shares between 0 and 1, corner <= set piece", lo >= 0 and hi <= 1 and (x["us_corner_xg_share"] <= x["us_set_piece_xg_share"] + 1e-9).all(), f"{lo:.3f}-{hi:.3f}", "0-1")
+    one = x[x["us_np_shots"].eq(1) & x["min"].lt(900)]
+    raw_one = one["us_set_piece_xg"] / one["us_npxg"]
+    top = float(one.loc[raw_one.eq(1) & one["macro_pos"].isin(["CF", "AM_W"]), "us_set_piece_xg_share"].max())
+    g.add("Understat: an attacker with one shot, from a set piece, has no extreme share", top < 0.5, round(top, 3), "< 0.5 (raw share is 1)")
+    gap = (x["us_open_play_xg"] + x["us_set_piece_xg"] + x["us_direct_fk_xg"] - x["us_npxg"]).abs().max()
+    g.add("Understat: open play + set piece + direct free kick = npxG", gap < 1e-6, f"{gap:.1e}", "0")
+    n90 = x["us_minutes"].clip(lower=1) / 90
+    gap = max(float((x[f"us_{r}_p90"] - x[f"us_{r}"] / n90).abs().max()) for r in us.RATES)
+    same = (x["us_minutes"] + x["us_minutes_after_cutoff"]).eq(x["min"]) & (x["us_minutes_after_cutoff"].eq(0) | x["season_start"].eq(2019))
+    g.add("Understat: per-90 rates use master minutes, less those after 30 June 2020", gap < 1e-9 and same.all(), f"max diff {gap:.1e}, {int((~same).sum())} rows", "0")
+    pct = x[[f"{c}_lg_pos_pct" for c in us.PCT]]
+    g.add("Understat: percentiles between 0 and 100", pct.ge(0).all().all() and pct.le(100).all().all(), f"{pct.min().min():.0f}-{pct.max().max():.0f}", "0-100")
+    bad = sorted(f"{a}.{b}" for a, b in reads if va.is_forbidden(a, b))
+    bad += [f"{t_}.{r[1]}" for t_ in ("fbref_understat_bridge", "player_understat_shots") for r in con.execute(f"PRAGMA table_info({t_})")
+            if r[1].startswith(("target_mv", "snapshot_"))]
+    g.add("Understat: future targets or snapshots read or stored", not bad, bad or f"0 of {len(reads)}", "0")
+
+
 def main() -> int:
     if not DB_PATH.exists():
         print("football.db not found: run python -m src.build_warehouse first")
@@ -276,6 +369,7 @@ def main() -> int:
     gates = Gates()
     run_gates(con, gates)
     check_history(con, gates)
+    check_understat(con, gates)
 
     cols = ("player, season_label, clubs_played, mp, min, gls, big5_minutes AS tm_min, big5_goals AS tm_gls,"
             " match_tier AS tier, age_june30 AS age, ROUND(mv_entry_eur / 1e6, 1) AS mv_entry, mv_entry_date,"

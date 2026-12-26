@@ -19,6 +19,8 @@ import pandas as pd
 from src import history_ablation as ha
 from src import league_calibration as lc
 from src import player_history as ph
+from src import understat_ablation as ua
+from src import understat_shots as us
 from src import valuation_and_age_curves as va
 from src.check_roles import Gates, show
 
@@ -222,6 +224,10 @@ def check_league_calibration(g: Gates, t: pd.DataFrame, audit: dict) -> None:
           list(va.ADOPTED_BLOCKS), adopted)
     a, b, c = (h["seed_replicates"]["mean"][x]["rmse"] for x in (ha.BASE, adopted, ha.SHUFFLED))
     g.add("adopted blocks beat the previous model and the shuffled control (mean of refits)", b < min(a, c), f"{a:.4f} -> {b:.4f}, shuffled {c:.4f}", "lower")
+    u = json.loads(us.AUDIT_JSON.read_text(encoding="utf-8"))["valuation_ablation"]
+    e, base = ua.decide(u["variants"], u["seed_replicates"]), u["variants"][ua.BASE]["overall"]["rmse_log"]
+    g.add("Understat block is in the model only if its ablation adopts it", e["adopted"] == u["decision"]["adopted"] == ("understat" in va.ADOPTED_BLOCKS)
+          and (e["adopted"] or abs(base - m["rmse_log"]) < 1e-6), f"adopted: {e['adopted']}, refit RMSE change {e['rmse_change']:+.5f}", "consistent, baseline = stored model")
     blocks = [f for x in va.ADOPTED_BLOCKS for f in va.HISTORY_BLOCKS[x][2]]
     if "injury" in va.ADOPTED_BLOCKS:
         f = inp["injury"]

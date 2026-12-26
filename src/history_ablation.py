@@ -28,10 +28,10 @@ BIAS_TOLERANCE = 0.002           # worst league bias may not grow by more than t
 COVERAGE = (0.50, 0.70)          # P20-P80 coverage, pooled and in every season
 
 
-def shuffle_blocks(d: pd.DataFrame) -> pd.DataFrame:
+def shuffle_blocks(d: pd.DataFrame, blocks: tuple[str, ...] = ("injury", "set_piece")) -> pd.DataFrame:
     """Permute whole blocks between players of the same season and the same side of the 900-minute line."""
     rng, out = np.random.default_rng(va.SEED), d.copy()
-    for _, _, cols in va.HISTORY_BLOCKS.values():
+    for _, _, cols in (va.HISTORY_BLOCKS[b] for b in blocks):
         for i in d.groupby(["season_start", d["min"].ge(va.REGULAR_MIN)]).indices.values():
             out.loc[d.index[i], cols] = d[cols].to_numpy(float)[rng.permutation(i)]
     return out

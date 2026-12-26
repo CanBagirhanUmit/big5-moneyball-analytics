@@ -251,6 +251,134 @@
       "expected": "0"
     },
     {
+      "gate": "Understat: only seasons 2017-18 to 2024-25",
+      "passed": true,
+      "value": [
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "expected": "2017..2024"
+    },
+    {
+      "gate": "Understat: 2025-26 shots kept",
+      "passed": true,
+      "value": "0 of 4,284 in the files",
+      "expected": "0"
+    },
+    {
+      "gate": "Understat: shots after 30 June t+1",
+      "passed": true,
+      "value": "0 kept; 5,629 shots of 221 COVID matches left out",
+      "expected": "0"
+    },
+    {
+      "gate": "Understat: stored totals equal a recount of the raw shots",
+      "passed": true,
+      "value": "max diff 2.2e-16",
+      "expected": "0"
+    },
+    {
+      "gate": "Understat: shots of linked players outside their FBref seasons",
+      "passed": true,
+      "value": "0 player-seasons",
+      "expected": "0"
+    },
+    {
+      "gate": "Understat: one row per player-season of the master table",
+      "passed": true,
+      "value": 19741,
+      "expected": "equal"
+    },
+    {
+      "gate": "Understat: links are one-to-one",
+      "passed": true,
+      "value": 0,
+      "expected": "0"
+    },
+    {
+      "gate": "Understat: linked player-seasons with FBref shots, all",
+      "passed": true,
+      "value": 99.93,
+      "expected": ">= 95.0"
+    },
+    {
+      "gate": "Understat: linked player-seasons with FBref shots, regulars, worst season",
+      "passed": true,
+      "value": 100.0,
+      "expected": ">= 95.0"
+    },
+    {
+      "gate": "Understat: regulars' shots within 3 of FBref, goals within 1, penalties within 1 (2019-20 left out)",
+      "passed": true,
+      "value": "99.88%, 99.98%, 100.00%",
+      "expected": ">= 99%"
+    },
+    {
+      "gate": "Understat: NaN or inf on covered rows",
+      "passed": true,
+      "value": 0,
+      "expected": "0"
+    },
+    {
+      "gate": "Understat: every metric NULL on unmatched rows",
+      "passed": true,
+      "value": "14 rows, 0 values",
+      "expected": "0 values"
+    },
+    {
+      "gate": "Understat: missing means FBref shots and no link; a real zero has no Understat shot",
+      "passed": true,
+      "value": {
+        "matched_shots": 17471,
+        "matched_zero": 1226,
+        "zero_shot_player": 1030,
+        "unmatched": 14
+      },
+      "expected": "consistent"
+    },
+    {
+      "gate": "Understat: shares between 0 and 1, corner <= set piece",
+      "passed": true,
+      "value": "0.011-0.932",
+      "expected": "0-1"
+    },
+    {
+      "gate": "Understat: an attacker with one shot, from a set piece, has no extreme share",
+      "passed": true,
+      "value": 0.159,
+      "expected": "< 0.5 (raw share is 1)"
+    },
+    {
+      "gate": "Understat: open play + set piece + direct free kick = npxG",
+      "passed": true,
+      "value": "1.1e-16",
+      "expected": "0"
+    },
+    {
+      "gate": "Understat: per-90 rates use master minutes, less those after 30 June 2020",
+      "passed": true,
+      "value": "max diff 0.0e+00, 0 rows",
+      "expected": "0"
+    },
+    {
+      "gate": "Understat: percentiles between 0 and 100",
+      "passed": true,
+      "value": "0-100",
+      "expected": "0-100"
+    },
+    {
+      "gate": "Understat: future targets or snapshots read or stored",
+      "passed": true,
+      "value": "0 of 21",
+      "expected": "0"
+    },
+    {
       "gate": "spot check mohamed-salah_1992_egy",
       "passed": true,
       "value": "2 seasons",
@@ -275,7 +403,7 @@
       "expected": "joined, valued, minutes within 60, goals within 1"
     }
   ],
-  "database_mb": 260.0,
+  "database_mb": 267.4,
   "table_rows": {
     "fbref_stints": 20760,
     "fbref_player_seasons": 19741,
@@ -301,7 +429,9 @@
     "player_season_injuries": 19741,
     "player_career_workload_asof": 19741,
     "player_set_piece_profile": 19741,
-    "league_transfer_translation": 270
+    "league_transfer_translation": 270,
+    "fbref_understat_bridge": 5704,
+    "player_understat_shots": 19741
   },
   "kpis": {
     "season_coverage": [

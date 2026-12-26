@@ -186,13 +186,16 @@ PILLARS: dict[str, list[str]] = {
                            "prev_other_league_90s", "big5_seasons_to_date", "is_big5_rookie",
                            "has_prev_season_stats"] + RELIABILITY,
 }
-# Optional blocks from src/player_history.py, tested in src/history_ablation.py: block -> (table, pillar, features).
+# Optional blocks: block -> (table, pillar, features). "injury" and "set_piece" come from src/player_history.py and are tested in
+# src/history_ablation.py; "understat" comes from src/understat_shots.py and is tested in src/understat_ablation.py.
 HISTORY_BLOCKS = {
     "injury": ("player_season_injuries", "minutes_durability", [
         "inj_days_season", "inj_days_prev_2y", "inj_days_prev_3y", "severe_inj_count_prev_3y", "muscle_inj_days_prev_3y",
         "inj_days_season_vs_season_mean", "inj_days_prev_3y_vs_season_mean", "inj_days_prev_3y_pct_in_season", "injury_data_missing"]),
     "set_piece": ("player_set_piece_profile", "attacking_output", [
-        "open_play_sca_p90", "dead_ball_sca_share", "ck_p90", "fk_shots_p90"])}
+        "open_play_sca_p90", "dead_ball_sca_share", "ck_p90", "fk_shots_p90"]),
+    "understat": ("player_understat_shots", "attacking_output", [
+        "us_open_play_xg_p90", "us_set_piece_xg_share", "us_headed_xg_p90", "understat_data_missing"])}
 ADOPTED_BLOCKS: tuple[str, ...] = ("injury", "set_piece")
 
 

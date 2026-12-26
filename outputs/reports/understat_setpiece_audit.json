@@ -1,0 +1,6158 @@
+{
+ "shots": {
+  "rows_in_files": 502406,
+  "dropped_before_2017_18": 137072,
+  "dropped_2025_26": 4284,
+  "dropped_after_30_june": 5629,
+  "kept": 355421,
+  "own_goal_rows_among_kept": 1179,
+  "latest_date_by_season": {
+   "2017": "2018-05-20",
+   "2018": "2019-05-26",
+   "2019": "2020-06-30",
+   "2020": "2021-05-23",
+   "2021": "2022-05-22",
+   "2022": "2023-06-04",
+   "2023": "2024-06-02",
+   "2024": "2025-05-25"
+  },
+  "shots_by_season": {
+   "2017": 45307,
+   "2018": 47065,
+   "2019": 38142,
+   "2020": 43241,
+   "2021": 45605,
+   "2022": 45684,
+   "2023": 45752,
+   "2024": 43446
+  },
+  "situation_xg_and_shots": {
+   "DirectFreekick": {
+    "size": 13136,
+    "sum": 795.0227819886059
+   },
+   "FromCorner": {
+    "size": 55243,
+    "sum": 4996.739003897645
+   },
+   "OpenPlay": {
+    "size": 259132,
+    "sum": 29167.99463457521
+   },
+   "Penalty": {
+    "size": 4530,
+    "sum": 3425.8076710104942
+   },
+   "SetPiece": {
+    "size": 22201,
+    "sum": 2464.1729370229878
+   }
+  }
+ },
+ "covid_cutoff_2019_20": {
+  "matches_after_30_june": 221,
+  "by_league": {
+   "ES1": 57,
+   "GB1": 66,
+   "IT1": 98
+  },
+  "transfermarkt_matches_after_30_june": 221,
+  "shots_after_30_june": 5629,
+  "rule": "Shots have dates, so 2019-20 is cut at 30 June 2020 and minutes are cut with them. fbref_stints and player_performances hold season totals that cannot be split; they still contain these matches."
+ },
+ "matches_missing_in_understat": {
+  "2024 IT1": {
+   "understat": 374,
+   "transfermarkt": 380
+  },
+  "2024 L1": {
+   "understat": 305,
+   "transfermarkt": 306
+  },
+  "list": [
+   "2025-02-09 Holstein Kiel - Bochum",
+   "2025-05-25 Atalanta - Parma",
+   "2025-05-25 Empoli - Hellas Verona",
+   "2025-05-25 Lazio - Lecce",
+   "2025-05-25 Torino - Roma",
+   "2025-05-25 Udinese - Fiorentina",
+   "2025-05-25 Venezia - Juventus"
+  ]
+ },
+ "club_map": {
+  "clubs": 149,
+  "fbref_clubs": 149,
+  "lowest_vote_share": 0.8588235294117647
+ },
+ "ambiguous_candidates_left_out": {
+  "exact name": 0,
+  "similar name": 0,
+  "shot totals, 10+ shots": 0,
+  "shared name part, same totals": 0,
+  "last two left in the club-season, same totals": 0
+ },
+ "identity": {
+  "links": 5704,
+  "by_method": [
+   {
+    "match_tier": 1,
+    "match_method": "exact name",
+    "players": 5423,
+    "mean_shots": 62.53125576249308,
+    "worst_shots_diff": 9.0
+   },
+   {
+    "match_tier": 2,
+    "match_method": "similar name",
+    "players": 253,
+    "mean_shots": 57.059288537549406,
+    "worst_shots_diff": 6.0
+   },
+   {
+    "match_tier": 3,
+    "match_method": "shot totals, 10+ shots",
+    "players": 20,
+    "mean_shots": 109.6,
+    "worst_shots_diff": 2.0
+   },
+   {
+    "match_tier": 4,
+    "match_method": "last two left in the club-season, same totals",
+    "players": 2,
+    "mean_shots": 2.0,
+    "worst_shots_diff": 0.0
+   },
+   {
+    "match_tier": 4,
+    "match_method": "shared name part, same totals",
+    "players": 6,
+    "mean_shots": 3.3333333333333335,
+    "worst_shots_diff": 0.0
+   }
+  ],
+  "shots_diff_share_of_all": 0.006563431986260361,
+  "links_with_identical_shots": 0.7322931276297335,
+  "links_with_identical_goals": 0.980890603085554,
+  "links_without_exact_name": [
+   {
+    "player_id": 10095,
+    "understat_name": "Abdessamad Ezzalzouli",
+    "fbref_name": "Abde Ezzalzouli",
+    "club_seasons": 5,
+    "us_np_shots": 154,
+    "fbref_shots": 154.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 83.33333587646484,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 11825,
+    "understat_name": "Abderrahmane Rebbach",
+    "fbref_name": "Abde Rebbach",
+    "club_seasons": 2,
+    "us_np_shots": 23,
+    "fbref_shots": 23.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 75.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 9297,
+    "understat_name": "Abdelkabir Abqar",
+    "fbref_name": "Abdel Abqar",
+    "club_seasons": 2,
+    "us_np_shots": 22,
+    "fbref_shots": 22.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 81.48148345947266,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 9637,
+    "understat_name": "Abdel Jalil Zaim Idriss Medioub",
+    "fbref_name": "Abdel Jalil Medioub",
+    "club_seasons": 1,
+    "us_np_shots": 3,
+    "fbref_shots": 3.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 10485,
+    "understat_name": "Guemissongui Ouattara",
+    "fbref_name": "Abdoul Ouattara",
+    "club_seasons": 1,
+    "us_np_shots": 5,
+    "fbref_shots": 5.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 62.60869216918945,
+    "match_tier": 4,
+    "match_method": "shared name part, same totals"
+   },
+   {
+    "player_id": 4799,
+    "understat_name": "Abdoulaye Diaby",
+    "fbref_name": "Abdoulay Diaby",
+    "club_seasons": 1,
+    "us_np_shots": 1,
+    "fbref_shots": 1.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 96.55172729492188,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 9447,
+    "understat_name": "Niakhate Ndiaye",
+    "fbref_name": "Abdoulaye Niakhate Ndiaye",
+    "club_seasons": 1,
+    "us_np_shots": 11,
+    "fbref_shots": 11.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 11763,
+    "understat_name": "Abduqodir Khusanov",
+    "fbref_name": "Abdukodir Khusanov",
+    "club_seasons": 3,
+    "us_np_shots": 11,
+    "fbref_shots": 12.0,
+    "shots_diff": 1.0,
+    "goals_diff": 0,
+    "name_similarity": 94.44444274902344,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 12519,
+    "understat_name": "Aboubacar Ali Abdallah",
+    "fbref_name": "Aboubacar Ali",
+    "club_seasons": 1,
+    "us_np_shots": 4,
+    "fbref_shots": 4.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 11834,
+    "understat_name": "Adrià Alti",
+    "fbref_name": "Adrià Altimira",
+    "club_seasons": 2,
+    "us_np_shots": 8,
+    "fbref_shots": 8.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 83.33333587646484,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 2133,
+    "understat_name": "Adrián",
+    "fbref_name": "Adrián González",
+    "club_seasons": 1,
+    "us_np_shots": 34,
+    "fbref_shots": 34.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 2305,
+    "understat_name": "Adrián",
+    "fbref_name": "Adrián López",
+    "club_seasons": 3,
+    "us_np_shots": 87,
+    "fbref_shots": 88.0,
+    "shots_diff": 1.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 2613,
+    "understat_name": "Aketxe",
+    "fbref_name": "Ager Aketxe",
+    "club_seasons": 1,
+    "us_np_shots": 2,
+    "fbref_shots": 2.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 10995,
+    "understat_name": "Agustín Álvarez Martínez",
+    "fbref_name": "Agustín Álvarez",
+    "club_seasons": 1,
+    "us_np_shots": 14,
+    "fbref_shots": 14.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 1166,
+    "understat_name": "Ahmed Benali",
+    "fbref_name": "Ahmad Benali",
+    "club_seasons": 2,
+    "us_np_shots": 15,
+    "fbref_shots": 15.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 91.66666412353516,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 3391,
+    "understat_name": "Jacques-Alaixys Romao",
+    "fbref_name": "Alaixys Romao",
+    "club_seasons": 2,
+    "us_np_shots": 27,
+    "fbref_shots": 27.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 9805,
+    "understat_name": "Álex Balde",
+    "fbref_name": "Alejandro Balde",
+    "club_seasons": 4,
+    "us_np_shots": 37,
+    "fbref_shots": 37.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 72.0,
+    "match_tier": 3,
+    "match_method": "shot totals, 10+ shots"
+   },
+   {
+    "player_id": 5138,
+    "understat_name": "Alejandro Pozo",
+    "fbref_name": "Alejandro Pozo Pozo",
+    "club_seasons": 4,
+    "us_np_shots": 32,
+    "fbref_shots": 32.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 7845,
+    "understat_name": "Aleksander Sedlar",
+    "fbref_name": "Aleksandar Sedlar",
+    "club_seasons": 3,
+    "us_np_shots": 6,
+    "fbref_shots": 6.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 94.11764526367188,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 9496,
+    "understat_name": "Alejandro Cantero",
+    "fbref_name": "Álex Cantero",
+    "club_seasons": 2,
+    "us_np_shots": 18,
+    "fbref_shots": 18.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 75.86206817626953,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 12168,
+    "understat_name": "Alejandro Jiménez",
+    "fbref_name": "Álex Jiménez",
+    "club_seasons": 1,
+    "us_np_shots": 15,
+    "fbref_shots": 15.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 75.86206817626953,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 5206,
+    "understat_name": "Alejandro Mula",
+    "fbref_name": "Álex Mula",
+    "club_seasons": 1,
+    "us_np_shots": 17,
+    "fbref_shots": 17.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 69.56521606445312,
+    "match_tier": 3,
+    "match_method": "shot totals, 10+ shots"
+   },
+   {
+    "player_id": 9918,
+    "understat_name": "Alex Petxarromán",
+    "fbref_name": "Alex Petxa",
+    "club_seasons": 1,
+    "us_np_shots": 2,
+    "fbref_shots": 2.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 76.92308044433594,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 2521,
+    "understat_name": "Alfonso",
+    "fbref_name": "Alfonso Pedraza",
+    "club_seasons": 8,
+    "us_np_shots": 177,
+    "fbref_shots": 178.0,
+    "shots_diff": 3.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 565,
+    "understat_name": "Nyom",
+    "fbref_name": "Allan Nyom",
+    "club_seasons": 5,
+    "us_np_shots": 41,
+    "fbref_shots": 40.0,
+    "shots_diff": 1.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 13423,
+    "understat_name": "Al Musrati",
+    "fbref_name": "Almoatasem Al Musrati",
+    "club_seasons": 1,
+    "us_np_shots": 11,
+    "fbref_shots": 11.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 10576,
+    "understat_name": "Álvaro Fernández",
+    "fbref_name": "Álvaro Carreras",
+    "club_seasons": 1,
+    "us_np_shots": 7,
+    "fbref_shots": 7.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 64.51612854003906,
+    "match_tier": 4,
+    "match_method": "shared name part, same totals"
+   },
+   {
+    "player_id": 4142,
+    "understat_name": "Álvaro",
+    "fbref_name": "Álvaro Giménez",
+    "club_seasons": 1,
+    "us_np_shots": 5,
+    "fbref_shots": 5.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 13294,
+    "understat_name": "García Pascual",
+    "fbref_name": "Álvaro Pascual",
+    "club_seasons": 1,
+    "us_np_shots": 11,
+    "fbref_shots": 11.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 2519,
+    "understat_name": "Tejero",
+    "fbref_name": "Álvaro Tejero",
+    "club_seasons": 3,
+    "us_np_shots": 25,
+    "fbref_shots": 25.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 8127,
+    "understat_name": "Amad Diallo Traore",
+    "fbref_name": "Amad Diallo",
+    "club_seasons": 5,
+    "us_np_shots": 60,
+    "fbref_shots": 60.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 2532,
+    "understat_name": "Amath Diedhiou",
+    "fbref_name": "Amath",
+    "club_seasons": 6,
+    "us_np_shots": 107,
+    "fbref_shots": 108.0,
+    "shots_diff": 1.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 12030,
+    "understat_name": "Tasos Douvikas",
+    "fbref_name": "Anastasios Douvikas",
+    "club_seasons": 3,
+    "us_np_shots": 57,
+    "fbref_shots": 57.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 84.8484878540039,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 2398,
+    "understat_name": "Iturraspe",
+    "fbref_name": "Ander Iturraspe",
+    "club_seasons": 1,
+    "us_np_shots": 6,
+    "fbref_shots": 6.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 8788,
+    "understat_name": "Anderson-Lenda Lucoqui",
+    "fbref_name": "Anderson Lucoqui",
+    "club_seasons": 2,
+    "us_np_shots": 16,
+    "fbref_shots": 16.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 6434,
+    "understat_name": "Franck Zambo",
+    "fbref_name": "Andre-Frank Zambo Anguissa",
+    "club_seasons": 8,
+    "us_np_shots": 266,
+    "fbref_shots": 266.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 58.82352828979492,
+    "match_tier": 3,
+    "match_method": "shot totals, 10+ shots"
+   },
+   {
+    "player_id": 4904,
+    "understat_name": "Adrián Cubas",
+    "fbref_name": "Andrés Cubas",
+    "club_seasons": 1,
+    "us_np_shots": 11,
+    "fbref_shots": 11.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 75.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 2600,
+    "understat_name": "Fontàs",
+    "fbref_name": "Andreu Fontàs",
+    "club_seasons": 1,
+    "us_np_shots": 1,
+    "fbref_shots": 1.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 6201,
+    "understat_name": "Andrej Galabinov",
+    "fbref_name": "Andrey Galabinov",
+    "club_seasons": 2,
+    "us_np_shots": 39,
+    "fbref_shots": 40.0,
+    "shots_diff": 1.0,
+    "goals_diff": 0,
+    "name_similarity": 93.75,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 13530,
+    "understat_name": "Ange Tia",
+    "fbref_name": "Ange Martial Tia",
+    "club_seasons": 1,
+    "us_np_shots": 4,
+    "fbref_shots": 4.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 2368,
+    "understat_name": "Montoro",
+    "fbref_name": "Ángel Montoro",
+    "club_seasons": 3,
+    "us_np_shots": 49,
+    "fbref_shots": 49.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 4136,
+    "understat_name": "Ángel",
+    "fbref_name": "Ángel Rodríguez",
+    "club_seasons": 6,
+    "us_np_shots": 261,
+    "fbref_shots": 264.0,
+    "shots_diff": 3.0,
+    "goals_diff": 1,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 7967,
+    "understat_name": "Anssumane Fati",
+    "fbref_name": "Ansu Fati",
+    "club_seasons": 7,
+    "us_np_shots": 171,
+    "fbref_shots": 171.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 78.26087188720703,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 2003,
+    "understat_name": "Antonio La Gumina",
+    "fbref_name": "Antonino La Gumina",
+    "club_seasons": 3,
+    "us_np_shots": 40,
+    "fbref_shots": 41.0,
+    "shots_diff": 1.0,
+    "goals_diff": 0,
+    "name_similarity": 97.14286041259766,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 2584,
+    "understat_name": "Raíllo",
+    "fbref_name": "Antonio Raillo",
+    "club_seasons": 5,
+    "us_np_shots": 100,
+    "fbref_shots": 100.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 6918,
+    "understat_name": "Anuar Mohamed",
+    "fbref_name": "Anuar",
+    "club_seasons": 4,
+    "us_np_shots": 25,
+    "fbref_shots": 25.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 2410,
+    "understat_name": "Aduriz",
+    "fbref_name": "Aritz Aduriz",
+    "club_seasons": 3,
+    "us_np_shots": 80,
+    "fbref_shots": 79.0,
+    "shots_diff": 1.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 8056,
+    "understat_name": "Arnaud Kalimuendo Muinga",
+    "fbref_name": "Arnaud Kalimuendo",
+    "club_seasons": 6,
+    "us_np_shots": 263,
+    "fbref_shots": 264.0,
+    "shots_diff": 1.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 8066,
+    "understat_name": "Arnaut Danjuma Groeneveld",
+    "fbref_name": "Arnaut Danjuma",
+    "club_seasons": 7,
+    "us_np_shots": 150,
+    "fbref_shots": 150.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 6942,
+    "understat_name": "Arthur",
+    "fbref_name": "Arthur Melo",
+    "club_seasons": 6,
+    "us_np_shots": 36,
+    "fbref_shots": 36.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 8328,
+    "understat_name": "Azz-Eddine Ounahi",
+    "fbref_name": "Azzedine Ounahi",
+    "club_seasons": 4,
+    "us_np_shots": 68,
+    "fbref_shots": 68.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 96.55172729492188,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 9345,
+    "understat_name": "Ahmadou Bamba Dieng",
+    "fbref_name": "Bamba Dieng",
+    "club_seasons": 6,
+    "us_np_shots": 100,
+    "fbref_shots": 99.0,
+    "shots_diff": 3.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 11552,
+    "understat_name": "Ben Touré",
+    "fbref_name": "Ben Hamed Touré",
+    "club_seasons": 1,
+    "us_np_shots": 2,
+    "fbref_shots": 2.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 6443,
+    "understat_name": "Ben Kone",
+    "fbref_name": "Ben Lhassine Kone",
+    "club_seasons": 1,
+    "us_np_shots": 1,
+    "fbref_shots": 1.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 2397,
+    "understat_name": "Beñat",
+    "fbref_name": "Beñat Etxebarria",
+    "club_seasons": 3,
+    "us_np_shots": 33,
+    "fbref_shots": 33.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 7240,
+    "understat_name": "Benoit Badiashile Mukinayi",
+    "fbref_name": "Benoît Badiashile",
+    "club_seasons": 7,
+    "us_np_shots": 71,
+    "fbref_shots": 71.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 1927,
+    "understat_name": "Berat Gjimshiti",
+    "fbref_name": "Berat Djimsiti",
+    "club_seasons": 8,
+    "us_np_shots": 114,
+    "fbref_shots": 116.0,
+    "shots_diff": 4.0,
+    "goals_diff": 0,
+    "name_similarity": 89.6551742553711,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 1716,
+    "understat_name": "Bernardo",
+    "fbref_name": "Bernardo Espinosa",
+    "club_seasons": 4,
+    "us_np_shots": 73,
+    "fbref_shots": 74.0,
+    "shots_diff": 1.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 6827,
+    "understat_name": "Bobby Reid",
+    "fbref_name": "Bobby De Cordova-Reid",
+    "club_seasons": 5,
+    "us_np_shots": 131,
+    "fbref_shots": 131.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 871,
+    "understat_name": "Bojan",
+    "fbref_name": "Bojan Krkić",
+    "club_seasons": 2,
+    "us_np_shots": 6,
+    "fbref_shots": 6.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 4132,
+    "understat_name": "Borja",
+    "fbref_name": "Borja Fernández",
+    "club_seasons": 1,
+    "us_np_shots": 5,
+    "fbref_shots": 5.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 4070,
+    "understat_name": "Borja",
+    "fbref_name": "Borja García",
+    "club_seasons": 4,
+    "us_np_shots": 105,
+    "fbref_shots": 105.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 2444,
+    "understat_name": "Bruno",
+    "fbref_name": "Bruno González",
+    "club_seasons": 4,
+    "us_np_shots": 17,
+    "fbref_shots": 18.0,
+    "shots_diff": 1.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 2302,
+    "understat_name": "Bruno",
+    "fbref_name": "Bruno Soriano",
+    "club_seasons": 1,
+    "us_np_shots": 1,
+    "fbref_shots": 1.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 7338,
+    "understat_name": "Bryan Gil Salvatierra",
+    "fbref_name": "Bryan Gil",
+    "club_seasons": 9,
+    "us_np_shots": 124,
+    "fbref_shots": 125.0,
+    "shots_diff": 1.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 2283,
+    "understat_name": "Planas",
+    "fbref_name": "Carles Planas",
+    "club_seasons": 2,
+    "us_np_shots": 2,
+    "fbref_shots": 2.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 2191,
+    "understat_name": "Vigaray",
+    "fbref_name": "Carlos Vigaray",
+    "club_seasons": 2,
+    "us_np_shots": 5,
+    "fbref_shots": 5.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 7316,
+    "understat_name": "Charles Nathan Abi",
+    "fbref_name": "Charles Abi",
+    "club_seasons": 3,
+    "us_np_shots": 25,
+    "fbref_shots": 25.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 2147,
+    "understat_name": "Charly Musonda",
+    "fbref_name": "Charly Musonda Jr.",
+    "club_seasons": 1,
+    "us_np_shots": 2,
+    "fbref_shots": 2.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 92.85713958740234,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 11135,
+    "understat_name": "Cheick Keita",
+    "fbref_name": "Check Keita",
+    "club_seasons": 1,
+    "us_np_shots": 3,
+    "fbref_shots": 3.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 95.65217590332031,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 8666,
+    "understat_name": "Cheick Oumar Doucoure",
+    "fbref_name": "Cheick Doucouré",
+    "club_seasons": 5,
+    "us_np_shots": 115,
+    "fbref_shots": 115.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 8686,
+    "understat_name": "Cheick Tidiane Sabaly",
+    "fbref_name": "Cheikh Tidiane Sabaly",
+    "club_seasons": 3,
+    "us_np_shots": 24,
+    "fbref_shots": 24.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 95.23809814453125,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 13466,
+    "understat_name": "Chido Obi-Martin",
+    "fbref_name": "Chidozie Obi-Martin",
+    "club_seasons": 1,
+    "us_np_shots": 5,
+    "fbref_shots": 5.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 91.42857360839844,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 2342,
+    "understat_name": "Gonzalo Castro",
+    "fbref_name": "Chory Castro",
+    "club_seasons": 1,
+    "us_np_shots": 31,
+    "fbref_shots": 31.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 61.53845977783203,
+    "match_tier": 3,
+    "match_method": "shot totals, 10+ shots"
+   },
+   {
+    "player_id": 11131,
+    "understat_name": "Christian Mawissa Elebi",
+    "fbref_name": "Christian Mawissa",
+    "club_seasons": 2,
+    "us_np_shots": 6,
+    "fbref_shots": 6.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 2350,
+    "understat_name": "Cifuentes",
+    "fbref_name": "Cifu",
+    "club_seasons": 1,
+    "us_np_shots": 3,
+    "fbref_shots": 3.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 7830,
+    "understat_name": "Cristian Benavente Bristol",
+    "fbref_name": "Cristian Benavente",
+    "club_seasons": 1,
+    "us_np_shots": 4,
+    "fbref_shots": 4.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 7173,
+    "understat_name": "Cristian",
+    "fbref_name": "Cristian López",
+    "club_seasons": 1,
+    "us_np_shots": 11,
+    "fbref_shots": 11.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 6954,
+    "understat_name": "Juan Camilo Hernández",
+    "fbref_name": "Cucho",
+    "club_seasons": 5,
+    "us_np_shots": 227,
+    "fbref_shots": 228.0,
+    "shots_diff": 1.0,
+    "goals_diff": 0,
+    "name_similarity": 72.7272720336914,
+    "match_tier": 3,
+    "match_method": "shot totals, 10+ shots"
+   },
+   {
+    "player_id": 7983,
+    "understat_name": "Daniel N'Lundulu",
+    "fbref_name": "Dan Nlundulu",
+    "club_seasons": 1,
+    "us_np_shots": 1,
+    "fbref_shots": 1.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 88.88888549804688,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 7022,
+    "understat_name": "Daniel Ojeda",
+    "fbref_name": "Dani Ojeda",
+    "club_seasons": 1,
+    "us_np_shots": 2,
+    "fbref_shots": 2.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.90908813476562,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 5199,
+    "understat_name": "Raba",
+    "fbref_name": "Dani Raba",
+    "club_seasons": 4,
+    "us_np_shots": 66,
+    "fbref_shots": 65.0,
+    "shots_diff": 1.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 2387,
+    "understat_name": "Danilo",
+    "fbref_name": "Danilo Barbosa",
+    "club_seasons": 3,
+    "us_np_shots": 29,
+    "fbref_shots": 29.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 752,
+    "understat_name": "Daniel Drinkwater",
+    "fbref_name": "Danny Drinkwater",
+    "club_seasons": 2,
+    "us_np_shots": 8,
+    "fbref_shots": 8.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 84.8484878540039,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 10844,
+    "understat_name": "Darline Yongwa",
+    "fbref_name": "Darlin Yongwa",
+    "club_seasons": 2,
+    "us_np_shots": 24,
+    "fbref_shots": 24.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 96.29629516601562,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 8759,
+    "understat_name": "David Pereira Da Costa",
+    "fbref_name": "David Costa",
+    "club_seasons": 5,
+    "us_np_shots": 92,
+    "fbref_shots": 92.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 2085,
+    "understat_name": "Lombán",
+    "fbref_name": "David Lombán",
+    "club_seasons": 1,
+    "us_np_shots": 4,
+    "fbref_shots": 4.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 3978,
+    "understat_name": "Marco Faraoni",
+    "fbref_name": "Davide Faraoni",
+    "club_seasons": 8,
+    "us_np_shots": 148,
+    "fbref_shots": 150.0,
+    "shots_diff": 2.0,
+    "goals_diff": 0,
+    "name_similarity": 66.66666412353516,
+    "match_tier": 3,
+    "match_method": "shot totals, 10+ shots"
+   },
+   {
+    "player_id": 5243,
+    "understat_name": "Dayotchanculle Upamecano",
+    "fbref_name": "Dayot Upamecano",
+    "club_seasons": 8,
+    "us_np_shots": 89,
+    "fbref_shots": 89.0,
+    "shots_diff": 2.0,
+    "goals_diff": 0,
+    "name_similarity": 76.92308044433594,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 8831,
+    "understat_name": "Iyenoma Destiny Udogie",
+    "fbref_name": "Destiny Udogie",
+    "club_seasons": 5,
+    "us_np_shots": 69,
+    "fbref_shots": 69.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 5978,
+    "understat_name": "Dmitri Lienard",
+    "fbref_name": "Dimitri Liénard",
+    "club_seasons": 6,
+    "us_np_shots": 171,
+    "fbref_shots": 171.0,
+    "shots_diff": 2.0,
+    "goals_diff": 0,
+    "name_similarity": 96.55172729492188,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 6151,
+    "understat_name": "Djené Dakonam",
+    "fbref_name": "Djené",
+    "club_seasons": 8,
+    "us_np_shots": 56,
+    "fbref_shots": 55.0,
+    "shots_diff": 1.0,
+    "goals_diff": 0,
+    "name_similarity": 100.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 7292,
+    "understat_name": "Thody Elie Youan",
+    "fbref_name": "Elie Youan",
+    "club_seasons": 1,
+    "us_np_shots": 3,
+    "fbref_shots": 3.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 10771,
+    "understat_name": "Ben Seghir",
+    "fbref_name": "Eliesse Ben Seghir",
+    "club_seasons": 3,
+    "us_np_shots": 95,
+    "fbref_shots": 93.0,
+    "shots_diff": 2.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 9182,
+    "understat_name": "Sepe Elye Wahi",
+    "fbref_name": "Elye Wahi",
+    "club_seasons": 6,
+    "us_np_shots": 201,
+    "fbref_shots": 201.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 11793,
+    "understat_name": "Andy Logbo",
+    "fbref_name": "Elysée Logbo",
+    "club_seasons": 2,
+    "us_np_shots": 5,
+    "fbref_shots": 5.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 63.6363639831543,
+    "match_tier": 4,
+    "match_method": "shared name part, same totals"
+   },
+   {
+    "player_id": 5063,
+    "understat_name": "Saborit",
+    "fbref_name": "Enric Saborit",
+    "club_seasons": 1,
+    "us_np_shots": 6,
+    "fbref_shots": 6.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 10375,
+    "understat_name": "Enzo Tchato Mbiayi",
+    "fbref_name": "Enzo Tchato",
+    "club_seasons": 3,
+    "us_np_shots": 13,
+    "fbref_shots": 13.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 9201,
+    "understat_name": "Eren Sami Dinkci",
+    "fbref_name": "Eren Dinkçi",
+    "club_seasons": 4,
+    "us_np_shots": 72,
+    "fbref_shots": 72.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 11796,
+    "understat_name": "Étienne Youté",
+    "fbref_name": "Etienne Youte Kinkoue",
+    "club_seasons": 2,
+    "us_np_shots": 20,
+    "fbref_shots": 20.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 7726,
+    "understat_name": "Ezri Konsa Ngoyo",
+    "fbref_name": "Ezri Konsa",
+    "club_seasons": 6,
+    "us_np_shots": 85,
+    "fbref_shots": 86.0,
+    "shots_diff": 1.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 2447,
+    "understat_name": "Fabián",
+    "fbref_name": "Fabián Ruiz Peña",
+    "club_seasons": 8,
+    "us_np_shots": 332,
+    "fbref_shots": 333.0,
+    "shots_diff": 1.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 13200,
+    "understat_name": "Fernando López",
+    "fbref_name": "Fer López",
+    "club_seasons": 1,
+    "us_np_shots": 20,
+    "fbref_shots": 20.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 78.26087188720703,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 5803,
+    "understat_name": "Fode Toure",
+    "fbref_name": "Fodé Ballo-Touré",
+    "club_seasons": 7,
+    "us_np_shots": 25,
+    "fbref_shots": 25.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 6166,
+    "understat_name": "Francis",
+    "fbref_name": "Francis Guerrero",
+    "club_seasons": 2,
+    "us_np_shots": 14,
+    "fbref_shots": 14.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 8934,
+    "understat_name": "Trincão",
+    "fbref_name": "Francisco Trincão",
+    "club_seasons": 2,
+    "us_np_shots": 55,
+    "fbref_shots": 55.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 9057,
+    "understat_name": "Franco Ezequiel Carboni",
+    "fbref_name": "Franco Carboni",
+    "club_seasons": 2,
+    "us_np_shots": 2,
+    "fbref_shots": 2.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 493,
+    "understat_name": "Gabriel",
+    "fbref_name": "Gabriel Paulista",
+    "club_seasons": 8,
+    "us_np_shots": 77,
+    "fbref_shots": 78.0,
+    "shots_diff": 1.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 1354,
+    "understat_name": "Gianmarco Ferrari",
+    "fbref_name": "Gian Marco Ferrari",
+    "club_seasons": 7,
+    "us_np_shots": 118,
+    "fbref_shots": 118.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 100.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 2404,
+    "understat_name": "Elustondo",
+    "fbref_name": "Gorka Elustondo",
+    "club_seasons": 1,
+    "us_np_shots": 2,
+    "fbref_shots": 2.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 2419,
+    "understat_name": "Cabral",
+    "fbref_name": "Gustavo Cabral",
+    "club_seasons": 2,
+    "us_np_shots": 27,
+    "fbref_shots": 27.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 5686,
+    "understat_name": "Digbo Maiga",
+    "fbref_name": "Habib Maïga",
+    "club_seasons": 5,
+    "us_np_shots": 74,
+    "fbref_shots": 74.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 72.7272720336914,
+    "match_tier": 3,
+    "match_method": "shot totals, 10+ shots"
+   },
+   {
+    "player_id": 11757,
+    "understat_name": "Hákon Haraldsson",
+    "fbref_name": "Hákon Arnar Haraldsson",
+    "club_seasons": 2,
+    "us_np_shots": 47,
+    "fbref_shots": 47.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 8050,
+    "understat_name": "Hichem Boudaoui",
+    "fbref_name": "Hicham Boudaoui",
+    "club_seasons": 6,
+    "us_np_shots": 124,
+    "fbref_shots": 125.0,
+    "shots_diff": 1.0,
+    "goals_diff": 1,
+    "name_similarity": 93.33333587646484,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 13016,
+    "understat_name": "Hong Hyun-Seok",
+    "fbref_name": "Hong Hyunseok",
+    "club_seasons": 1,
+    "us_np_shots": 5,
+    "fbref_shots": 5.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 100.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 9293,
+    "understat_name": "Hugo Novoa Ramos",
+    "fbref_name": "Hugo Novoa",
+    "club_seasons": 3,
+    "us_np_shots": 6,
+    "fbref_shots": 6.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 8723,
+    "understat_name": "Ian Poveda-Ocampo",
+    "fbref_name": "Ian Poveda",
+    "club_seasons": 1,
+    "us_np_shots": 5,
+    "fbref_shots": 5.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 10985,
+    "understat_name": "Sulemana",
+    "fbref_name": "Ibrahim Sulemana",
+    "club_seasons": 3,
+    "us_np_shots": 26,
+    "fbref_shots": 27.0,
+    "shots_diff": 1.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 2401,
+    "understat_name": "Muniain",
+    "fbref_name": "Iker Muniain",
+    "club_seasons": 7,
+    "us_np_shots": 171,
+    "fbref_shots": 171.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 3712,
+    "understat_name": "Isaac Thelin",
+    "fbref_name": "Isaac Kiese Thelin",
+    "club_seasons": 1,
+    "us_np_shots": 5,
+    "fbref_shots": 5.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 4481,
+    "understat_name": "Isaiah Brown",
+    "fbref_name": "Izzy Brown",
+    "club_seasons": 1,
+    "us_np_shots": 1,
+    "fbref_shots": 1.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 63.6363639831543,
+    "match_tier": 4,
+    "match_method": "shared name part, same totals"
+   },
+   {
+    "player_id": 8795,
+    "understat_name": "Jacob Laursen",
+    "fbref_name": "Jacob Barrett Laursen",
+    "club_seasons": 2,
+    "us_np_shots": 10,
+    "fbref_shots": 10.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 9748,
+    "understat_name": "Jacob Sørensen",
+    "fbref_name": "Jakob Sørensen",
+    "club_seasons": 1,
+    "us_np_shots": 5,
+    "fbref_shots": 5.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 92.85713958740234,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 5770,
+    "understat_name": "James Edward Lea Siliki",
+    "fbref_name": "James Lea Siliki",
+    "club_seasons": 4,
+    "us_np_shots": 76,
+    "fbref_shots": 76.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 10542,
+    "understat_name": "Jamie Bynoe-Gittens",
+    "fbref_name": "Jamie Gittens",
+    "club_seasons": 4,
+    "us_np_shots": 119,
+    "fbref_shots": 120.0,
+    "shots_diff": 1.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 8413,
+    "understat_name": "Javier López",
+    "fbref_name": "Javi López",
+    "club_seasons": 3,
+    "us_np_shots": 24,
+    "fbref_shots": 24.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.90908813476562,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 12180,
+    "understat_name": "Javier Rodríguez",
+    "fbref_name": "Javi Rodríguez",
+    "club_seasons": 1,
+    "us_np_shots": 12,
+    "fbref_shots": 12.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 93.33333587646484,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 2409,
+    "understat_name": "Eraso",
+    "fbref_name": "Javier Eraso",
+    "club_seasons": 3,
+    "us_np_shots": 45,
+    "fbref_shots": 44.0,
+    "shots_diff": 1.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 10830,
+    "understat_name": "Jean Négoce",
+    "fbref_name": "Jean Mattéo Bahoya",
+    "club_seasons": 2,
+    "us_np_shots": 14,
+    "fbref_shots": 14.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 48.27586364746094,
+    "match_tier": 3,
+    "match_method": "shot totals, 10+ shots"
+   },
+   {
+    "player_id": 8690,
+    "understat_name": "Jean-Phillipe Krasso",
+    "fbref_name": "Jean-Philippe Krasso",
+    "club_seasons": 2,
+    "us_np_shots": 16,
+    "fbref_shots": 16.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 95.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 10766,
+    "understat_name": "Joe Ayodele-Aribo",
+    "fbref_name": "Joe Aribo",
+    "club_seasons": 2,
+    "us_np_shots": 31,
+    "fbref_shots": 31.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 987,
+    "understat_name": "Joseph Gomez",
+    "fbref_name": "Joe Gomez",
+    "club_seasons": 7,
+    "us_np_shots": 41,
+    "fbref_shots": 40.0,
+    "shots_diff": 1.0,
+    "goals_diff": 0,
+    "name_similarity": 85.71428680419922,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 9170,
+    "understat_name": "John Finn",
+    "fbref_name": "John Joe",
+    "club_seasons": 3,
+    "us_np_shots": 12,
+    "fbref_shots": 12.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 59.999996185302734,
+    "match_tier": 3,
+    "match_method": "shot totals, 10+ shots"
+   },
+   {
+    "player_id": 11204,
+    "understat_name": "Jon Magunacelaya",
+    "fbref_name": "Jon Magunazelaia",
+    "club_seasons": 2,
+    "us_np_shots": 5,
+    "fbref_shots": 5.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 87.5,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 8423,
+    "understat_name": "Jon Pacheco Dozagarat",
+    "fbref_name": "Jon Pacheco",
+    "club_seasons": 4,
+    "us_np_shots": 11,
+    "fbref_shots": 11.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 8636,
+    "understat_name": "Jonathan Christian David",
+    "fbref_name": "Jonathan David",
+    "club_seasons": 5,
+    "us_np_shots": 358,
+    "fbref_shots": 359.0,
+    "shots_diff": 1.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 3469,
+    "understat_name": "Jonathan Pereira",
+    "fbref_name": "Jonathan Martins Pereira",
+    "club_seasons": 1,
+    "us_np_shots": 6,
+    "fbref_shots": 6.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 2280,
+    "understat_name": "Jonny",
+    "fbref_name": "Jonny Castro",
+    "club_seasons": 6,
+    "us_np_shots": 79,
+    "fbref_shots": 78.0,
+    "shots_diff": 1.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 6557,
+    "understat_name": "Louis Beyer",
+    "fbref_name": "Jordan Beyer",
+    "club_seasons": 3,
+    "us_np_shots": 17,
+    "fbref_shots": 17.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 60.869564056396484,
+    "match_tier": 3,
+    "match_method": "shot totals, 10+ shots"
+   },
+   {
+    "player_id": 3682,
+    "understat_name": "Jordan Siebatcheu",
+    "fbref_name": "Jordan Pefok",
+    "club_seasons": 6,
+    "us_np_shots": 132,
+    "fbref_shots": 131.0,
+    "shots_diff": 1.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 9457,
+    "understat_name": "José Boacho",
+    "fbref_name": "José Antonio Miranda",
+    "club_seasons": 1,
+    "us_np_shots": 1,
+    "fbref_shots": 1.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 48.0,
+    "match_tier": 4,
+    "match_method": "shared name part, same totals"
+   },
+   {
+    "player_id": 2592,
+    "understat_name": "Lazo",
+    "fbref_name": "José Carlos Lazo",
+    "club_seasons": 2,
+    "us_np_shots": 6,
+    "fbref_shots": 6.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 8433,
+    "understat_name": "José Manuel Fontán",
+    "fbref_name": "José Fontán",
+    "club_seasons": 2,
+    "us_np_shots": 6,
+    "fbref_shots": 6.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 9697,
+    "understat_name": "José Macías",
+    "fbref_name": "José Juan Macías",
+    "club_seasons": 1,
+    "us_np_shots": 4,
+    "fbref_shots": 4.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 2186,
+    "understat_name": "Morales",
+    "fbref_name": "José Luis Morales",
+    "club_seasons": 7,
+    "us_np_shots": 358,
+    "fbref_shots": 359.0,
+    "shots_diff": 1.0,
+    "goals_diff": 1,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 582,
+    "understat_name": "Jurado",
+    "fbref_name": "José Manuel Jurado",
+    "club_seasons": 1,
+    "us_np_shots": 13,
+    "fbref_shots": 13.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 2278,
+    "understat_name": "Giménez",
+    "fbref_name": "José María Giménez",
+    "club_seasons": 8,
+    "us_np_shots": 106,
+    "fbref_shots": 106.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 2226,
+    "understat_name": "Zaldúa",
+    "fbref_name": "Joseba Zaldúa",
+    "club_seasons": 7,
+    "us_np_shots": 34,
+    "fbref_shots": 33.0,
+    "shots_diff": 1.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 2294,
+    "understat_name": "Señé",
+    "fbref_name": "Josep Señé",
+    "club_seasons": 1,
+    "us_np_shots": 1,
+    "fbref_shots": 1.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 7295,
+    "understat_name": "Joshua Sargent",
+    "fbref_name": "Josh Sargent",
+    "club_seasons": 4,
+    "us_np_shots": 100,
+    "fbref_shots": 102.0,
+    "shots_diff": 2.0,
+    "goals_diff": 0,
+    "name_similarity": 92.30769348144531,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 10005,
+    "understat_name": "Joshua Wilson-Esbrand",
+    "fbref_name": "Josh Wilson-Esbrand",
+    "club_seasons": 1,
+    "us_np_shots": 4,
+    "fbref_shots": 4.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 95.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 6626,
+    "understat_name": "Joshua Vagnoman",
+    "fbref_name": "Josha Vagnoman",
+    "club_seasons": 3,
+    "us_np_shots": 57,
+    "fbref_shots": 57.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 96.55172729492188,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 7303,
+    "understat_name": "Camacho",
+    "fbref_name": "Juanjo Camacho",
+    "club_seasons": 1,
+    "us_np_shots": 3,
+    "fbref_shots": 3.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 10399,
+    "understat_name": "Juan Latasa",
+    "fbref_name": "Juanmi Latasa",
+    "club_seasons": 4,
+    "us_np_shots": 100,
+    "fbref_shots": 100.0,
+    "shots_diff": 0.0,
+    "goals_diff": 1,
+    "name_similarity": 91.66666412353516,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 7562,
+    "understat_name": "Eric Junior Dina Ebimbe",
+    "fbref_name": "Junior Dina Ebimbe",
+    "club_seasons": 5,
+    "us_np_shots": 136,
+    "fbref_shots": 135.0,
+    "shots_diff": 1.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 7167,
+    "understat_name": "Serigne Modou Kara Mbodji",
+    "fbref_name": "Kara Mbodji",
+    "club_seasons": 1,
+    "us_np_shots": 5,
+    "fbref_shots": 5.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 10930,
+    "understat_name": "Etta Eyong",
+    "fbref_name": "Karl Etta Eyong",
+    "club_seasons": 1,
+    "us_np_shots": 2,
+    "fbref_shots": 2.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 1210,
+    "understat_name": "Keita",
+    "fbref_name": "Keita Baldé",
+    "club_seasons": 6,
+    "us_np_shots": 174,
+    "fbref_shots": 175.0,
+    "shots_diff": 1.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 11314,
+    "understat_name": "Keke Maximilian Topp",
+    "fbref_name": "Keke Topp",
+    "club_seasons": 2,
+    "us_np_shots": 8,
+    "fbref_shots": 8.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 3785,
+    "understat_name": "Kelvin Adou",
+    "fbref_name": "Kelvin Amian",
+    "club_seasons": 7,
+    "us_np_shots": 100,
+    "fbref_shots": 101.0,
+    "shots_diff": 1.0,
+    "goals_diff": 0,
+    "name_similarity": 69.56521606445312,
+    "match_tier": 3,
+    "match_method": "shot totals, 10+ shots"
+   },
+   {
+    "player_id": 10797,
+    "understat_name": "Kévin Biakolo",
+    "fbref_name": "Kévin Keben Biakolo",
+    "club_seasons": 2,
+    "us_np_shots": 2,
+    "fbref_shots": 2.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 4202,
+    "understat_name": "Kevin",
+    "fbref_name": "Kevin Vázquez",
+    "club_seasons": 4,
+    "us_np_shots": 7,
+    "fbref_shots": 7.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 7265,
+    "understat_name": "Kephren Thuram",
+    "fbref_name": "Khéphren Thuram",
+    "club_seasons": 6,
+    "us_np_shots": 146,
+    "fbref_shots": 147.0,
+    "shots_diff": 3.0,
+    "goals_diff": 0,
+    "name_similarity": 96.55172729492188,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 12885,
+    "understat_name": "Kialonda Gaspar",
+    "fbref_name": "Kialonda",
+    "club_seasons": 1,
+    "us_np_shots": 14,
+    "fbref_shots": 16.0,
+    "shots_diff": 2.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 6263,
+    "understat_name": "Kouadio Dabila",
+    "fbref_name": "Kouadio-Yves Dabila",
+    "club_seasons": 1,
+    "us_np_shots": 2,
+    "fbref_shots": 2.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 3423,
+    "understat_name": "Kylian Mbappe-Lottin",
+    "fbref_name": "Kylian Mbappé",
+    "club_seasons": 9,
+    "us_np_shots": 940,
+    "fbref_shots": 940.0,
+    "shots_diff": 6.0,
+    "goals_diff": 1,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 9451,
+    "understat_name": "Chimuanya Ugochukwu",
+    "fbref_name": "Lesley Ugochukwu",
+    "club_seasons": 4,
+    "us_np_shots": 22,
+    "fbref_shots": 22.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 64.79999542236328,
+    "match_tier": 3,
+    "match_method": "shot totals, 10+ shots"
+   },
+   {
+    "player_id": 294,
+    "understat_name": "Gian-Luca Waldschmidt",
+    "fbref_name": "Luca Waldschmidt",
+    "club_seasons": 6,
+    "us_np_shots": 201,
+    "fbref_shots": 201.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 12346,
+    "understat_name": "Beraldo",
+    "fbref_name": "Lucas Beraldo",
+    "club_seasons": 2,
+    "us_np_shots": 17,
+    "fbref_shots": 17.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 8111,
+    "understat_name": "Lucas",
+    "fbref_name": "Lucas Felippe",
+    "club_seasons": 1,
+    "us_np_shots": 1,
+    "fbref_shots": 1.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 11784,
+    "understat_name": "Lucas Mincarelli Davin",
+    "fbref_name": "Lucas Mincarelli",
+    "club_seasons": 2,
+    "us_np_shots": 13,
+    "fbref_shots": 13.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 12258,
+    "understat_name": "Luc Zogbe",
+    "fbref_name": "Luck Zogbé",
+    "club_seasons": 1,
+    "us_np_shots": 8,
+    "fbref_shots": 8.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 94.7368392944336,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 7482,
+    "understat_name": "Kouadio Kone",
+    "fbref_name": "Manu Koné",
+    "club_seasons": 5,
+    "us_np_shots": 120,
+    "fbref_shots": 122.0,
+    "shots_diff": 2.0,
+    "goals_diff": 0,
+    "name_similarity": 57.14285659790039,
+    "match_tier": 3,
+    "match_method": "shot totals, 10+ shots"
+   },
+   {
+    "player_id": 6592,
+    "understat_name": "Manuel Morlanes",
+    "fbref_name": "Manu Morlanes",
+    "club_seasons": 5,
+    "us_np_shots": 40,
+    "fbref_shots": 40.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 92.85713958740234,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 7605,
+    "understat_name": "Manuel Sánchez",
+    "fbref_name": "Manu Sánchez",
+    "club_seasons": 5,
+    "us_np_shots": 40,
+    "fbref_shots": 40.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 92.30769348144531,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 8783,
+    "understat_name": "Marco Ludivin Majouga",
+    "fbref_name": "Marco Majouga",
+    "club_seasons": 1,
+    "us_np_shots": 5,
+    "fbref_shots": 5.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 8933,
+    "understat_name": "Marcos de Sousa",
+    "fbref_name": "Marcos André",
+    "club_seasons": 4,
+    "us_np_shots": 101,
+    "fbref_shots": 101.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 66.66666412353516,
+    "match_tier": 3,
+    "match_method": "shot totals, 10+ shots"
+   },
+   {
+    "player_id": 2296,
+    "understat_name": "Mario",
+    "fbref_name": "Mario Gaspar",
+    "club_seasons": 5,
+    "us_np_shots": 90,
+    "fbref_shots": 88.0,
+    "shots_diff": 2.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 5056,
+    "understat_name": "Marlon Santos",
+    "fbref_name": "Marlon",
+    "club_seasons": 5,
+    "us_np_shots": 25,
+    "fbref_shots": 25.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 9669,
+    "understat_name": "Thuler",
+    "fbref_name": "Matheus Thuler",
+    "club_seasons": 1,
+    "us_np_shots": 1,
+    "fbref_shots": 1.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 7743,
+    "understat_name": "Pereira Lage",
+    "fbref_name": "Mathias Pereira Lage",
+    "club_seasons": 6,
+    "us_np_shots": 175,
+    "fbref_shots": 175.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 2309,
+    "understat_name": "Nahuel",
+    "fbref_name": "Matías Nahuel",
+    "club_seasons": 1,
+    "us_np_shots": 2,
+    "fbref_shots": 2.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 9965,
+    "understat_name": "Matìas Soulè Malvano",
+    "fbref_name": "Matìas Soulé",
+    "club_seasons": 4,
+    "us_np_shots": 129,
+    "fbref_shots": 131.0,
+    "shots_diff": 4.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 8864,
+    "understat_name": "Matthew Cash",
+    "fbref_name": "Matty Cash",
+    "club_seasons": 5,
+    "us_np_shots": 99,
+    "fbref_shots": 99.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 81.81818389892578,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 4441,
+    "understat_name": "Matthew James",
+    "fbref_name": "Matty James",
+    "club_seasons": 1,
+    "us_np_shots": 11,
+    "fbref_shots": 11.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 83.33333587646484,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 9427,
+    "understat_name": "Mehmet Can Aydin",
+    "fbref_name": "Mehmet Aydin",
+    "club_seasons": 2,
+    "us_np_shots": 6,
+    "fbref_shots": 6.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 6706,
+    "understat_name": "Ndary Adopo",
+    "fbref_name": "Michel Ndary Adopo",
+    "club_seasons": 3,
+    "us_np_shots": 23,
+    "fbref_shots": 23.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 2218,
+    "understat_name": "Guerrero",
+    "fbref_name": "Miguel Ángel Guerrero",
+    "club_seasons": 2,
+    "us_np_shots": 42,
+    "fbref_shots": 42.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 8209,
+    "understat_name": "Miguel Ángel Atienza",
+    "fbref_name": "Miguel Atienza",
+    "club_seasons": 2,
+    "us_np_shots": 7,
+    "fbref_shots": 7.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 2574,
+    "understat_name": "Miguelón",
+    "fbref_name": "Miguel Juan Llambrich",
+    "club_seasons": 1,
+    "us_np_shots": 2,
+    "fbref_shots": 2.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 52.173912048339844,
+    "match_tier": 4,
+    "match_method": "last two left in the club-season, same totals"
+   },
+   {
+    "player_id": 8208,
+    "understat_name": "Mihai-Alexandru Dobre",
+    "fbref_name": "Mihai Dobre",
+    "club_seasons": 1,
+    "us_np_shots": 9,
+    "fbref_shots": 9.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 2396,
+    "understat_name": "Balenziaga",
+    "fbref_name": "Mikel Balenziaga",
+    "club_seasons": 6,
+    "us_np_shots": 18,
+    "fbref_shots": 18.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 2395,
+    "understat_name": "San José",
+    "fbref_name": "Mikel San José",
+    "club_seasons": 3,
+    "us_np_shots": 37,
+    "fbref_shots": 37.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 13062,
+    "understat_name": "Mohammed Amoura",
+    "fbref_name": "Mohamed Amoura",
+    "club_seasons": 1,
+    "us_np_shots": 74,
+    "fbref_shots": 73.0,
+    "shots_diff": 1.0,
+    "goals_diff": 0,
+    "name_similarity": 96.55172729492188,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 9448,
+    "understat_name": "Dion Moise Sahi",
+    "fbref_name": "Moïse Sahi Dion",
+    "club_seasons": 3,
+    "us_np_shots": 33,
+    "fbref_shots": 33.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 100.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 10783,
+    "understat_name": "Muhammed-Cham Saracevic",
+    "fbref_name": "Muhammed Cham",
+    "club_seasons": 2,
+    "us_np_shots": 120,
+    "fbref_shots": 120.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 2106,
+    "understat_name": "Munir",
+    "fbref_name": "Munir El Haddadi",
+    "club_seasons": 9,
+    "us_np_shots": 281,
+    "fbref_shots": 283.0,
+    "shots_diff": 2.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 11782,
+    "understat_name": "Mousa Al Tamari",
+    "fbref_name": "Musa Al-Taamari",
+    "club_seasons": 3,
+    "us_np_shots": 88,
+    "fbref_shots": 87.0,
+    "shots_diff": 1.0,
+    "goals_diff": 0,
+    "name_similarity": 93.33333587646484,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 3575,
+    "understat_name": "Moustapha Diallo",
+    "fbref_name": "Mustapha Diallo",
+    "club_seasons": 2,
+    "us_np_shots": 41,
+    "fbref_shots": 41.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 96.7741928100586,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 7612,
+    "understat_name": "Nathan N'Goumou Minpol",
+    "fbref_name": "Nathan N'Goumou",
+    "club_seasons": 4,
+    "us_np_shots": 68,
+    "fbref_shots": 69.0,
+    "shots_diff": 1.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 6935,
+    "understat_name": "Naif Aguerd",
+    "fbref_name": "Nayef Aguerd",
+    "club_seasons": 7,
+    "us_np_shots": 107,
+    "fbref_shots": 108.0,
+    "shots_diff": 1.0,
+    "goals_diff": 0,
+    "name_similarity": 86.9565200805664,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 5687,
+    "understat_name": "Firmin Ndombe Mubele",
+    "fbref_name": "Ndombe Mubele",
+    "club_seasons": 3,
+    "us_np_shots": 50,
+    "fbref_shots": 51.0,
+    "shots_diff": 1.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 8461,
+    "understat_name": "Nicolás Melamed",
+    "fbref_name": "Nico Ribaudo",
+    "club_seasons": 3,
+    "us_np_shots": 56,
+    "fbref_shots": 57.0,
+    "shots_diff": 1.0,
+    "goals_diff": 0,
+    "name_similarity": 88.88888549804688,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 2062,
+    "understat_name": "Nico Pareja",
+    "fbref_name": "Nicolás Pareja",
+    "club_seasons": 1,
+    "us_np_shots": 3,
+    "fbref_shots": 3.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 88.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 5195,
+    "understat_name": "Nicolás Schiappacase",
+    "fbref_name": "Nicolás Schiappacasse",
+    "club_seasons": 1,
+    "us_np_shots": 1,
+    "fbref_shots": 1.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 97.56097412109375,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 11355,
+    "understat_name": "Noah Mbamba-Muanda",
+    "fbref_name": "Noah Mbamba",
+    "club_seasons": 1,
+    "us_np_shots": 1,
+    "fbref_shots": 1.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 5977,
+    "understat_name": "Joia Nuno Da Costa",
+    "fbref_name": "Nuno da Costa",
+    "club_seasons": 4,
+    "us_np_shots": 134,
+    "fbref_shots": 133.0,
+    "shots_diff": 1.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 5128,
+    "understat_name": "Oier",
+    "fbref_name": "Oier Sanjurjo",
+    "club_seasons": 3,
+    "us_np_shots": 44,
+    "fbref_shots": 43.0,
+    "shots_diff": 1.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 2452,
+    "understat_name": "De Marcos",
+    "fbref_name": "Óscar de Marcos",
+    "club_seasons": 8,
+    "us_np_shots": 50,
+    "fbref_shots": 49.0,
+    "shots_diff": 1.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 9317,
+    "understat_name": "Oussama Targhaline",
+    "fbref_name": "Oussama Targhalline",
+    "club_seasons": 2,
+    "us_np_shots": 11,
+    "fbref_shots": 11.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 97.29729461669922,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 10494,
+    "understat_name": "Pablo Barrios Rivas",
+    "fbref_name": "Pablo Barrios",
+    "club_seasons": 3,
+    "us_np_shots": 57,
+    "fbref_shots": 58.0,
+    "shots_diff": 1.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 5317,
+    "understat_name": "Pal Dardai",
+    "fbref_name": "Palkó Dárdai",
+    "club_seasons": 1,
+    "us_np_shots": 1,
+    "fbref_shots": 1.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.90908813476562,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 13171,
+    "understat_name": "Papa Dame Ba",
+    "fbref_name": "Papa Ba",
+    "club_seasons": 1,
+    "us_np_shots": 1,
+    "fbref_shots": 1.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 2112,
+    "understat_name": "Papakouly Diop",
+    "fbref_name": "Papakouli Diop",
+    "club_seasons": 5,
+    "us_np_shots": 108,
+    "fbref_shots": 106.0,
+    "shots_diff": 2.0,
+    "goals_diff": 0,
+    "name_similarity": 92.85713958740234,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 8696,
+    "understat_name": "Pape Alassane Gueye",
+    "fbref_name": "Pape Gueye",
+    "club_seasons": 6,
+    "us_np_shots": 138,
+    "fbref_shots": 138.0,
+    "shots_diff": 2.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 9021,
+    "understat_name": "Pape Sarr",
+    "fbref_name": "Pape Matar Sarr",
+    "club_seasons": 5,
+    "us_np_shots": 134,
+    "fbref_shots": 134.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 1491,
+    "understat_name": "Alejandro Gomez",
+    "fbref_name": "Papu Gómez",
+    "club_seasons": 7,
+    "us_np_shots": 398,
+    "fbref_shots": 398.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 59.999996185302734,
+    "match_tier": 3,
+    "match_method": "shot totals, 10+ shots"
+   },
+   {
+    "player_id": 13036,
+    "understat_name": "Pau Cabanes De La Torre",
+    "fbref_name": "Pau Cabanes",
+    "club_seasons": 2,
+    "us_np_shots": 6,
+    "fbref_shots": 6.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 6595,
+    "understat_name": "Paul Jäckel",
+    "fbref_name": "Paul Jaeckel",
+    "club_seasons": 3,
+    "us_np_shots": 7,
+    "fbref_shots": 8.0,
+    "shots_diff": 1.0,
+    "goals_diff": 0,
+    "name_similarity": 95.65217590332031,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 24,
+    "understat_name": "Per Skjelbred",
+    "fbref_name": "Per Ciljan Skjelbred",
+    "club_seasons": 3,
+    "us_np_shots": 12,
+    "fbref_shots": 12.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 5136,
+    "understat_name": "Estupiñán",
+    "fbref_name": "Pervis Estupiñán",
+    "club_seasons": 6,
+    "us_np_shots": 112,
+    "fbref_shots": 111.0,
+    "shots_diff": 1.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 10188,
+    "understat_name": "Peter",
+    "fbref_name": "Peter González",
+    "club_seasons": 3,
+    "us_np_shots": 31,
+    "fbref_shots": 31.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 7106,
+    "understat_name": "Philipp Mwene",
+    "fbref_name": "Phillipp Mwene",
+    "club_seasons": 4,
+    "us_np_shots": 53,
+    "fbref_shots": 53.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 96.29629516601562,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 8313,
+    "understat_name": "Pierre Kalulu Kyatengwa",
+    "fbref_name": "Pierre Kalulu",
+    "club_seasons": 5,
+    "us_np_shots": 28,
+    "fbref_shots": 28.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 5960,
+    "understat_name": "Prince",
+    "fbref_name": "Prince-Désir Gouano",
+    "club_seasons": 2,
+    "us_np_shots": 14,
+    "fbref_shots": 15.0,
+    "shots_diff": 1.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 12197,
+    "understat_name": "Rachad Dhimi",
+    "fbref_name": "Rachad Fettal",
+    "club_seasons": 1,
+    "us_np_shots": 1,
+    "fbref_shots": 1.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 59.999996185302734,
+    "match_tier": 4,
+    "match_method": "shared name part, same totals"
+   },
+   {
+    "player_id": 696,
+    "understat_name": "Falcao",
+    "fbref_name": "Radamel Falcao",
+    "club_seasons": 5,
+    "us_np_shots": 226,
+    "fbref_shots": 225.0,
+    "shots_diff": 1.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 5113,
+    "understat_name": "Santos Borré",
+    "fbref_name": "Rafael Borré",
+    "club_seasons": 3,
+    "us_np_shots": 97,
+    "fbref_shots": 97.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 58.33333206176758,
+    "match_tier": 3,
+    "match_method": "shot totals, 10+ shots"
+   },
+   {
+    "player_id": 13201,
+    "understat_name": "Raúl",
+    "fbref_name": "Raúl Asencio",
+    "club_seasons": 1,
+    "us_np_shots": 3,
+    "fbref_shots": 3.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 8094,
+    "understat_name": "Mathis Cherki",
+    "fbref_name": "Rayan Cherki",
+    "club_seasons": 6,
+    "us_np_shots": 198,
+    "fbref_shots": 198.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 64.0,
+    "match_tier": 3,
+    "match_method": "shot totals, 10+ shots"
+   },
+   {
+    "player_id": 7432,
+    "understat_name": "Reinildo",
+    "fbref_name": "Reinildo Mandava",
+    "club_seasons": 7,
+    "us_np_shots": 26,
+    "fbref_shots": 26.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 6207,
+    "understat_name": "Rijad Bajic",
+    "fbref_name": "Riad Bajić",
+    "club_seasons": 1,
+    "us_np_shots": 2,
+    "fbref_shots": 2.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 95.23809814453125,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 6708,
+    "understat_name": "Bote Baku",
+    "fbref_name": "Ridle Baku",
+    "club_seasons": 9,
+    "us_np_shots": 199,
+    "fbref_shots": 199.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 63.157894134521484,
+    "match_tier": 3,
+    "match_method": "shot totals, 10+ shots"
+   },
+   {
+    "player_id": 7251,
+    "understat_name": "Robert",
+    "fbref_name": "Roberto González",
+    "club_seasons": 1,
+    "us_np_shots": 2,
+    "fbref_shots": 2.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 57.14285659790039,
+    "match_tier": 4,
+    "match_method": "last two left in the club-season, same totals"
+   },
+   {
+    "player_id": 8410,
+    "understat_name": "Rodrigo Sánchez",
+    "fbref_name": "Rodri",
+    "club_seasons": 5,
+    "us_np_shots": 55,
+    "fbref_shots": 55.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 92.85713958740234,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 7413,
+    "understat_name": "Ibañez",
+    "fbref_name": "Roger Ibanez",
+    "club_seasons": 4,
+    "us_np_shots": 68,
+    "fbref_shots": 68.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 2566,
+    "understat_name": "Roger",
+    "fbref_name": "Roger Martí",
+    "club_seasons": 8,
+    "us_np_shots": 288,
+    "fbref_shots": 290.0,
+    "shots_diff": 2.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 11247,
+    "understat_name": "Ruan",
+    "fbref_name": "Ruan Levine",
+    "club_seasons": 1,
+    "us_np_shots": 2,
+    "fbref_shots": 2.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 7947,
+    "understat_name": "Ruslan Malinovskiy",
+    "fbref_name": "Ruslan Malinovskyi",
+    "club_seasons": 7,
+    "us_np_shots": 302,
+    "fbref_shots": 303.0,
+    "shots_diff": 1.0,
+    "goals_diff": 0,
+    "name_similarity": 94.44444274902344,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 7277,
+    "understat_name": "Ryan John Giles",
+    "fbref_name": "Ryan Giles",
+    "club_seasons": 1,
+    "us_np_shots": 2,
+    "fbref_shots": 2.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 2499,
+    "understat_name": "Sabin",
+    "fbref_name": "Sabin Merino",
+    "club_seasons": 2,
+    "us_np_shots": 19,
+    "fbref_shots": 19.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 1142,
+    "understat_name": "Samir",
+    "fbref_name": "Samir Santos",
+    "club_seasons": 6,
+    "us_np_shots": 47,
+    "fbref_shots": 47.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 965,
+    "understat_name": "Santiago Cazorla",
+    "fbref_name": "Santi Cazorla",
+    "club_seasons": 2,
+    "us_np_shots": 69,
+    "fbref_shots": 69.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 89.6551742553711,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 7070,
+    "understat_name": "Santiago Comesaña",
+    "fbref_name": "Santi Comesaña",
+    "club_seasons": 5,
+    "us_np_shots": 122,
+    "fbref_shots": 121.0,
+    "shots_diff": 1.0,
+    "goals_diff": 0,
+    "name_similarity": 90.32257843017578,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 6347,
+    "understat_name": "Shaquell Moore",
+    "fbref_name": "Shaq Moore",
+    "club_seasons": 1,
+    "us_np_shots": 3,
+    "fbref_shots": 3.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 83.33333587646484,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 8807,
+    "understat_name": "Silas Wamangituka",
+    "fbref_name": "Silas Katompa",
+    "club_seasons": 4,
+    "us_np_shots": 107,
+    "fbref_shots": 107.0,
+    "shots_diff": 2.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 371,
+    "understat_name": "Sokratis",
+    "fbref_name": "Sokratis Papastathopoulos",
+    "club_seasons": 4,
+    "us_np_shots": 35,
+    "fbref_shots": 35.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 10854,
+    "understat_name": "Souleymane Isaak Touré",
+    "fbref_name": "Souleymane Touré",
+    "club_seasons": 3,
+    "us_np_shots": 30,
+    "fbref_shots": 30.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 12426,
+    "understat_name": "Stanis Idumbo Muzambo",
+    "fbref_name": "Stanis Idumbo",
+    "club_seasons": 1,
+    "us_np_shots": 4,
+    "fbref_shots": 4.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 6487,
+    "understat_name": "John Mendoza",
+    "fbref_name": "Stiven Mendoza",
+    "club_seasons": 3,
+    "us_np_shots": 91,
+    "fbref_shots": 90.0,
+    "shots_diff": 1.0,
+    "goals_diff": 0,
+    "name_similarity": 69.23076629638672,
+    "match_tier": 3,
+    "match_method": "shot totals, 10+ shots"
+   },
+   {
+    "player_id": 5962,
+    "understat_name": "Tanguy NDombele Alvaro",
+    "fbref_name": "Tanguy Ndombele",
+    "club_seasons": 9,
+    "us_np_shots": 130,
+    "fbref_shots": 130.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 7981,
+    "understat_name": "Nianzou Kouassi",
+    "fbref_name": "Tanguy Nianzou",
+    "club_seasons": 5,
+    "us_np_shots": 17,
+    "fbref_shots": 18.0,
+    "shots_diff": 1.0,
+    "goals_diff": 0,
+    "name_similarity": 59.999996185302734,
+    "match_tier": 3,
+    "match_method": "shot totals, 10+ shots"
+   },
+   {
+    "player_id": 10092,
+    "understat_name": "Tariqe Fosu-Henry",
+    "fbref_name": "Tariqe Fosu",
+    "club_seasons": 1,
+    "us_np_shots": 1,
+    "fbref_shots": 1.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 8997,
+    "understat_name": "Terem Igobor Moffi",
+    "fbref_name": "Terem Moffi",
+    "club_seasons": 6,
+    "us_np_shots": 243,
+    "fbref_shots": 242.0,
+    "shots_diff": 1.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 12040,
+    "understat_name": "Thomas Thiesson Kristensen",
+    "fbref_name": "Thomas Kristensen",
+    "club_seasons": 2,
+    "us_np_shots": 14,
+    "fbref_shots": 14.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 10906,
+    "understat_name": "Thórir Helgason",
+    "fbref_name": "Þórir Jóhann Helgason",
+    "club_seasons": 2,
+    "us_np_shots": 18,
+    "fbref_shots": 18.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 8702,
+    "understat_name": "Tinotenda Kadewere",
+    "fbref_name": "Tino Kadewere",
+    "club_seasons": 6,
+    "us_np_shots": 121,
+    "fbref_shots": 119.0,
+    "shots_diff": 2.0,
+    "goals_diff": 0,
+    "name_similarity": 83.87096405029297,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 5593,
+    "understat_name": "Thomas Edwards",
+    "fbref_name": "Tom Edwards",
+    "club_seasons": 1,
+    "us_np_shots": 1,
+    "fbref_shots": 1.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 88.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 6400,
+    "understat_name": "Antonio Martínez",
+    "fbref_name": "Toni Martínez",
+    "club_seasons": 1,
+    "us_np_shots": 44,
+    "fbref_shots": 46.0,
+    "shots_diff": 2.0,
+    "goals_diff": 0,
+    "name_similarity": 89.6551742553711,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 5178,
+    "understat_name": "Antonio Moya",
+    "fbref_name": "Toni Moya",
+    "club_seasons": 1,
+    "us_np_shots": 12,
+    "fbref_shots": 12.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 85.71428680419922,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 2564,
+    "understat_name": "Uche",
+    "fbref_name": "Uche Henry Agbo",
+    "club_seasons": 1,
+    "us_np_shots": 1,
+    "fbref_shots": 1.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 6407,
+    "understat_name": "Vágner",
+    "fbref_name": "Vagner Gonçalves",
+    "club_seasons": 3,
+    "us_np_shots": 22,
+    "fbref_shots": 23.0,
+    "shots_diff": 1.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 9226,
+    "understat_name": "Mihai Valentin Mihaila",
+    "fbref_name": "Valentin Mihaila",
+    "club_seasons": 3,
+    "us_np_shots": 50,
+    "fbref_shots": 51.0,
+    "shots_diff": 1.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 7784,
+    "understat_name": "Joao Victor",
+    "fbref_name": "Victor Sá",
+    "club_seasons": 2,
+    "us_np_shots": 39,
+    "fbref_shots": 39.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 80.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 10291,
+    "understat_name": "Vitalii Mykolenko",
+    "fbref_name": "Vitaliy Mykolenko",
+    "club_seasons": 4,
+    "us_np_shots": 58,
+    "fbref_shots": 58.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 94.11764526367188,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 10054,
+    "understat_name": "Wahidullah Faghir",
+    "fbref_name": "Wahid Faghir",
+    "club_seasons": 1,
+    "us_np_shots": 5,
+    "fbref_shots": 5.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 82.75862121582031,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 7724,
+    "understat_name": "Wesley",
+    "fbref_name": "Wesley Moraes",
+    "club_seasons": 2,
+    "us_np_shots": 36,
+    "fbref_shots": 35.0,
+    "shots_diff": 1.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 7472,
+    "understat_name": "Wilfried Stephane Singo",
+    "fbref_name": "Wilfried Singo",
+    "club_seasons": 6,
+    "us_np_shots": 122,
+    "fbref_shots": 123.0,
+    "shots_diff": 1.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 11910,
+    "understat_name": "William Pacho",
+    "fbref_name": "Willian Pacho",
+    "club_seasons": 2,
+    "us_np_shots": 16,
+    "fbref_shots": 14.0,
+    "shots_diff": 2.0,
+    "goals_diff": 0,
+    "name_similarity": 92.30769348144531,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 2394,
+    "understat_name": "Etxeita",
+    "fbref_name": "Xabier Etxeita",
+    "club_seasons": 4,
+    "us_np_shots": 38,
+    "fbref_shots": 38.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 7492,
+    "understat_name": "Xavier Quintillá",
+    "fbref_name": "Xavi Quintillà",
+    "club_seasons": 2,
+    "us_np_shots": 6,
+    "fbref_shots": 6.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 93.33333587646484,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 10497,
+    "understat_name": "Yannick Engelhardt",
+    "fbref_name": "Yannik Engelhardt",
+    "club_seasons": 1,
+    "us_np_shots": 8,
+    "fbref_shots": 8.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 97.14286041259766,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 7557,
+    "understat_name": "Yassin Benrahou",
+    "fbref_name": "Yassine Benrahou",
+    "club_seasons": 4,
+    "us_np_shots": 50,
+    "fbref_shots": 50.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 96.7741928100586,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 11772,
+    "understat_name": "Yehor Yarmolyuk",
+    "fbref_name": "Yehor Yarmoliuk",
+    "club_seasons": 2,
+    "us_np_shots": 20,
+    "fbref_shots": 20.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 93.33333587646484,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 10561,
+    "understat_name": "Jesús Santiago",
+    "fbref_name": "Yellu Santiago",
+    "club_seasons": 2,
+    "us_np_shots": 6,
+    "fbref_shots": 6.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 78.57142639160156,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 7977,
+    "understat_name": "Evgen Shakhov",
+    "fbref_name": "Yevhen Shakhov",
+    "club_seasons": 1,
+    "us_np_shots": 14,
+    "fbref_shots": 14.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 96.29629516601562,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 6454,
+    "understat_name": "Mohamed Youcef Belaïli",
+    "fbref_name": "Youcef Belaïli",
+    "club_seasons": 3,
+    "us_np_shots": 52,
+    "fbref_shots": 52.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 2229,
+    "understat_name": "Yuri",
+    "fbref_name": "Yuri Berchiche",
+    "club_seasons": 8,
+    "us_np_shots": 160,
+    "fbref_shots": 160.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 5773,
+    "understat_name": "Zaydou Youssef",
+    "fbref_name": "Zaydou Youssouf",
+    "club_seasons": 5,
+    "us_np_shots": 53,
+    "fbref_shots": 52.0,
+    "shots_diff": 1.0,
+    "goals_diff": 0,
+    "name_similarity": 89.6551742553711,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 6872,
+    "understat_name": "Mehmet Zeki Çelik",
+    "fbref_name": "Zeki Çelik",
+    "club_seasons": 7,
+    "us_np_shots": 77,
+    "fbref_shots": 77.0,
+    "shots_diff": 2.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   },
+   {
+    "player_id": 10380,
+    "understat_name": "Zito",
+    "fbref_name": "Zito Luvumbo",
+    "club_seasons": 2,
+    "us_np_shots": 74,
+    "fbref_shots": 74.0,
+    "shots_diff": 0.0,
+    "goals_diff": 0,
+    "name_similarity": 90.0,
+    "match_tier": 2,
+    "match_method": "similar name"
+   }
+  ],
+  "understat_ids_without_link": [
+   {
+    "player_id": 10981,
+    "name": "Malcom Adu",
+    "teams": "Athletic Club",
+    "np_shots": 6,
+    "own_goals": 0
+   },
+   {
+    "player_id": 7048,
+    "name": "Frederik Rönnow",
+    "teams": "Schalke 04, Union Berlin",
+    "np_shots": 4,
+    "own_goals": 1
+   },
+   {
+    "player_id": 5124,
+    "name": "Alberto Rodríguez",
+    "teams": "Alavés",
+    "np_shots": 3,
+    "own_goals": 0
+   },
+   {
+    "player_id": 7780,
+    "name": "Gaizka Larrazabal",
+    "teams": "Athletic Club",
+    "np_shots": 3,
+    "own_goals": 0
+   },
+   {
+    "player_id": 449,
+    "name": "Robin Zentner",
+    "teams": "Mainz 05",
+    "np_shots": 3,
+    "own_goals": 0
+   },
+   {
+    "player_id": 217,
+    "name": "Manuel Neuer",
+    "teams": "Bayern Munich",
+    "np_shots": 2,
+    "own_goals": 0
+   },
+   {
+    "player_id": 5087,
+    "name": "Roberto Jiménez",
+    "teams": "Alavés, Málaga, West Ham",
+    "np_shots": 2,
+    "own_goals": 1
+   },
+   {
+    "player_id": 5262,
+    "name": "Alexander Schwolow",
+    "teams": "Freiburg, Schalke 04",
+    "np_shots": 2,
+    "own_goals": 1
+   },
+   {
+    "player_id": 6903,
+    "name": "Matz Sels",
+    "teams": "Strasbourg",
+    "np_shots": 2,
+    "own_goals": 0
+   },
+   {
+    "player_id": 5614,
+    "name": "Baptiste Reynet",
+    "teams": "Nîmes, Toulouse",
+    "np_shots": 2,
+    "own_goals": 1
+   },
+   {
+    "player_id": 745,
+    "name": "Kasper Schmeichel",
+    "teams": "Leicester City",
+    "np_shots": 2,
+    "own_goals": 2
+   },
+   {
+    "player_id": 803,
+    "name": "Ben Foster",
+    "teams": "Watford",
+    "np_shots": 2,
+    "own_goals": 0
+   },
+   {
+    "player_id": 680,
+    "name": "Thibaut Courtois",
+    "teams": "Real Madrid",
+    "np_shots": 2,
+    "own_goals": 1
+   },
+   {
+    "player_id": 6224,
+    "name": "Marko Dmitrovic",
+    "teams": "Eibar, Sevilla",
+    "np_shots": 2,
+    "own_goals": 2
+   },
+   {
+    "player_id": 5293,
+    "name": "Rafal Gikiewicz",
+    "teams": "Union Berlin",
+    "np_shots": 2,
+    "own_goals": 0
+   },
+   {
+    "player_id": 6120,
+    "name": "Bono",
+    "teams": "Girona, Sevilla",
+    "np_shots": 2,
+    "own_goals": 2
+   },
+   {
+    "player_id": 8949,
+    "name": "Jeremías Ledesma",
+    "teams": "Cádiz",
+    "np_shots": 2,
+    "own_goals": 0
+   },
+   {
+    "player_id": 7702,
+    "name": "Dean Henderson",
+    "teams": "Crystal Palace, Sheffield Utd",
+    "np_shots": 2,
+    "own_goals": 2
+   },
+   {
+    "player_id": 1302,
+    "name": "Emil Audero",
+    "teams": "Como, Sampdoria",
+    "np_shots": 1,
+    "own_goals": 2
+   },
+   {
+    "player_id": 3201,
+    "name": "Alban Lafont",
+    "teams": "Fiorentina, Toulouse",
+    "np_shots": 1,
+    "own_goals": 1
+   },
+   {
+    "player_id": 2090,
+    "name": "Marc-André ter Stegen",
+    "teams": "Barcelona",
+    "np_shots": 1,
+    "own_goals": 0
+   },
+   {
+    "player_id": 127,
+    "name": "Timo Horn",
+    "teams": "Köln",
+    "np_shots": 1,
+    "own_goals": 0
+   },
+   {
+    "player_id": 263,
+    "name": "Marwin Hitz",
+    "teams": "Augsburg",
+    "np_shots": 1,
+    "own_goals": 0
+   },
+   {
+    "player_id": 159,
+    "name": "Koen Casteels",
+    "teams": "Wolfsburg",
+    "np_shots": 1,
+    "own_goals": 0
+   },
+   {
+    "player_id": 330,
+    "name": "Ralf Fährmann",
+    "teams": "Schalke 04",
+    "np_shots": 1,
+    "own_goals": 0
+   },
+   {
+    "player_id": 1257,
+    "name": "Alisson",
+    "teams": "Liverpool",
+    "np_shots": 1,
+    "own_goals": 1
+   },
+   {
+    "player_id": 1297,
+    "name": "Neto",
+    "teams": "Valencia",
+    "np_shots": 1,
+    "own_goals": 0
+   },
+   {
+    "player_id": 126,
+    "name": "Michael Zetterer",
+    "teams": "Werder Bremen",
+    "np_shots": 1,
+    "own_goals": 0
+   },
+   {
+    "player_id": 19,
+    "name": "Rune Jarstein",
+    "teams": "Hertha BSC",
+    "np_shots": 1,
+    "own_goals": 0
+   },
+   {
+    "player_id": 107,
+    "name": "Philipp Tschauner",
+    "teams": "Hannover 96",
+    "np_shots": 1,
+    "own_goals": 0
+   },
+   {
+    "player_id": 5061,
+    "name": "Kepa",
+    "teams": "Bournemouth",
+    "np_shots": 1,
+    "own_goals": 0
+   },
+   {
+    "player_id": 5191,
+    "name": "Álvaro Fernández",
+    "teams": "Brentford, Huesca",
+    "np_shots": 1,
+    "own_goals": 1
+   },
+   {
+    "player_id": 5552,
+    "name": "Nick Pope",
+    "teams": "Newcastle Utd",
+    "np_shots": 1,
+    "own_goals": 0
+   },
+   {
+    "player_id": 5678,
+    "name": "Eiji Kawashima",
+    "teams": "Strasbourg",
+    "np_shots": 1,
+    "own_goals": 0
+   },
+   {
+    "player_id": 8057,
+    "name": "Stefan Bajic",
+    "teams": "Saint-Étienne",
+    "np_shots": 1,
+    "own_goals": 0
+   },
+   {
+    "player_id": 8715,
+    "name": "Illan Meslier",
+    "teams": "Leeds United",
+    "np_shots": 1,
+    "own_goals": 1
+   },
+   {
+    "player_id": 9268,
+    "name": "Koffi",
+    "teams": "Getafe",
+    "np_shots": 1,
+    "own_goals": 0
+   },
+   {
+    "player_id": 7772,
+    "name": "Marcin Bulka",
+    "teams": "Nice",
+    "np_shots": 1,
+    "own_goals": 0
+   },
+   {
+    "player_id": 9773,
+    "name": "Joan García",
+    "teams": "Espanyol",
+    "np_shots": 1,
+    "own_goals": 0
+   },
+   {
+    "player_id": 10967,
+    "name": "Mile Svilar",
+    "teams": "Roma",
+    "np_shots": 1,
+    "own_goals": 0
+   },
+   {
+    "player_id": 12298,
+    "name": "Augusto Batalla",
+    "teams": "Granada",
+    "np_shots": 1,
+    "own_goals": 0
+   },
+   {
+    "player_id": 9793,
+    "name": "Matías Dituro",
+    "teams": "Celta Vigo",
+    "np_shots": 1,
+    "own_goals": 0
+   },
+   {
+    "player_id": 9676,
+    "name": "David Raya",
+    "teams": "Brentford",
+    "np_shots": 1,
+    "own_goals": 1
+   },
+   {
+    "player_id": 9702,
+    "name": "Manuel Riemann",
+    "teams": "Bochum",
+    "np_shots": 1,
+    "own_goals": 1
+   },
+   {
+    "player_id": 6257,
+    "name": "Juan Soriano",
+    "teams": "Leganés",
+    "np_shots": 1,
+    "own_goals": 1
+   },
+   {
+    "player_id": 6982,
+    "name": "Ivan Provedel",
+    "teams": "Spezia",
+    "np_shots": 1,
+    "own_goals": 1
+   },
+   {
+    "player_id": 6643,
+    "name": "Francisco Vieites",
+    "teams": "Betis",
+    "np_shots": 1,
+    "own_goals": 0
+   },
+   {
+    "player_id": 6709,
+    "name": "Yehvann Diouf",
+    "teams": "Reims",
+    "np_shots": 1,
+    "own_goals": 0
+   },
+   {
+    "player_id": 6167,
+    "name": "Vanja Milinkovic-Savic",
+    "teams": "Torino",
+    "np_shots": 1,
+    "own_goals": 0
+   },
+   {
+    "player_id": 2261,
+    "name": "Jan Oblak",
+    "teams": "Atlético Madrid",
+    "np_shots": 1,
+    "own_goals": 2
+   },
+   {
+    "player_id": 1806,
+    "name": "Alberto Brignoli",
+    "teams": "Benevento",
+    "np_shots": 1,
+    "own_goals": 0
+   },
+   {
+    "player_id": 4193,
+    "name": "Aitor Fernández",
+    "teams": "Osasuna",
+    "np_shots": 1,
+    "own_goals": 0
+   },
+   {
+    "player_id": 3737,
+    "name": "Mike Maignan",
+    "teams": "Lille",
+    "np_shots": 1,
+    "own_goals": 0
+   },
+   {
+    "player_id": 3744,
+    "name": "Ludovic Butelle",
+    "teams": "Angers",
+    "np_shots": 1,
+    "own_goals": 1
+   },
+   {
+    "player_id": 2555,
+    "name": "Remiro",
+    "teams": "Real Sociedad",
+    "np_shots": 1,
+    "own_goals": 0
+   },
+   {
+    "player_id": 1841,
+    "name": "Pierluigi Gollini",
+    "teams": "Napoli",
+    "np_shots": 1,
+    "own_goals": 0
+   },
+   {
+    "player_id": 1651,
+    "name": "Tom Heaton",
+    "teams": "Aston Villa, Burnley",
+    "np_shots": 1,
+    "own_goals": 1
+   },
+   {
+    "player_id": 1609,
+    "name": "Antonio Mirante",
+    "teams": "Bologna",
+    "np_shots": 1,
+    "own_goals": 1
+   },
+   {
+    "player_id": 91,
+    "name": "Ron-Robert Zieler",
+    "teams": "Stuttgart",
+    "np_shots": 0,
+    "own_goals": 1
+   },
+   {
+    "player_id": 281,
+    "name": "Lukas Hradecky",
+    "teams": "Leverkusen",
+    "np_shots": 0,
+    "own_goals": 1
+   },
+   {
+    "player_id": 199,
+    "name": "Yann Sommer",
+    "teams": "Gladbach",
+    "np_shots": 0,
+    "own_goals": 1
+   },
+   {
+    "player_id": 233,
+    "name": "Ramazan Özcan",
+    "teams": "Leverkusen",
+    "np_shots": 0,
+    "own_goals": 1
+   },
+   {
+    "player_id": 4984,
+    "name": "Wladimiro Falcone",
+    "teams": "Lecce",
+    "np_shots": 0,
+    "own_goals": 1
+   },
+   {
+    "player_id": 4956,
+    "name": "Michele Cerofolini",
+    "teams": "Frosinone",
+    "np_shots": 0,
+    "own_goals": 1
+   },
+   {
+    "player_id": 4401,
+    "name": "Emiliano Martinez",
+    "teams": "Aston Villa",
+    "np_shots": 0,
+    "own_goals": 3
+   },
+   {
+    "player_id": 3520,
+    "name": "Rémy Vercoutre",
+    "teams": "Caen",
+    "np_shots": 0,
+    "own_goals": 1
+   },
+   {
+    "player_id": 3591,
+    "name": "Dimitry Bertaud",
+    "teams": "Montpellier",
+    "np_shots": 0,
+    "own_goals": 1
+   },
+   {
+    "player_id": 3451,
+    "name": "Benjamin Lecomte",
+    "teams": "Espanyol, Montpellier",
+    "np_shots": 0,
+    "own_goals": 3
+   },
+   {
+    "player_id": 3468,
+    "name": "Jonas Lössl",
+    "teams": "Huddersfield",
+    "np_shots": 0,
+    "own_goals": 1
+   },
+   {
+    "player_id": 3518,
+    "name": "Jessy Moulin",
+    "teams": "Saint-Étienne",
+    "np_shots": 0,
+    "own_goals": 1
+   },
+   {
+    "player_id": 3269,
+    "name": "Anthony Lopes",
+    "teams": "Lyon",
+    "np_shots": 0,
+    "own_goals": 3
+   },
+   {
+    "player_id": 2639,
+    "name": "Alexander Nübel",
+    "teams": "Monaco, Schalke 04, Stuttgart",
+    "np_shots": 0,
+    "own_goals": 3
+   },
+   {
+    "player_id": 3301,
+    "name": "Salvatore Sirigu",
+    "teams": "Genoa",
+    "np_shots": 0,
+    "own_goals": 1
+   },
+   {
+    "player_id": 2190,
+    "name": "Vicente Guaita",
+    "teams": "Celta Vigo, Crystal Palace",
+    "np_shots": 0,
+    "own_goals": 2
+   },
+   {
+    "player_id": 2310,
+    "name": "Alphonse Areola",
+    "teams": "West Ham",
+    "np_shots": 0,
+    "own_goals": 2
+   },
+   {
+    "player_id": 2392,
+    "name": "Gorka Iraizoz",
+    "teams": "Girona",
+    "np_shots": 0,
+    "own_goals": 1
+   },
+   {
+    "player_id": 2415,
+    "name": "David Soria",
+    "teams": "Getafe",
+    "np_shots": 0,
+    "own_goals": 2
+   },
+   {
+    "player_id": 2475,
+    "name": "Jaume",
+    "teams": "Valencia",
+    "np_shots": 0,
+    "own_goals": 1
+   },
+   {
+    "player_id": 1532,
+    "name": "Emiliano Viviano",
+    "teams": "Sampdoria",
+    "np_shots": 0,
+    "own_goals": 1
+   },
+   {
+    "player_id": 1670,
+    "name": "Steve Mandanda",
+    "teams": "Rennes",
+    "np_shots": 0,
+    "own_goals": 1
+   },
+   {
+    "player_id": 1830,
+    "name": "Ionut Radu",
+    "teams": "Cremonese",
+    "np_shots": 0,
+    "own_goals": 1
+   },
+   {
+    "player_id": 1873,
+    "name": "Nicola Leali",
+    "teams": "Genoa",
+    "np_shots": 0,
+    "own_goals": 1
+   },
+   {
+    "player_id": 1892,
+    "name": "Alex Meret",
+    "teams": "Napoli",
+    "np_shots": 0,
+    "own_goals": 1
+   },
+   {
+    "player_id": 181,
+    "name": "Bernd Leno",
+    "teams": "Arsenal, Fulham",
+    "np_shots": 0,
+    "own_goals": 2
+   },
+   {
+    "player_id": 741,
+    "name": "Jordan Pickford",
+    "teams": "Everton",
+    "np_shots": 0,
+    "own_goals": 1
+   },
+   {
+    "player_id": 637,
+    "name": "Hugo Lloris",
+    "teams": "Tottenham",
+    "np_shots": 0,
+    "own_goals": 1
+   },
+   {
+    "player_id": 982,
+    "name": "Tim Krul",
+    "teams": "Norwich City",
+    "np_shots": 0,
+    "own_goals": 2
+   },
+   {
+    "player_id": 856,
+    "name": "Jack Butland",
+    "teams": "Stoke City",
+    "np_shots": 0,
+    "own_goals": 1
+   },
+   {
+    "player_id": 780,
+    "name": "Karl Darlow",
+    "teams": "Newcastle Utd",
+    "np_shots": 0,
+    "own_goals": 1
+   },
+   {
+    "player_id": 1132,
+    "name": "Gabriel",
+    "teams": "Lecce",
+    "np_shots": 0,
+    "own_goals": 1
+   },
+   {
+    "player_id": 1116,
+    "name": "Gianluigi Donnarumma",
+    "teams": "Milan",
+    "np_shots": 0,
+    "own_goals": 1
+   },
+   {
+    "player_id": 1392,
+    "name": "Luigi Sepe",
+    "teams": "Parma",
+    "np_shots": 0,
+    "own_goals": 1
+   },
+   {
+    "player_id": 1480,
+    "name": "Gianluca Pegolo",
+    "teams": "Sassuolo",
+    "np_shots": 0,
+    "own_goals": 1
+   },
+   {
+    "player_id": 1505,
+    "name": "Samir Handanovic",
+    "teams": "Inter",
+    "np_shots": 0,
+    "own_goals": 2
+   },
+   {
+    "player_id": 7027,
+    "name": "Arijanet Muric",
+    "teams": "Burnley",
+    "np_shots": 0,
+    "own_goals": 1
+   },
+   {
+    "player_id": 6962,
+    "name": "Robin Olsen",
+    "teams": "Cagliari",
+    "np_shots": 0,
+    "own_goals": 1
+   },
+   {
+    "player_id": 6733,
+    "name": "Anthony Racioppi",
+    "teams": "Dijon",
+    "np_shots": 0,
+    "own_goals": 1
+   },
+   {
+    "player_id": 6636,
+    "name": "Gaetan Poussin",
+    "teams": "Bordeaux",
+    "np_shots": 0,
+    "own_goals": 1
+   },
+   {
+    "player_id": 6132,
+    "name": "Marco Silvestri",
+    "teams": "Hellas Verona",
+    "np_shots": 0,
+    "own_goals": 1
+   },
+   {
+    "player_id": 6507,
+    "name": "Semuel Pizzignacco",
+    "teams": "Monza",
+    "np_shots": 0,
+    "own_goals": 1
+   },
+   {
+    "player_id": 6596,
+    "name": "Finn Dahmen",
+    "teams": "Augsburg",
+    "np_shots": 0,
+    "own_goals": 1
+   },
+   {
+    "player_id": 6082,
+    "name": "Jiri Pavlenka",
+    "teams": "Werder Bremen",
+    "np_shots": 0,
+    "own_goals": 1
+   },
+   {
+    "player_id": 5288,
+    "name": "Gregor Kobel",
+    "teams": "Dortmund",
+    "np_shots": 0,
+    "own_goals": 1
+   },
+   {
+    "player_id": 5172,
+    "name": "Juan Pérez",
+    "teams": "Osasuna",
+    "np_shots": 0,
+    "own_goals": 1
+   },
+   {
+    "player_id": 5109,
+    "name": "Rui Silva",
+    "teams": "Betis",
+    "np_shots": 0,
+    "own_goals": 1
+   },
+   {
+    "player_id": 5185,
+    "name": "Unai Simón",
+    "teams": "Athletic Club",
+    "np_shots": 0,
+    "own_goals": 2
+   },
+   {
+    "player_id": 6075,
+    "name": "Antonio Sivera",
+    "teams": "Alavés",
+    "np_shots": 0,
+    "own_goals": 1
+   },
+   {
+    "player_id": 5974,
+    "name": "Bingourou Kamara",
+    "teams": "Strasbourg",
+    "np_shots": 0,
+    "own_goals": 1
+   },
+   {
+    "player_id": 7095,
+    "name": "Juan Musso",
+    "teams": "Atalanta",
+    "np_shots": 0,
+    "own_goals": 1
+   },
+   {
+    "player_id": 7235,
+    "name": "Jason Steele",
+    "teams": "Brighton",
+    "np_shots": 0,
+    "own_goals": 1
+   },
+   {
+    "player_id": 8971,
+    "name": "Saturnin Allagbe",
+    "teams": "Dijon",
+    "np_shots": 0,
+    "own_goals": 1
+   },
+   {
+    "player_id": 8881,
+    "name": "Lorenzo Montipò",
+    "teams": "Benevento, Hellas Verona",
+    "np_shots": 0,
+    "own_goals": 2
+   },
+   {
+    "player_id": 8776,
+    "name": "Wes Foderingham",
+    "teams": "Sheffield Utd",
+    "np_shots": 0,
+    "own_goals": 1
+   },
+   {
+    "player_id": 8678,
+    "name": "Jonas Omlin",
+    "teams": "Montpellier",
+    "np_shots": 0,
+    "own_goals": 1
+   },
+   {
+    "player_id": 8326,
+    "name": "Maduka Okoye",
+    "teams": "Udinese",
+    "np_shots": 0,
+    "own_goals": 1
+   },
+   {
+    "player_id": 7818,
+    "name": "Florian Kastenmeier",
+    "teams": "Düsseldorf",
+    "np_shots": 0,
+    "own_goals": 1
+   },
+   {
+    "player_id": 7859,
+    "name": "Sergio Herrera",
+    "teams": "Osasuna",
+    "np_shots": 0,
+    "own_goals": 2
+   },
+   {
+    "player_id": 7955,
+    "name": "Jesse Joronen",
+    "teams": "Venezia",
+    "np_shots": 0,
+    "own_goals": 1
+   },
+   {
+    "player_id": 9847,
+    "name": "Luís Maximiano",
+    "teams": "Granada",
+    "np_shots": 0,
+    "own_goals": 1
+   },
+   {
+    "player_id": 9740,
+    "name": "José Sá",
+    "teams": "Wolves",
+    "np_shots": 0,
+    "own_goals": 1
+   },
+   {
+    "player_id": 9638,
+    "name": "Arthur Desmas",
+    "teams": "Clermont Foot",
+    "np_shots": 0,
+    "own_goals": 1
+   },
+   {
+    "player_id": 10913,
+    "name": "André Onana",
+    "teams": "Inter",
+    "np_shots": 0,
+    "own_goals": 1
+   },
+   {
+    "player_id": 10808,
+    "name": "Daniel Iversen",
+    "teams": "Leicester City",
+    "np_shots": 0,
+    "own_goals": 1
+   },
+   {
+    "player_id": 11781,
+    "name": "Philipp Köhn",
+    "teams": "Monaco",
+    "np_shots": 0,
+    "own_goals": 1
+   },
+   {
+    "player_id": 12075,
+    "name": "Kauã Santos",
+    "teams": "Eint Frankfurt",
+    "np_shots": 0,
+    "own_goals": 1
+   },
+   {
+    "player_id": 12227,
+    "name": "Álex Padilla",
+    "teams": "Athletic Club",
+    "np_shots": 0,
+    "own_goals": 1
+   }
+  ]
+ },
+ "minutes_after_cutoff": {
+  "player_seasons_estimated_from_club_share": 4
+ },
+ "linked_seasons_without_understat_shots": {
+  "with_0_fbref_shots": 1163,
+  "with_fbref_shots": 5,
+  "most_fbref_shots": 2.0,
+  "only_after_cutoff": 58
+ },
+ "share_priors": [
+  {
+   "season": 2017,
+   "position": "AM_W",
+   "corner": 0.046111407045520345,
+   "set_piece": 0.0839162508294095,
+   "k_set_piece": 30.902363017792954,
+   "headed": 0.09445329036784184,
+   "k_headed": 12.207157299553158,
+   "player_seasons_with_shots": 507
+  },
+  {
+   "season": 2017,
+   "position": "CB",
+   "corner": 0.571233143966829,
+   "set_piece": 0.8194034802041126,
+   "k_set_piece": 11.958788125564714,
+   "headed": 0.5503393289377316,
+   "k_headed": 9.542270954154569,
+   "player_seasons_with_shots": 403
+  },
+  {
+   "season": 2017,
+   "position": "CF",
+   "corner": 0.08690328836758399,
+   "set_piece": 0.14201822549039228,
+   "k_set_piece": 48.08817274753242,
+   "headed": 0.20554747635343382,
+   "k_headed": 19.93087317030821,
+   "player_seasons_with_shots": 306
+  },
+  {
+   "season": 2017,
+   "position": "DM_CM",
+   "corner": 0.14113538894906555,
+   "set_piece": 0.20116813476490575,
+   "k_set_piece": 8.030862675157284,
+   "headed": 0.13459491891186495,
+   "k_headed": 6.6775345146516205,
+   "player_seasons_with_shots": 489
+  },
+  {
+   "season": 2017,
+   "position": "FB",
+   "corner": 0.15090325034407884,
+   "set_piece": 0.2076284892850079,
+   "k_set_piece": 9.63239037794977,
+   "headed": 0.08976557812917739,
+   "k_headed": 5.354849543557176,
+   "player_seasons_with_shots": 384
+  },
+  {
+   "season": 2017,
+   "position": "unresolved",
+   "corner": 0.12989386489602117,
+   "set_piece": 0.12989386489602117,
+   "k_set_piece": 4.985739724444494,
+   "headed": 0.19342266750037393,
+   "k_headed": 0.7942097665210905,
+   "player_seasons_with_shots": 39
+  },
+  {
+   "season": 2018,
+   "position": "AM_W",
+   "corner": 0.054232084544065876,
+   "set_piece": 0.08032296290491017,
+   "k_set_piece": 42.218294378137685,
+   "headed": 0.09379886141771661,
+   "k_headed": 14.830709456466783,
+   "player_seasons_with_shots": 466
+  },
+  {
+   "season": 2018,
+   "position": "CB",
+   "corner": 0.5855461143760451,
+   "set_piece": 0.8487267727764531,
+   "k_set_piece": 13.62388689758332,
+   "headed": 0.5592546849778224,
+   "k_headed": 13.919341675022537,
+   "player_seasons_with_shots": 417
+  },
+  {
+   "season": 2018,
+   "position": "CF",
+   "corner": 0.08921495201127042,
+   "set_piece": 0.1450570340551115,
+   "k_set_piece": 42.7678936495847,
+   "headed": 0.21678465575563183,
+   "k_headed": 15.937980651420961,
+   "player_seasons_with_shots": 325
+  },
+  {
+   "season": 2018,
+   "position": "DM_CM",
+   "corner": 0.1453627087901379,
+   "set_piece": 0.2008954251928031,
+   "k_set_piece": 7.299749411327719,
+   "headed": 0.14173433205124839,
+   "k_headed": 4.271238449848564,
+   "player_seasons_with_shots": 497
+  },
+  {
+   "season": 2018,
+   "position": "FB",
+   "corner": 0.12653517226632266,
+   "set_piece": 0.17460321956929398,
+   "k_set_piece": 15.121335779162735,
+   "headed": 0.08995553470279118,
+   "k_headed": 4.810198294440015,
+   "player_seasons_with_shots": 376
+  },
+  {
+   "season": 2018,
+   "position": "unresolved",
+   "corner": 0.07784451290324852,
+   "set_piece": 0.1370676491736835,
+   "k_set_piece": 6.9103141036203635,
+   "headed": 0.14786998690717923,
+   "k_headed": 2000.0,
+   "player_seasons_with_shots": 45
+  },
+  {
+   "season": 2019,
+   "position": "AM_W",
+   "corner": 0.049032003466824334,
+   "set_piece": 0.07574389753452965,
+   "k_set_piece": 45.70092134762141,
+   "headed": 0.10011315678355749,
+   "k_headed": 14.30258620179953,
+   "player_seasons_with_shots": 486
+  },
+  {
+   "season": 2019,
+   "position": "CB",
+   "corner": 0.5792626384962448,
+   "set_piece": 0.8601957964820596,
+   "k_set_piece": 10.358416505379887,
+   "headed": 0.5572146608409395,
+   "k_headed": 7.414330899167858,
+   "player_seasons_with_shots": 386
+  },
+  {
+   "season": 2019,
+   "position": "CF",
+   "corner": 0.09445001889728448,
+   "set_piece": 0.14493112653047477,
+   "k_set_piece": 41.971698176393474,
+   "headed": 0.19849787422896015,
+   "k_headed": 27.81575095701015,
+   "player_seasons_with_shots": 314
+  },
+  {
+   "season": 2019,
+   "position": "DM_CM",
+   "corner": 0.1413268283034273,
+   "set_piece": 0.20298273204326292,
+   "k_set_piece": 6.736649699726688,
+   "headed": 0.12462640769762343,
+   "k_headed": 5.15457444157945,
+   "player_seasons_with_shots": 493
+  },
+  {
+   "season": 2019,
+   "position": "FB",
+   "corner": 0.1485707201001475,
+   "set_piece": 0.2023156830310228,
+   "k_set_piece": 7.814355181151921,
+   "headed": 0.11366051240003042,
+   "k_headed": 3.814030158602119,
+   "player_seasons_with_shots": 386
+  },
+  {
+   "season": 2019,
+   "position": "unresolved",
+   "corner": 0.07564752213457898,
+   "set_piece": 0.10913613533885161,
+   "k_set_piece": 2000.0,
+   "headed": 0.18727458421349252,
+   "k_headed": 2000.0,
+   "player_seasons_with_shots": 27
+  },
+  {
+   "season": 2020,
+   "position": "AM_W",
+   "corner": 0.05465131703397458,
+   "set_piece": 0.08494228184036878,
+   "k_set_piece": 22.25395997449789,
+   "headed": 0.0916618076898656,
+   "k_headed": 22.044671714006242,
+   "player_seasons_with_shots": 509
+  },
+  {
+   "season": 2020,
+   "position": "CB",
+   "corner": 0.578875536845304,
+   "set_piece": 0.8397616972924151,
+   "k_set_piece": 11.341001829300348,
+   "headed": 0.5637654342475699,
+   "k_headed": 9.425577658062368,
+   "player_seasons_with_shots": 421
+  },
+  {
+   "season": 2020,
+   "position": "CF",
+   "corner": 0.07915325588211944,
+   "set_piece": 0.13266942657064235,
+   "k_set_piece": 39.652170866195746,
+   "headed": 0.21133205816994197,
+   "k_headed": 18.35836094766719,
+   "player_seasons_with_shots": 338
+  },
+  {
+   "season": 2020,
+   "position": "DM_CM",
+   "corner": 0.14185832124734182,
+   "set_piece": 0.20582352392441322,
+   "k_set_piece": 8.131501161070956,
+   "headed": 0.14875079598765717,
+   "k_headed": 5.185849630655332,
+   "player_seasons_with_shots": 471
+  },
+  {
+   "season": 2020,
+   "position": "FB",
+   "corner": 0.12360061969053707,
+   "set_piece": 0.16842503943352494,
+   "k_set_piece": 6.0553571006978935,
+   "headed": 0.11247073543412581,
+   "k_headed": 4.803029941887122,
+   "player_seasons_with_shots": 412
+  },
+  {
+   "season": 2020,
+   "position": "unresolved",
+   "corner": 0.12515000489245515,
+   "set_piece": 0.16978622020312667,
+   "k_set_piece": 55.235182048459095,
+   "headed": 0.24372023786459013,
+   "k_headed": 3.0452665721405703,
+   "player_seasons_with_shots": 42
+  },
+  {
+   "season": 2021,
+   "position": "AM_W",
+   "corner": 0.052101472969579676,
+   "set_piece": 0.08167626928627203,
+   "k_set_piece": 114.21219870420934,
+   "headed": 0.08827708890444218,
+   "k_headed": 21.71566561897885,
+   "player_seasons_with_shots": 508
+  },
+  {
+   "season": 2021,
+   "position": "CB",
+   "corner": 0.5844515255555719,
+   "set_piece": 0.8337225377261371,
+   "k_set_piece": 10.301027161461661,
+   "headed": 0.5401945647977773,
+   "k_headed": 8.176979588817707,
+   "player_seasons_with_shots": 441
+  },
+  {
+   "season": 2021,
+   "position": "CF",
+   "corner": 0.08933102281391016,
+   "set_piece": 0.13737512775493602,
+   "k_set_piece": 67.4802247360135,
+   "headed": 0.20856234662961182,
+   "k_headed": 16.50114735978591,
+   "player_seasons_with_shots": 353
+  },
+  {
+   "season": 2021,
+   "position": "DM_CM",
+   "corner": 0.15656894954614606,
+   "set_piece": 0.22771619021208628,
+   "k_set_piece": 7.113745047500986,
+   "headed": 0.14324805254796774,
+   "k_headed": 5.961879679684448,
+   "player_seasons_with_shots": 505
+  },
+  {
+   "season": 2021,
+   "position": "FB",
+   "corner": 0.12501223690602925,
+   "set_piece": 0.1811637915111951,
+   "k_set_piece": 6.222489872960296,
+   "headed": 0.10962197492114023,
+   "k_headed": 3.9863336027017704,
+   "player_seasons_with_shots": 395
+  },
+  {
+   "season": 2021,
+   "position": "unresolved",
+   "corner": 0.14205888750811044,
+   "set_piece": 0.20738205739942978,
+   "k_set_piece": 1.6797457330041268,
+   "headed": 0.23409413930125564,
+   "k_headed": 2.9153092345086016,
+   "player_seasons_with_shots": 64
+  },
+  {
+   "season": 2022,
+   "position": "AM_W",
+   "corner": 0.06122666726532606,
+   "set_piece": 0.08762469384295762,
+   "k_set_piece": 39.204263338726896,
+   "headed": 0.10116115299406829,
+   "k_headed": 12.520765947448949,
+   "player_seasons_with_shots": 527
+  },
+  {
+   "season": 2022,
+   "position": "CB",
+   "corner": 0.5959452603274569,
+   "set_piece": 0.8315609186510283,
+   "k_set_piece": 15.717486111645105,
+   "headed": 0.5784456201513447,
+   "k_headed": 12.22961074486826,
+   "player_seasons_with_shots": 432
+  },
+  {
+   "season": 2022,
+   "position": "CF",
+   "corner": 0.09261050245155152,
+   "set_piece": 0.13557474292109734,
+   "k_set_piece": 45.025264739407994,
+   "headed": 0.22608561388962115,
+   "k_headed": 19.32719297184648,
+   "player_seasons_with_shots": 311
+  },
+  {
+   "season": 2022,
+   "position": "DM_CM",
+   "corner": 0.1502893208064365,
+   "set_piece": 0.2114420741346743,
+   "k_set_piece": 7.811512563762141,
+   "headed": 0.138575838687284,
+   "k_headed": 7.626062718494259,
+   "player_seasons_with_shots": 480
+  },
+  {
+   "season": 2022,
+   "position": "FB",
+   "corner": 0.13809532836506141,
+   "set_piece": 0.1818367736087238,
+   "k_set_piece": 5.14273930298093,
+   "headed": 0.1267082128948764,
+   "k_headed": 4.124982251570401,
+   "player_seasons_with_shots": 412
+  },
+  {
+   "season": 2022,
+   "position": "unresolved",
+   "corner": 0.16937240257930758,
+   "set_piece": 0.22592918847400537,
+   "k_set_piece": 2.730511012490282,
+   "headed": 0.13932363174318235,
+   "k_headed": 4.638967604283726,
+   "player_seasons_with_shots": 69
+  },
+  {
+   "season": 2023,
+   "position": "AM_W",
+   "corner": 0.06126572269489011,
+   "set_piece": 0.08838040145818907,
+   "k_set_piece": 31.648904831454537,
+   "headed": 0.10143519344818304,
+   "k_headed": 16.233262263047497,
+   "player_seasons_with_shots": 526
+  },
+  {
+   "season": 2023,
+   "position": "CB",
+   "corner": 0.5508234028594455,
+   "set_piece": 0.7954576367597197,
+   "k_set_piece": 9.526565830254038,
+   "headed": 0.5434495395909079,
+   "k_headed": 7.643063502943685,
+   "player_seasons_with_shots": 428
+  },
+  {
+   "season": 2023,
+   "position": "CF",
+   "corner": 0.09909833485894999,
+   "set_piece": 0.14569493180022755,
+   "k_set_piece": 63.014993649399685,
+   "headed": 0.2169980802299169,
+   "k_headed": 17.1835810094169,
+   "player_seasons_with_shots": 323
+  },
+  {
+   "season": 2023,
+   "position": "DM_CM",
+   "corner": 0.1487019296566594,
+   "set_piece": 0.2049287355536256,
+   "k_set_piece": 8.609325976242665,
+   "headed": 0.1405627117961028,
+   "k_headed": 5.523987431654341,
+   "player_seasons_with_shots": 479
+  },
+  {
+   "season": 2023,
+   "position": "FB",
+   "corner": 0.16237703066145667,
+   "set_piece": 0.2123647575042856,
+   "k_set_piece": 6.445964172843062,
+   "headed": 0.12900743333705503,
+   "k_headed": 4.947663351688795,
+   "player_seasons_with_shots": 411
+  },
+  {
+   "season": 2023,
+   "position": "unresolved",
+   "corner": 0.104569828841643,
+   "set_piece": 0.17830051003629938,
+   "k_set_piece": 50.52415559197614,
+   "headed": 0.20235964921427105,
+   "k_headed": 6.666568376676899,
+   "player_seasons_with_shots": 46
+  },
+  {
+   "season": 2024,
+   "position": "AM_W",
+   "corner": 0.054668530541470056,
+   "set_piece": 0.08261486004298595,
+   "k_set_piece": 77.48839337290208,
+   "headed": 0.10365189196922353,
+   "k_headed": 15.51744540533332,
+   "player_seasons_with_shots": 561
+  },
+  {
+   "season": 2024,
+   "position": "CB",
+   "corner": 0.5832191553643804,
+   "set_piece": 0.7876164059658219,
+   "k_set_piece": 8.503160475613981,
+   "headed": 0.5690892711381392,
+   "k_headed": 8.659614706517244,
+   "player_seasons_with_shots": 441
+  },
+  {
+   "season": 2024,
+   "position": "CF",
+   "corner": 0.0876233477755096,
+   "set_piece": 0.1380775166301927,
+   "k_set_piece": 94.4479626536079,
+   "headed": 0.22179355050957572,
+   "k_headed": 20.19488369706901,
+   "player_seasons_with_shots": 299
+  },
+  {
+   "season": 2024,
+   "position": "DM_CM",
+   "corner": 0.1627704259367489,
+   "set_piece": 0.22778991866360065,
+   "k_set_piece": 10.704275104052195,
+   "headed": 0.15377795961156449,
+   "k_headed": 4.879645575072652,
+   "player_seasons_with_shots": 470
+  },
+  {
+   "season": 2024,
+   "position": "FB",
+   "corner": 0.14126270122847046,
+   "set_piece": 0.18600393715759356,
+   "k_set_piece": 7.461942309924041,
+   "headed": 0.12750567266700716,
+   "k_headed": 4.503219270320111,
+   "player_seasons_with_shots": 399
+  },
+  {
+   "season": 2024,
+   "position": "unresolved",
+   "corner": 0.06373943852141292,
+   "set_piece": 0.10376081555503938,
+   "k_set_piece": 2000.0,
+   "headed": 0.086882094660408,
+   "k_headed": 2000.0,
+   "player_seasons_with_shots": 48
+  }
+ ],
+ "match_rate": {
+  "all": {
+   "player_seasons": 19741,
+   "covered": 0.9992908160680817,
+   "linked_to_understat_id": 0.9471151410769465,
+   "linked_among_those_with_fbref_shots": 0.9993156544054748,
+   "status": {
+    "matched_shots": 17471,
+    "matched_zero": 1226,
+    "zero_shot_player": 1030,
+    "unmatched": 14
+   }
+  },
+  "regulars": {
+   "player_seasons": 11963,
+   "covered": 1.0,
+   "linked_to_understat_id": 0.9996656357101061,
+   "linked_among_those_with_fbref_shots": 1.0,
+   "status": {
+    "matched_shots": 11914,
+    "matched_zero": 45,
+    "zero_shot_player": 4
+   }
+  },
+  "all_by_season": {
+   "2017": {
+    "player_seasons": 2366,
+    "covered": 0.9991546914623838,
+    "linked_to_understat_id": 0.9442096365173288,
+    "linked_among_those_with_fbref_shots": 1.0,
+    "status": {
+     "matched_shots": 2128,
+     "zero_shot_player": 130,
+     "matched_zero": 106,
+     "unmatched": 2
+    }
+   },
+   "2018": {
+    "player_seasons": 2357,
+    "covered": 0.9995757318625371,
+    "linked_to_understat_id": 0.9558761137038608,
+    "linked_among_those_with_fbref_shots": 0.999529854254819,
+    "status": {
+     "matched_shots": 2126,
+     "matched_zero": 127,
+     "zero_shot_player": 103,
+     "unmatched": 1
+    }
+   },
+   "2019": {
+    "player_seasons": 2411,
+    "covered": 0.9991704686851929,
+    "linked_to_understat_id": 0.9614267938614682,
+    "linked_among_those_with_fbref_shots": 0.99907019990702,
+    "status": {
+     "matched_shots": 2092,
+     "matched_zero": 226,
+     "zero_shot_player": 91,
+     "unmatched": 2
+    }
+   },
+   "2020": {
+    "player_seasons": 2499,
+    "covered": 0.9987995198079231,
+    "linked_to_understat_id": 0.9471788715486195,
+    "linked_among_those_with_fbref_shots": 0.9986320109439124,
+    "status": {
+     "matched_shots": 2194,
+     "matched_zero": 173,
+     "zero_shot_player": 129,
+     "unmatched": 3
+    }
+   },
+   "2021": {
+    "player_seasons": 2576,
+    "covered": 0.9992236024844721,
+    "linked_to_understat_id": 0.9499223602484472,
+    "linked_among_those_with_fbref_shots": 0.9991181657848325,
+    "status": {
+     "matched_shots": 2267,
+     "matched_zero": 180,
+     "zero_shot_player": 127,
+     "unmatched": 2
+    }
+   },
+   "2022": {
+    "player_seasons": 2523,
+    "covered": 0.9996036464526358,
+    "linked_to_understat_id": 0.9472849782005549,
+    "linked_among_those_with_fbref_shots": 0.999552171965965,
+    "status": {
+     "matched_shots": 2231,
+     "matched_zero": 159,
+     "zero_shot_player": 132,
+     "unmatched": 1
+    }
+   },
+   "2023": {
+    "player_seasons": 2509,
+    "covered": 0.9996014348345954,
+    "linked_to_understat_id": 0.9434037465125548,
+    "linked_among_those_with_fbref_shots": 0.9995483288166215,
+    "status": {
+     "matched_shots": 2214,
+     "matched_zero": 153,
+     "zero_shot_player": 141,
+     "unmatched": 1
+    }
+   },
+   "2024": {
+    "player_seasons": 2500,
+    "covered": 0.9992,
+    "linked_to_understat_id": 0.9284,
+    "linked_among_those_with_fbref_shots": 0.9990990990990991,
+    "status": {
+     "matched_shots": 2219,
+     "zero_shot_player": 177,
+     "matched_zero": 102,
+     "unmatched": 2
+    }
+   }
+  },
+  "regulars_by_season": {
+   "2017": {
+    "player_seasons": 1516,
+    "covered": 1.0,
+    "linked_to_understat_id": 0.9980211081794196,
+    "linked_among_those_with_fbref_shots": 1.0,
+    "status": {
+     "matched_shots": 1507,
+     "matched_zero": 6,
+     "zero_shot_player": 3
+    }
+   },
+   "2018": {
+    "player_seasons": 1483,
+    "covered": 1.0,
+    "linked_to_understat_id": 1.0,
+    "linked_among_those_with_fbref_shots": 1.0,
+    "status": {
+     "matched_shots": 1480,
+     "matched_zero": 3
+    }
+   },
+   "2019": {
+    "player_seasons": 1460,
+    "covered": 1.0,
+    "linked_to_understat_id": 1.0,
+    "linked_among_those_with_fbref_shots": 1.0,
+    "status": {
+     "matched_shots": 1443,
+     "matched_zero": 17
+    }
+   },
+   "2020": {
+    "player_seasons": 1521,
+    "covered": 1.0,
+    "linked_to_understat_id": 1.0,
+    "linked_among_those_with_fbref_shots": 1.0,
+    "status": {
+     "matched_shots": 1519,
+     "matched_zero": 2
+    }
+   },
+   "2021": {
+    "player_seasons": 1511,
+    "covered": 1.0,
+    "linked_to_understat_id": 1.0,
+    "linked_among_those_with_fbref_shots": 1.0,
+    "status": {
+     "matched_shots": 1506,
+     "matched_zero": 5
+    }
+   },
+   "2022": {
+    "player_seasons": 1515,
+    "covered": 1.0,
+    "linked_to_understat_id": 1.0,
+    "linked_among_those_with_fbref_shots": 1.0,
+    "status": {
+     "matched_shots": 1506,
+     "matched_zero": 9
+    }
+   },
+   "2023": {
+    "player_seasons": 1499,
+    "covered": 1.0,
+    "linked_to_understat_id": 1.0,
+    "linked_among_those_with_fbref_shots": 1.0,
+    "status": {
+     "matched_shots": 1498,
+     "matched_zero": 1
+    }
+   },
+   "2024": {
+    "player_seasons": 1458,
+    "covered": 1.0,
+    "linked_to_understat_id": 0.9993141289437586,
+    "linked_among_those_with_fbref_shots": 1.0,
+    "status": {
+     "matched_shots": 1455,
+     "matched_zero": 2,
+     "zero_shot_player": 1
+    }
+   }
+  },
+  "unmatched_regulars": [],
+  "unmatched_with_most_shots": [
+   {
+    "fbref_player_uid": "adu-ares_2001_esp",
+    "season_start": 2023,
+    "player": "Adu Ares",
+    "primary_club": "Athletic Club",
+    "min": 265,
+    "sh": 4.0
+   },
+   {
+    "fbref_player_uid": "adu-ares_2001_esp",
+    "season_start": 2022,
+    "player": "Adu Ares",
+    "primary_club": "Athletic Club",
+    "min": 84,
+    "sh": 3.0
+   },
+   {
+    "fbref_player_uid": "larra_1997_esp",
+    "season_start": 2019,
+    "player": "Larra",
+    "primary_club": "Athletic Club",
+    "min": 250,
+    "sh": 3.0
+   },
+   {
+    "fbref_player_uid": "tachi_1997_esp",
+    "season_start": 2020,
+    "player": "Tachi",
+    "primary_club": "Alavés",
+    "min": 850,
+    "sh": 3.0
+   },
+   {
+    "fbref_player_uid": "cheick-oumar-conde_2000_gui",
+    "season_start": 2024,
+    "player": "Cheick Oumar Conde",
+    "primary_club": "Venezia",
+    "min": 151,
+    "sh": 1.0
+   },
+   {
+    "fbref_player_uid": "emmanuel-amankwaa-akurugu_2001_gha",
+    "season_start": 2021,
+    "player": "Emmanuel Amankwaa Akurugu",
+    "primary_club": "Getafe",
+    "min": 79,
+    "sh": 1.0
+   },
+   {
+    "fbref_player_uid": "joaquin-munoz_1999_esp",
+    "season_start": 2020,
+    "player": "Joaquín Muñoz",
+    "primary_club": "Huesca",
+    "min": 41,
+    "sh": 1.0
+   },
+   {
+    "fbref_player_uid": "levent-mercan_2000_ger",
+    "season_start": 2019,
+    "player": "Levent Mercan",
+    "primary_club": "Schalke 04",
+    "min": 71,
+    "sh": 1.0
+   },
+   {
+    "fbref_player_uid": "miguel-mari_1997_esp",
+    "season_start": 2018,
+    "player": "Miguel Marí",
+    "primary_club": "Eibar",
+    "min": 69,
+    "sh": 1.0
+   },
+   {
+    "fbref_player_uid": "samuel-loric_2000_fra",
+    "season_start": 2021,
+    "player": "Samuel Loric",
+    "primary_club": "Lorient",
+    "min": 269,
+    "sh": 1.0
+   },
+   {
+    "fbref_player_uid": "tommaso-gabellini_2006_ita",
+    "season_start": 2024,
+    "player": "Tommaso Gabellini",
+    "primary_club": "Torino",
+    "min": 10,
+    "sh": 1.0
+   },
+   {
+    "fbref_player_uid": "tyron-tormin_2001_fra",
+    "season_start": 2020,
+    "player": "Tyron Tormin",
+    "primary_club": "Saint-Étienne",
+    "min": 21,
+    "sh": 1.0
+   },
+   {
+    "fbref_player_uid": "aiden-oneill_1998_aus",
+    "season_start": 2017,
+    "player": "Aiden O'Neill",
+    "primary_club": "Burnley",
+    "min": 1,
+    "sh": NaN
+   },
+   {
+    "fbref_player_uid": "christian-rutjens_na_na",
+    "season_start": 2017,
+    "player": "Christian Rutjens",
+    "primary_club": "Benevento",
+    "min": 1,
+    "sh": NaN
+   }
+  ]
+ },
+ "leaders_2024_25": {
+  "CB by corner xG per 90": [
+   {
+    "player": "Gabriel Magalhães",
+    "primary_club": "Arsenal",
+    "min": 2363,
+    "us_corner_xg_p90": 0.15603779945593488,
+    "us_corner_xg": 4.096859112381935,
+    "us_set_piece_xg": 4.137846898287535,
+    "us_set_piece_goals": 3.0,
+    "us_corner_xg_p90_lg_pos_pct": 99.25373134328358
+   },
+   {
+    "player": "Eric Dier",
+    "primary_club": "Bayern Munich",
+    "min": 1463,
+    "us_corner_xg_p90": 0.1266719183425584,
+    "us_corner_xg": 2.0591224059462547,
+    "us_set_piece_xg": 2.0591224059462547,
+    "us_set_piece_goals": 2.0,
+    "us_corner_xg_p90_lg_pos_pct": 99.25373134328358
+   },
+   {
+    "player": "Aitor Paredes",
+    "primary_club": "Athletic Club",
+    "min": 1812,
+    "us_corner_xg_p90": 0.12109534346208667,
+    "us_corner_xg": 2.4380529150366783,
+    "us_set_piece_xg": 2.492131467908621,
+    "us_set_piece_goals": 3.0,
+    "us_corner_xg_p90_lg_pos_pct": 99.2063492063492
+   },
+   {
+    "player": "Siebe Van Der Heyden",
+    "primary_club": "St. Pauli",
+    "min": 969,
+    "us_corner_xg_p90": 0.10523809344960439,
+    "us_corner_xg": 1.1330634728074074,
+    "us_set_piece_xg": 1.2763056382536888,
+    "us_set_piece_goals": 1.0,
+    "us_corner_xg_p90_lg_pos_pct": 97.76119402985074
+   },
+   {
+    "player": "Willi Orban",
+    "primary_club": "RB Leipzig",
+    "min": 2222,
+    "us_corner_xg_p90": 0.10224462331722814,
+    "us_corner_xg": 2.524306144565344,
+    "us_set_piece_xg": 4.569881346076727,
+    "us_set_piece_goals": 3.0,
+    "us_corner_xg_p90_lg_pos_pct": 96.26865671641791
+   }
+  ],
+  "CB by set-piece xG": [
+   {
+    "player": "Willi Orban",
+    "primary_club": "RB Leipzig",
+    "min": 2222,
+    "us_corner_xg_p90": 0.10224462331722814,
+    "us_corner_xg": 2.524306144565344,
+    "us_set_piece_xg": 4.569881346076727,
+    "us_set_piece_goals": 3.0,
+    "us_corner_xg_p90_lg_pos_pct": 96.26865671641791
+   },
+   {
+    "player": "Gabriel Magalhães",
+    "primary_club": "Arsenal",
+    "min": 2363,
+    "us_corner_xg_p90": 0.15603779945593488,
+    "us_corner_xg": 4.096859112381935,
+    "us_set_piece_xg": 4.137846898287535,
+    "us_set_piece_goals": 3.0,
+    "us_corner_xg_p90_lg_pos_pct": 99.25373134328358
+   },
+   {
+    "player": "Charlie Cresswell",
+    "primary_club": "Toulouse",
+    "min": 2592,
+    "us_corner_xg_p90": 0.06750838898976023,
+    "us_corner_xg": 1.9442416029050946,
+    "us_set_piece_xg": 4.021480211056769,
+    "us_set_piece_goals": 3.0,
+    "us_corner_xg_p90_lg_pos_pct": 92.96875
+   },
+   {
+    "player": "Nikola Milenković",
+    "primary_club": "Nott'ham Forest",
+    "min": 3330,
+    "us_corner_xg_p90": 0.0850111514178885,
+    "us_corner_xg": 3.1454126024618745,
+    "us_set_piece_xg": 3.7019165651872754,
+    "us_set_piece_goals": 5.0,
+    "us_corner_xg_p90_lg_pos_pct": 94.77611940298507
+   },
+   {
+    "player": "Piero Hincapié",
+    "primary_club": "Leverkusen",
+    "min": 2670,
+    "us_corner_xg_p90": 0.0704588507919499,
+    "us_corner_xg": 2.0902792401611805,
+    "us_set_piece_xg": 3.2616453133523464,
+    "us_set_piece_goals": 2.0,
+    "us_corner_xg_p90_lg_pos_pct": 87.31343283582089
+   }
+  ],
+  "CF by headed xG per 90": [
+   {
+    "player": "Alexander Sørloth",
+    "primary_club": "Atlético Madrid",
+    "min": 1566,
+    "us_headed_xg_p90": 0.35624618545688436,
+    "us_headed_xg": 6.198683626949787,
+    "us_headed_shots": 31.0,
+    "us_headed_goals": 3.0,
+    "us_headed_xg_p90_lg_pos_pct": 98.80952380952381
+   },
+   {
+    "player": "Victor Boniface",
+    "primary_club": "Leverkusen",
+    "min": 1008,
+    "us_headed_xg_p90": 0.2729355273601998,
+    "us_headed_xg": 3.056877906434238,
+    "us_headed_shots": 14.0,
+    "us_headed_goals": 1.0,
+    "us_headed_xg_p90_lg_pos_pct": 98.71794871794872
+   },
+   {
+    "player": "Paul Onuachu",
+    "primary_club": "Southampton",
+    "min": 1050,
+    "us_headed_xg_p90": 0.2527097412784185,
+    "us_headed_xg": 2.948280314914882,
+    "us_headed_shots": 28.0,
+    "us_headed_goals": 2.0,
+    "us_headed_xg_p90_lg_pos_pct": 98.38709677419355
+   },
+   {
+    "player": "Patrik Schick",
+    "primary_club": "Leverkusen",
+    "min": 1684,
+    "us_headed_xg_p90": 0.24611874712485102,
+    "us_headed_xg": 4.605155223980546,
+    "us_headed_shots": 24.0,
+    "us_headed_goals": 6.0,
+    "us_headed_xg_p90_lg_pos_pct": 96.15384615384616
+   },
+   {
+    "player": "Christopher Nkunku",
+    "primary_club": "Chelsea",
+    "min": 921,
+    "us_headed_xg_p90": 0.23864705127691216,
+    "us_headed_xg": 2.442154824733734,
+    "us_headed_shots": 9.0,
+    "us_headed_goals": 1.0,
+    "us_headed_xg_p90_lg_pos_pct": 95.16129032258064
+   }
+  ],
+  "CF by headed goals": [
+   {
+    "player": "Chris Wood",
+    "primary_club": "Nott'ham Forest",
+    "min": 2959,
+    "us_headed_xg_p90": 0.16768956814375469,
+    "us_headed_xg": 5.51326035708189,
+    "us_headed_shots": 25.0,
+    "us_headed_goals": 8.0,
+    "us_headed_xg_p90_lg_pos_pct": 69.35483870967742
+   },
+   {
+    "player": "Ante Budimir",
+    "primary_club": "Osasuna",
+    "min": 2952,
+    "us_headed_xg_p90": 0.20286628358895187,
+    "us_headed_xg": 6.654014101717621,
+    "us_headed_shots": 37.0,
+    "us_headed_goals": 7.0,
+    "us_headed_xg_p90_lg_pos_pct": 91.66666666666667
+   },
+   {
+    "player": "Tim Kleindienst",
+    "primary_club": "Gladbach",
+    "min": 2737,
+    "us_headed_xg_p90": 0.1994519805175667,
+    "us_headed_xg": 6.06555634085089,
+    "us_headed_shots": 30.0,
+    "us_headed_goals": 6.0,
+    "us_headed_xg_p90_lg_pos_pct": 88.46153846153847
+   },
+   {
+    "player": "Patrik Schick",
+    "primary_club": "Leverkusen",
+    "min": 1684,
+    "us_headed_xg_p90": 0.24611874712485102,
+    "us_headed_xg": 4.605155223980546,
+    "us_headed_shots": 24.0,
+    "us_headed_goals": 6.0,
+    "us_headed_xg_p90_lg_pos_pct": 96.15384615384616
+   },
+   {
+    "player": "Roberto Piccoli",
+    "primary_club": "Cagliari",
+    "min": 3127,
+    "us_headed_xg_p90": 0.19787410968395802,
+    "us_headed_xg": 6.875026010908186,
+    "us_headed_shots": 31.0,
+    "us_headed_goals": 5.0,
+    "us_headed_xg_p90_lg_pos_pct": 95.45454545454545
+   }
+  ],
+  "attackers with 5+ npxG by set-piece share": [
+   {
+    "player": "Beto",
+    "primary_club": "Everton",
+    "min": 1534,
+    "macro_pos": "CF",
+    "us_npxg": 9.26681112498045,
+    "us_set_piece_xg": 3.337652338668704,
+    "us_set_piece_xg_share": 0.18606064671025552,
+    "us_corner_xg_share": 0.12257115732110822,
+    "us_open_play_xg_p90": 0.34786459632859
+   },
+   {
+    "player": "Jordan Pefok",
+    "primary_club": "Union Berlin",
+    "min": 1288,
+    "macro_pos": "CF",
+    "us_npxg": 5.284522708505392,
+    "us_set_piece_xg": 2.5438443925231695,
+    "us_set_piece_xg_share": 0.18582870264289644,
+    "us_corner_xg_share": 0.10525555095037291,
+    "us_open_play_xg_p90": 0.1915070251850932
+   },
+   {
+    "player": "Marvin Pieringer",
+    "primary_club": "Heidenheim",
+    "min": 2206,
+    "macro_pos": "CF",
+    "us_npxg": 7.224255688488483,
+    "us_set_piece_xg": 2.624239705502987,
+    "us_set_piece_xg_share": 0.18526847125669044,
+    "us_corner_xg_share": 0.0916329536495638,
+    "us_open_play_xg_p90": 0.18504946336406852
+   },
+   {
+    "player": "Ludovic Ajorque",
+    "primary_club": "Brest",
+    "min": 2495,
+    "macro_pos": "CF",
+    "us_npxg": 11.832289828918874,
+    "us_set_piece_xg": 4.002968722954392,
+    "us_set_piece_xg_share": 0.18298502188729812,
+    "us_corner_xg_share": 0.105716445544962,
+    "us_open_play_xg_p90": 0.28242040061595325
+   },
+   {
+    "player": "Victor Boniface",
+    "primary_club": "Leverkusen",
+    "min": 1008,
+    "macro_pos": "CF",
+    "us_npxg": 8.344461700879037,
+    "us_set_piece_xg": 2.851454555056989,
+    "us_set_piece_xg_share": 0.17599080069083936,
+    "us_corner_xg_share": 0.1038265525411392,
+    "us_open_play_xg_p90": 0.4904470665912543
+   }
+  ]
+ },
+ "columns_read": [
+  "fbref_stints.comp_id",
+  "fbref_stints.fbref_player_uid",
+  "fbref_stints.performance_gls",
+  "fbref_stints.player",
+  "fbref_stints.playing_time_min",
+  "fbref_stints.season_start",
+  "fbref_stints.standard_sh",
+  "fbref_stints.team",
+  "fbref_stints.tm_club_id",
+  "fbref_tm_bridge.tm_player_name",
+  "player_season_master.fbref_player_uid",
+  "player_season_master.gls",
+  "player_season_master.min",
+  "player_season_master.player",
+  "player_season_master.primary_club",
+  "player_season_master.primary_league",
+  "player_season_master.season_label",
+  "player_season_master.season_start",
+  "player_season_master.sh",
+  "player_season_master.tm_player_id",
+  "player_tactical_roles.macro_pos"
+ ],
+ "share_check": {
+  "set_piece": {
+   "pairs": 6984,
+   "rmse_shrunk": 0.13036623126681315,
+   "rmse_raw": 0.15530598146150623
+  },
+  "corner": {
+   "pairs": 6984,
+   "rmse_shrunk": 0.12279566932359776,
+   "rmse_raw": 0.15696982916133093
+  },
+  "headed": {
+   "pairs": 6984,
+   "rmse_shrunk": 0.13804582686459585,
+   "rmse_raw": 0.16938601626895386
+  }
+ },
+ "valuation_ablation": {
+  "features": [
+   "us_open_play_xg_p90",
+   "us_set_piece_xg_share",
+   "us_headed_xg_p90",
+   "understat_data_missing"
+  ],
+  "variants": {
+   "Baseline (eb679fc)": {
+    "n_features": 141,
+    "overall": {
+     "n": 7478,
+     "rmse_log": 0.4268802392428374,
+     "mae_log": 0.3350654673872121,
+     "r2_log": 0.8711078105725409,
+     "spearman": 0.9307541798510673,
+     "mdape": 0.27179492922489124,
+     "bias_log": 0.0029015843134019377,
+     "coverage": 0.6529820807702594,
+     "below_p20": 0.156191495052153,
+     "above_p80": 0.19082642417758758,
+     "mean_width": 0.8021007723234592
+    },
+    "rmse_by_season": {
+     "2020": 0.4545175963042228,
+     "2021": 0.419741718385887,
+     "2022": 0.4324729114675262,
+     "2023": 0.41126746347280513,
+     "2024": 0.41396657449560653
+    },
+    "coverage_by_season": {
+     "2020": 0.6927631578947369,
+     "2021": 0.6598279285241562,
+     "2022": 0.5808580858085809,
+     "2023": 0.6784523015343562,
+     "2024": 0.6531751570132589
+    },
+    "rmse_by_position": {
+     "AM_W": 0.4137178307265075,
+     "CB": 0.4363087504292875,
+     "CF": 0.4307618507902874,
+     "DM_CM": 0.42707717279798524,
+     "FB": 0.42689826098665545
+    },
+    "by_league": {
+     "Premier League": {
+      "n": 1538,
+      "mean_log_residual": 0.06389869224616311,
+      "rmse_log": 0.4360968508881124,
+      "coverage": 0.5832249674902471,
+      "Strong Value rate": 0.12743823146944083,
+      "Sell-High rate": 0.2847854356306892
+     },
+     "La Liga": {
+      "n": 1593,
+      "mean_log_residual": -0.049741129824598905,
+      "rmse_log": 0.44992256001033554,
+      "coverage": 0.6522284996861268,
+      "Strong Value rate": 0.17325800376647835,
+      "Sell-High rate": 0.15630885122410546
+     },
+     "Ligue 1": {
+      "n": 1460,
+      "mean_log_residual": -0.006550635728276208,
+      "rmse_log": 0.43137709020620596,
+      "coverage": 0.6486301369863013,
+      "Strong Value rate": 0.15205479452054796,
+      "Sell-High rate": 0.18835616438356165
+     },
+     "Bundesliga": {
+      "n": 1310,
+      "mean_log_residual": 0.006265394231712326,
+      "rmse_log": 0.40264865072317585,
+      "coverage": 0.6786259541984733,
+      "Strong Value rate": 0.13358778625954199,
+      "Sell-High rate": 0.18244274809160305
+     },
+     "Serie A": {
+      "n": 1577,
+      "mean_log_residual": -0.02497168968921519,
+      "rmse_log": 0.40888336113322055,
+      "coverage": 0.7045022194039315,
+      "Strong Value rate": 0.140139505389981,
+      "Sell-High rate": 0.14331008243500318
+     }
+    },
+    "max_abs_bias": 0.06389869224616311,
+    "mean_abs_bias": 0.03028550834399315
+   },
+   "+ Understat shot origin": {
+    "n_features": 145,
+    "overall": {
+     "n": 7478,
+     "rmse_log": 0.426141141991469,
+     "mae_log": 0.33438528975929527,
+     "r2_log": 0.8715537501340811,
+     "spearman": 0.9311320670065965,
+     "mdape": 0.2707401871691897,
+     "bias_log": 0.004812531629675942,
+     "coverage": 0.6454934474458411,
+     "below_p20": 0.1620754212356245,
+     "above_p80": 0.19243113131853437,
+     "mean_width": 0.7987693729502079
+    },
+    "rmse_by_season": {
+     "2020": 0.4543380021307593,
+     "2021": 0.4197529202768728,
+     "2022": 0.4319545414584733,
+     "2023": 0.4113792944033348,
+     "2024": 0.41063244728307
+    },
+    "coverage_by_season": {
+     "2020": 0.6907894736842105,
+     "2021": 0.6505625413633356,
+     "2022": 0.565016501650165,
+     "2023": 0.6771180787191461,
+     "2024": 0.6441032798325191
+    },
+    "rmse_by_position": {
+     "AM_W": 0.414493491804386,
+     "CB": 0.4355296442121426,
+     "CF": 0.4314169734514086,
+     "DM_CM": 0.4248583280721441,
+     "FB": 0.42538733858185335
+    },
+    "by_league": {
+     "Premier League": {
+      "n": 1538,
+      "mean_log_residual": 0.06301666568126589,
+      "rmse_log": 0.4362369688963402,
+      "coverage": 0.5786736020806242,
+      "Strong Value rate": 0.13198959687906373,
+      "Sell-High rate": 0.28543563068920674
+     },
+     "La Liga": {
+      "n": 1593,
+      "mean_log_residual": -0.05174399045459853,
+      "rmse_log": 0.45165415686597304,
+      "coverage": 0.6559949780288763,
+      "Strong Value rate": 0.17200251098556182,
+      "Sell-High rate": 0.1556811048336472
+     },
+     "Ligue 1": {
+      "n": 1460,
+      "mean_log_residual": -0.004716905969446092,
+      "rmse_log": 0.4283191939893454,
+      "coverage": 0.6321917808219178,
+      "Strong Value rate": 0.16232876712328767,
+      "Sell-High rate": 0.19315068493150686
+     },
+     "Bundesliga": {
+      "n": 1310,
+      "mean_log_residual": -0.0003680059857615047,
+      "rmse_log": 0.4002975056229207,
+      "coverage": 0.6702290076335878,
+      "Strong Value rate": 0.14045801526717558,
+      "Sell-High rate": 0.18549618320610686
+     },
+     "Serie A": {
+      "n": 1577,
+      "mean_log_residual": -0.027337220033981792,
+      "rmse_log": 0.4080463350830842,
+      "coverage": 0.6918199112238428,
+      "Strong Value rate": 0.14965123652504755,
+      "Sell-High rate": 0.1439441978440076
+     }
+    },
+    "max_abs_bias": 0.06301666568126589,
+    "mean_abs_bias": 0.02943655762501076
+   },
+   "control: + Understat, shuffled between players": {
+    "n_features": 145,
+    "overall": {
+     "n": 7478,
+     "rmse_log": 0.42657642496961373,
+     "mae_log": 0.33463939028752904,
+     "r2_log": 0.8712912126055181,
+     "spearman": 0.9309876707271075,
+     "mdape": 0.2734894886399178,
+     "bias_log": 0.004565268741448604,
+     "coverage": 0.6468307033966301,
+     "below_p20": 0.15953463492912542,
+     "above_p80": 0.19363466167424445,
+     "mean_width": 0.8028905353867053
+    },
+    "rmse_by_season": {
+     "2020": 0.45359829722340944,
+     "2021": 0.4205824593889497,
+     "2022": 0.43292394668925016,
+     "2023": 0.41144647724517225,
+     "2024": 0.4118119369620437
+    },
+    "coverage_by_season": {
+     "2020": 0.6842105263157895,
+     "2021": 0.6578424884182661,
+     "2022": 0.5775577557755776,
+     "2023": 0.6791194129419613,
+     "2024": 0.6350314026517795
+    },
+    "rmse_by_position": {
+     "AM_W": 0.4140506112804223,
+     "CB": 0.4354603137752135,
+     "CF": 0.4308023542880914,
+     "DM_CM": 0.4254144561334974,
+     "FB": 0.4279312192760849
+    },
+    "by_league": {
+     "Premier League": {
+      "n": 1538,
+      "mean_log_residual": 0.06297483599111416,
+      "rmse_log": 0.43607192507975806,
+      "coverage": 0.5825747724317295,
+      "Strong Value rate": 0.13328998699609884,
+      "Sell-High rate": 0.28023407022106633
+     },
+     "La Liga": {
+      "n": 1593,
+      "mean_log_residual": -0.05008837246160454,
+      "rmse_log": 0.45090970823037924,
+      "coverage": 0.647834274952919,
+      "Strong Value rate": 0.17011927181418707,
+      "Sell-High rate": 0.16509730069052103
+     },
+     "Ligue 1": {
+      "n": 1460,
+      "mean_log_residual": -0.0066081711302978345,
+      "rmse_log": 0.43074318200605016,
+      "coverage": 0.6445205479452055,
+      "Strong Value rate": 0.1506849315068493,
+      "Sell-High rate": 0.1910958904109589
+     },
+     "Bundesliga": {
+      "n": 1310,
+      "mean_log_residual": 0.0020728620859599687,
+      "rmse_log": 0.40135126556530165,
+      "coverage": 0.6725190839694657,
+      "Strong Value rate": 0.13893129770992366,
+      "Sell-High rate": 0.18473282442748093
+     },
+     "Serie A": {
+      "n": 1577,
+      "mean_log_residual": -0.028072999083020262,
+      "rmse_log": 0.4079846033506497,
+      "coverage": 0.689283449587825,
+      "Strong Value rate": 0.14774889029803423,
+      "Sell-High rate": 0.14774889029803423
+     }
+    },
+    "max_abs_bias": 0.06297483599111416,
+    "mean_abs_bias": 0.029963448150399353
+   }
+  },
+  "paired_rmse_difference_vs_baseline": {
+   "+ Understat shot origin": {
+    "diff": -0.0007390972513683924,
+    "ci95_player_bootstrap": [
+     -0.0018273014400005173,
+     0.0003830280703090733
+    ]
+   },
+   "control: + Understat, shuffled between players": {
+    "diff": -0.00030381427322367927,
+    "ci95_player_bootstrap": [
+     -0.001362342562627665,
+     0.0007228820452150853
+    ]
+   }
+  },
+  "seed_replicates": {
+   "replicates": 6,
+   "mean": {
+    "+ Understat shot origin": {
+     "rmse": 0.42624296583791016,
+     "max_abs_bias": 0.05970873069059778,
+     "mean_abs_bias": 0.030025301094135814,
+     "bias Premier League": 0.05970873069059778,
+     "bias La Liga": -0.05264586589278052,
+     "bias Ligue 1": -0.008369888625056434,
+     "bias Bundesliga": 0.00029977167251692133,
+     "bias Serie A": -0.027311986668980062
+    },
+    "Baseline (eb679fc)": {
+     "rmse": 0.42646476488262897,
+     "max_abs_bias": 0.06275367830365959,
+     "mean_abs_bias": 0.030986702294146573,
+     "bias Premier League": 0.06275367830365959,
+     "bias La Liga": -0.05235889376012221,
+     "bias Ligue 1": -0.008233368069520085,
+     "bias Bundesliga": 0.005658341415110231,
+     "bias Serie A": -0.025929229922320735
+    },
+    "control: + Understat, shuffled between players": {
+     "rmse": 0.4272532760940724,
+     "max_abs_bias": 0.06343806656983833,
+     "mean_abs_bias": 0.03029741506765742,
+     "bias Premier League": 0.06343806656983833,
+     "bias La Liga": -0.051433411560970095,
+     "bias Ligue 1": -0.00766307218341739,
+     "bias Bundesliga": 0.0026207459059124204,
+     "bias Serie A": -0.02615178499553346
+    }
+   },
+   "sd": {
+    "+ Understat shot origin": {
+     "rmse": 0.00034186714903064203,
+     "max_abs_bias": 0.0020759217798755974,
+     "mean_abs_bias": 0.0010155641316760787,
+     "bias Premier League": 0.0020759217798755974,
+     "bias La Liga": 0.001659696320973984,
+     "bias Ligue 1": 0.0013697328869941583,
+     "bias Bundesliga": 0.0026261561194636097,
+     "bias Serie A": 0.0015180955456748134
+    },
+    "Baseline (eb679fc)": {
+     "rmse": 0.000551185714724815,
+     "max_abs_bias": 0.0008168735505358427,
+     "mean_abs_bias": 0.0009166916164941246,
+     "bias Premier League": 0.0008168735505358427,
+     "bias La Liga": 0.0016621114056058197,
+     "bias Ligue 1": 0.0019649039095965036,
+     "bias Bundesliga": 0.0018174467037046942,
+     "bias Serie A": 0.0015570314360706385
+    },
+    "control: + Understat, shuffled between players": {
+     "rmse": 0.0005417774222638876,
+     "max_abs_bias": 0.001455733947056444,
+     "mean_abs_bias": 0.0005978719882267028,
+     "bias Premier League": 0.001455733947056444,
+     "bias La Liga": 0.001570828994752936,
+     "bias Ligue 1": 0.0010586429552951464,
+     "bias Bundesliga": 0.0020463586152826597,
+     "bias Serie A": 0.0020388597884358267
+    }
+   },
+   "share_of_replicate_pairs_better_than_B": {
+    "+ Understat shot origin": {
+     "rmse": 0.6111111111111112,
+     "max_abs_bias": 1.0,
+     "mean_abs_bias": 0.75
+    },
+    "control: + Understat, shuffled between players": {
+     "rmse": 0.19444444444444445,
+     "max_abs_bias": 0.3333333333333333,
+     "mean_abs_bias": 0.7777777777777778
+    }
+   }
+  },
+  "decision": {
+   "rule": "Fixed before the results were seen. Adopt only if the mean refit RMSE falls by more than one baseline refit SD, at least 90%\n    of refit pairs beat the baseline, the shuffled control is beaten too, P20-P80 coverage stays at 50-70% in every season, and\n    the worst league bias grows by at most 0.002. A tie is not enough: the stored model stays as it is.\n    ",
+   "rmse_change": -0.00022179904471880674,
+   "baseline_refit_sd": 0.000551185714724815,
+   "tests": {
+    "mean_rmse_below_baseline": true,
+    "gain_above_one_refit_sd": false,
+    "pair_wins_at_least_90pct": false,
+    "beats_shuffled_control": true,
+    "coverage_ok": true,
+    "league_balance_ok": true
+   },
+   "adopted": false
+  }
+ }
+}
