@@ -1,0 +1,118 @@
+{
+ "peer_signal": {
+  "definition": "One-year log price growth of a player minus that of the five peers the app shows (any value tier), 2020-21 to 2023-24.",
+  "n": 5840,
+  "spearman": 0.1388078531777481,
+  "by_signal": {
+   "▲ Favoured vs peers": {
+    "value": 0.09771309699961257,
+    "ci95": [
+     0.061384900586477796,
+     0.13639879764794396
+    ],
+    "n": 776
+   },
+   "△ Leans value": {
+    "value": 0.07957991761246301,
+    "ci95": [
+     0.04573436476538555,
+     0.11157007143140768
+    ],
+    "n": 887
+   },
+   "● Neutral": {
+    "value": -0.006745205269559303,
+    "ci95": [
+     -0.024630609874535282,
+     0.010648360424060059
+    ],
+    "n": 2491
+   },
+   "▽ Leans dear": {
+    "value": -0.04494991996547478,
+    "ci95": [
+     -0.08174293931021184,
+     -0.009968158867741455
+    ],
+    "n": 606
+   },
+   "▼ Dear vs peers": {
+    "value": -0.07667300157765905,
+    "ci95": [
+     -0.1038026327649691,
+     -0.05135190906255489
+    ],
+    "n": 1079
+   }
+  },
+  "favoured_up_to_22": {
+   "value": 0.07215940713975291,
+   "ci95": [
+    -0.06772651564842791,
+    0.21712504427296025
+   ],
+   "n": 80
+  },
+  "strong_value_against_these_peers": {
+   "value": 0.0904668117479648,
+   "ci95": [
+    0.05471330390307813,
+    0.12484237907646965
+   ],
+   "n": 814
+  }
+ },
+ "winter_price_base": {
+  "definition": "Winter fees 2022-23 to 2024-25 against two prices: the last one before the deal (used for the premium) and the one of the previous 30 June (what the app lists).",
+  "segments": {
+   "Healthy regulars": {
+    "fee_to_june_price": {
+     "value": 1.2222222222222259,
+     "ci95": [
+      1.0627378626481152,
+      1.5000000000000018
+     ]
+    },
+    "fee_to_price_before_deal": {
+     "value": 1.0,
+     "ci95": [
+      0.9411764705882331,
+      1.2000000000000004
+     ]
+    },
+    "price_before_deal_to_june_price": {
+     "value": 1.142857142857143,
+     "ci95": [
+      1.0,
+      1.3333333333333355
+     ]
+    },
+    "n_winter": 109
+   },
+   "Fringe / out of favour / injured": {
+    "fee_to_june_price": {
+     "value": 0.6500000000000001,
+     "ci95": [
+      0.5333333333333332,
+      0.7500000000000008
+     ]
+    },
+    "fee_to_price_before_deal": {
+     "value": 0.772380365216147,
+     "ci95": [
+      0.666666666666666,
+      0.8749999999999999
+     ]
+    },
+    "price_before_deal_to_june_price": {
+     "value": 0.8333333333333346,
+     "ci95": [
+      0.8000000000000007,
+      0.9249999999999999
+     ]
+    },
+    "n_winter": 184
+   }
+  }
+ }
+}

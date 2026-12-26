@@ -2,8 +2,8 @@
 
 Running record of empirical findings, edge cases, and limits observed across sessions.
 
-## Session 0 ? Data Freeze & Diagnostic Findings
-- Verified `Top5_League_Players_2017to2024_dataset.csv` (`;`-delimited, `,`-decimal): 22,929 raw rows, 178 Opta/FBref columns, 8 full seasons (`1718`?`2425`), 99.9%?100.0% non-null coverage on core expected/progression metrics.
+## Session 0 — Data Freeze & Diagnostic Findings
+- Verified `Top5_League_Players_2017to2024_dataset.csv` (`;`-delimited, `,`-decimal): 22,929 raw rows, 178 Opta/FBref columns, 8 full seasons (`1718`–`2425`), 99.9%–100.0% non-null coverage on core expected/progression metrics.
 - Spot-checked `2023/24` and `2024/25` stars (Salah, Haaland, Kane) against Transfermarkt `appearances.csv`; minutes and goals match, confirming `2425` is a full completed season.
 - Isolated a single upstream duplication defect: `1718` Milan player `Emanuele Torrasi` (1 MP, 6 minutes) appears 512 times; all other 22,417 rows are unique on `(season, league, team, player)`.
 - Dropped single-season 2025/26 FBref files lacking Opta advanced tables (`npxG`, `xAG`, `PrgP`, `Touches`, `SCA`) and unused Transfermarkt lookup/event tables (`club_games`, `countries`, `national_teams`, `game_events`). Retained `appearances.csv`, `games.csv`, `competitions.csv`, and `game_lineups.csv` for UEFA/cup workload, captaincy, and match-level position verification.
@@ -12,7 +12,7 @@ Running record of empirical findings, edge cases, and limits observed across ses
 ## Session 1 — Warehouse & Entity Resolution Audit
 Rebuild with `python -m src.build_warehouse` (~25 s), verify with `python -m src.check_warehouse` (61/61 gates pass; the 14 on injuries, workload and set pieces need `python -m src.player_history` first, the 19 on Understat need `python -m src.understat_shots`). Full numbers: `outputs/reports/warehouse_audit.json`; edge cases: `outputs/reports/unmatched_audit.csv`.
 
-**Scope.** 22,929 raw FBref rows − 511 Torrasi duplicates − 1,658 GK rows = 20,760 outfield stints → 19,741 player-seasons (6,638 players, 11,963 player-seasons with >=900 min, "regulars"). `football.db` is 156 MB. The Torrasi rows were two variants (256 with the Opta block, 256 with it NULL); the complete one is kept.
+**Scope.** 22,929 raw FBref rows − 511 Torrasi duplicates − 1,658 GK rows = 20,760 outfield stints → 19,741 player-seasons (6,638 players, 11,963 player-seasons with >=900 min, "regulars"). `football.db` was 156 MB after this session and is 309 MB with all later tables. The Torrasi rows were two variants (256 with the Opta block, 256 with it NULL); the complete one is kept.
 
 **Entity resolution.** 6,631 of 6,638 players linked; regulars 99.99% overall, worst season 99.93% (2020-21).
 
@@ -439,7 +439,7 @@ Rebuild with `python -m src.backtest_and_audit` (~40 s), verify with `python -m 
 
 - **Real but small.** Gap quintiles are monotone (-0.085 to +0.080), tiers are not: Moderate Value beats Strong Value. Spearman 0.09. About 15% of a gap closes in a year (0.151, 0.122 to 0.180, all controls); the gap adds 1.5 points of R².
 - **As a pick list it loses to "buy everyone aged 22 or younger"** by 0.233 log (0.187 to 0.278). It also loses to the largest gaps of a simple age-position-league-minutes regression, by 0.062 (0.023 to 0.100). It beats cheap starters by 0.149.
-- **At equal age and price it works.** Against five matched peers: +0.158 (0.122 to 0.195). Up to 22: +0.257 (n = 84), 23-26: +0.195, 27+: +0.124. Use it to choose *between* similar players, not instead of age.
+- **At similar age and price it works.** Against five matched peers: +0.158 (0.122 to 0.195, n = 814 Strong Value players). The peers come only from Fairly Valued, Moderate Overvalued and Sell-High, so **players the model also calls undervalued are left out**, and the peers were about 10% dearer (the players 9% cheaper). Against peers of any tier, as in the app, it is +0.090 (Session 6). Up to 22: +0.257 (n = 84), 23-26: +0.195, 27+: +0.124. Use it to choose *between* similar players, not instead of age.
 - By league: Ligue 1 +0.207 and La Liga +0.149 are clear, the other three include zero (Bundesliga -0.022).
 - Stale prices do not cause it (4 signals, same result without them). Transfermarkt is a crowd estimate, so this shows the crowd moving towards the model, not profit.
 - **Goalkeepers: no usable signal** (464, Spearman -0.01, -0.10 to 0.08). The gap has a positive coefficient only once last year's price change is held fixed (0.314).
@@ -456,7 +456,7 @@ Rebuild with `python -m src.backtest_and_audit` (~40 s), verify with `python -m 
 | Healthy regulars | 110 / 675 | 1.00 / 0.92 | **+9% (0 to 30)** | +16% (3 to 32) |
 | Fringe or injured | 191 / 702 | 0.79 / 0.96 | **-18% (-30 to -5)** | -23% (-34 to -10) |
 
-- **The discount for fringe players is solid**: 2018-19 to 2024-25 gives -17% (-25 to -10), shuffled window labels give p = 0.005, and 8 of 10 sensitivity checks exclude zero. The other two are players priced at EUR 5m or more (-10%, -29 to 2) and a two-thirds playing-share threshold (-11%, -23 to 0).
+- **The discount for fringe players holds in most checks**: 2018-19 to 2024-25 gives -17% (-25 to -10), shuffled window labels give p = 0.005, and 8 of 10 sensitivity checks exclude zero. The other two are players priced at EUR 5m or more (-10%, -29 to 2) and a two-thirds playing-share threshold (-11%, -23 to 0).
 - **The premium for regulars is suggestive only.** Means and the controlled model support it; the median touches zero, and over all seasons it is +3% (-2 to 26). It is `usable = false` in the lookup. The *difference* between the two groups is clear (+50%, 23 to 83).
 - Injured or returning players alone: 30 winter deals, -13% (-46 to 12), undecided.
 - Fee / fair value shows larger effects (+26% and -41%), but in January the fair value is seven months old and misses the autumn. Prefer fee / price.
@@ -500,7 +500,9 @@ Rebuild with `python -m src.backtest_and_audit` (~40 s), verify with `python -m 
 **Blind spots:** wages; contract years and clauses (only a 2026 snapshot exists); tournaments (`intl_tournament_minutes` is empty in every row, so a World Cup effect could not be tested); off-ball positions and sprint speed; loans, free transfers and add-ons.
 
 ## Session 5 — Scouting Workbench
-Start with `streamlit run app.py`, verify with `python -m src.check_app` (~30 s, 47/47 gates). No table was added or changed: the app opens `football.db` read-only and refuses future prices and snapshot fields, except the 2026 contract date, which is shown as context only. Code: `app.py` and `src/workbench/`. The app listens on `localhost` only (`.streamlit/config.toml`).
+*Session 6 changed parts of this: the app now reads a bundle, has no database access and no `localhost` setting.*
+
+Start with `streamlit run app.py`, verify with `python -m src.check_app` (47/47 gates at the time). No table was added or changed: the app opens `football.db` read-only and refuses future prices and snapshot fields, except the 2026 contract date, which is shown as context only. Code: `app.py` and `src/workbench/`. The app listens on `localhost` only (`.streamlit/config.toml`).
 
 **Choices that differ from the plan**
 - The app reads `football.db` directly, not a bundle in `outputs/app_data/` as SPEC.md planned.
@@ -520,3 +522,45 @@ Spearman 0.14; the highest of the shuffled runs is 0.04.
 - **Similarity is style, not quality.** Budimir is the closest cheaper twin of Haaland (97 of 100) with a role fit 19 points lower. The tab shows both.
 - **The winter discount is one rule for two groups.** Injured players alone are undecided (-13%, -46 to 12), and so are prices of EUR 5m or more (-10%, -29 to 2). The app says so next to the estimate.
 - Two goalkeeper regulars also have a stale 2024-25 price, in addition to the 35 outfield players.
+
+## Session 6 — Audit & Publication
+A sceptical review before publishing. No table, model or backtest output was changed: `football.db` has the same SHA-256 and the reports are the same files. Verify with `python -m src.check_app` (~45 s, 68/68 gates).
+
+**1. The app quoted a result for a comparison it does not make.** The backtest peers exclude undervalued players; the app's peers do not, and 40% of a Strong Value player's app peers are value-tier themselves. One-year log growth against the app's own peers, 2020-21 to 2023-24:
+
+| Group | n | Extra growth |
+|---|---|---|
+| Favoured vs peers | 776 | +0.098 (0.061 to 0.136) |
+| Favoured, up to age 22 | 80 | +0.072 (-0.068 to 0.217) |
+| Strong Value tier | 814 | +0.090 (0.055 to 0.125) |
+
+The app and README now show these beside +0.158 and +0.257. They describe the same seasons as Session 4 and are not a fresh test.
+
+**2. Winter fees used the wrong base price.** The ratios were measured on the last price before the deal, but the app multiplied them by the 30 June price. 2022-23 to 2024-25, winter deals with both prices, medians:
+
+| Group | n | Fee / price before the deal | Price before the deal / June price | Fee / June price | Error with the June price |
+|---|---|---|---|---|---|
+| Fringe or injured | 184 | 0.77 | 0.83 | 0.65 (0.53 to 0.75) | +21% |
+| Healthy regulars | 109 | 1.00 | 1.14 | 1.22 (1.06 to 1.50) | -25% |
+
+The dossier now takes the current price for the winter figure and warns while it holds the June price. The error is that of the app's formula (0.79 and 0.92 times the price). Summer is not affected. The sales in the table are players who were sold, so their price path is not a forecast for others.
+
+**3. Cohorts of the plan that were not evaluated.** SPEC.md planned five comparisons. Two were run.
+
+| Picks | +1 year | +2 years |
+|---|---|---|
+| 2022-23 | June 2024: done | June 2025: **not evaluated** |
+| 2023-24 | June 2025: done | June 2026: **not evaluated** |
+| 2024-25 | June 2026: **not evaluated** | not planned |
+
+- Session 4 set one information date for prices, fees and injuries: 30 June 2025, the end of the last season with player statistics. That rules out both June 2026 outcomes.
+- It does not explain the two-year outcome of 2022-23, which lies inside the cutoff. Only one-year outcomes were programmed. That is an omission, not a finding.
+- The data would allow all three (June 2026 prices exist for 1,392 of 1,433 forward-priced 2024-25 regulars; two-year prices for 1,284 and 1,345 players of the earlier seasons). These players were only counted. **No result was computed or examined**, so 2024-25 is still an untouched test. The backtest does cover 2020-21 and 2021-22, which the plan did not name.
+
+**4. App bundle.** `python -m src.build_app_data` (~20 s) writes `outputs/app_data/`: 4.67 MB, limit 5 MB.
+- Values are lossless, except eleven display-only columns (Understat xG and career minutes) in single precision. Columns that only a dossier shows are blank below 900 minutes, because no dossier opens there.
+- `check_app` compares every cell with `football.db` through its own query, rebuilds the bundle, and runs the app in a copy without `data/`, without the pipeline modules and with six modelling packages blocked.
+- Season frames, 11,937 peer groups and 192 twin searches were identical to the Session 5 version.
+- Shared recipes moved to `src/role_recipes.py`, so the app needs five packages. The rest is in `requirements-dev.txt`.
+
+**5. Not settled here.** The licence covers the code only. The bundle republishes derived FBref/Opta, Transfermarkt and Understat data, including injury spells of named players. Credits and the non-commercial note do not replace a check of the providers' terms.

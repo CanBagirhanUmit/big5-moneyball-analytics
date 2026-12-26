@@ -28,7 +28,7 @@ from src.check_roles import Gates, show
 
 KEY, REG = va.KEY, va.REGULAR_MIN
 NEW = ["gk_season_master", "gk_season_injuries", "gk_roles", "gk_valuation_oof", "team_season_possession", "player_oop_profile", "player_ip_roles"]
-MODULES = ["gk_pipeline", "gk_valuation", "team_possession_oop", "ip_roles"]
+MODULES = ["gk_pipeline", "gk_valuation", "team_possession_oop", "ip_roles", "role_recipes"]
 CAUSAL = 2022
 DB = f"file:{va.DB_PATH.as_posix()}?mode=ro"
 REFERENCE = va.REPORT_DIR / "outfield_table_hashes.json"

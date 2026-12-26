@@ -33,7 +33,7 @@ from scipy.optimize import linear_sum_assignment, minimize_scalar
 ROOT = Path(__file__).resolve().parents[1]
 DB_PATH = ROOT / "data/processed/football.db"
 REPORT_DIR = ROOT / "outputs/reports"
-PARQUET_DIR = ROOT / "data/processed"     # git-ignored; Session 5 builds the tracked app bundle
+PARQUET_DIR = ROOT / "data/processed"     # git-ignored; the tracked app bundle is written by src.build_app_data
 AUDIT_JSON = REPORT_DIR / "roles_audit.json"
 VALIDATION_CSV = REPORT_DIR / "conversion_historical_validation.csv"
 

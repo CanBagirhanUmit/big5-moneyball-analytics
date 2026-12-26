@@ -1,0 +1,36 @@
+{
+ "source": "football.db",
+ "source_sha256": "6185bdf3b644ec9d957c604bbfc7830424dea34c59720359bb76b51ee49c4212",
+ "files": {
+  "outfield.parquet": {
+   "rows": 19741,
+   "columns": 135,
+   "bytes": 4257724,
+   "sha256": "0835ecb86b66c006b73b409dd29a2a5fb0861e4bf4be1dc21ef54fe33acb6a47"
+  },
+  "goalkeepers.parquet": {
+   "rows": 1634,
+   "columns": 43,
+   "bytes": 162616,
+   "sha256": "af9f2b3a4dbaec68570d242e903fdb09eb22ad0279de6d773e12ecda18837d8f"
+  },
+  "injuries.parquet": {
+   "rows": 30851,
+   "columns": 7,
+   "bytes": 229858,
+   "sha256": "eb2b0b4aed6329758b3e11b59ad0f8439caa651146113b21a39ecdb0d340caa1"
+  },
+  "gk_minutes.parquet": {
+   "rows": 1655,
+   "columns": 3,
+   "bytes": 8030,
+   "sha256": "8a66f4db7a724c1620a92703600bfebaec0fd73c55dc5679d2560c7d465671ad"
+  },
+  "contracts.parquet": {
+   "rows": 1419,
+   "columns": 2,
+   "bytes": 7829,
+   "sha256": "29a2a05d84c4fe176d5020b5517ecaabd009e5ac0574e3a0b5b94faf6b06028b"
+  }
+ }
+}

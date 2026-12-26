@@ -29,6 +29,9 @@ def render() -> None:
 
     pool = ui.frame(kind, pool_season)
     t = logic.twins(ref, home, pool, ui.reference(kind), n, cheaper and pd.notna(ref["mv_entry_eur"]), younger, None if max_mv is None else max_mv * 1e6, fresh, leagues)
+    group = pool[pool["min"].ge(data.REG) & pool["ip_group"].eq(ref["ip_group"]) & pool["fbref_player_uid"].ne(ref["fbref_player_uid"])]
+    if (k := int(group["mv_entry_eur"].isna().sum())) and (max_mv is not None or cheaper and pd.notna(ref["mv_entry_eur"])):
+        st.caption(f"{k} player{'s' * (k > 1)} of this position without a listed price {'are' if k > 1 else 'is'} left out, because the price filters cannot be checked.")
     if not len(t):
         st.info("No player passes these filters. Raise the price limit or allow older players.")
         return

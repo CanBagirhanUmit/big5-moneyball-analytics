@@ -20,6 +20,7 @@ from src import gk_pipeline as gk
 from src import player_history as ph
 from src import roles_and_conversion as rc
 from src import valuation_and_age_curves as va
+from src.role_recipes import OOP_BY_POSITION as BY_POSITION, OOP_RECIPES as RECIPES, PADJ, SHARES, ZONES, oop_col as _col
 
 KEY, REGULAR_MIN, FIRST, LAST = va.KEY, va.REGULAR_MIN, gk.FIRST, gk.LAST
 LEAGUES = {"ENG": ("ENG-Premier League", "GB1"), "ESP": ("ESP-La Liga", "ES1"), "FRA": ("FRA-Ligue 1", "FR1"), "GER": ("GER-Bundesliga", "L1"), "ITA": ("ITA-Serie A", "IT1")}
@@ -103,37 +104,12 @@ def validate_possession(d: pd.DataFrame) -> dict:
 # ---------------------------------------------------------------------------
 # 2. Outfield profile
 # ---------------------------------------------------------------------------
-PADJ = {"tkl_def_3rd": "tackles_def_3rd", "tkl_mid_3rd": "tackles_mid_3rd", "tkl_att_3rd": "tackles_att_3rd", "int": "defense_int", "blocks": "blocks_blocks",
-        "clr": "defense_clr", "recov": "performance_recov", "duels": "challenges_att", "fls": "performance_fls", "err": "defense_err"}
 OTHER = {"challenges_tkl": "challenges_tkl", "challenges_att": "challenges_att", "aerial_won": "aerial_duels_won", "aerial_lost": "aerial_duels_lost",
          "touches_def_3rd": "touches_def_3rd", "touches_mid_3rd": "touches_mid_3rd", "touches_att_3rd": "touches_att_3rd", "touches_att_pen": "touches_att_pen", "touches_def_pen": "touches_def_pen",
          "touches": "touches_touches"}
 PROPS = {"challenges_tkl_pct": ("challenges_tkl", "challenges_att"), "aerial_won_pct": ("aerial_won", "aerial_duels"), "touch_share_att_pen": ("touches_att_pen", "touches_zone"),
          "touch_share_def_pen": ("touches_def_pen", "touches_zone")}
-ZONES = {"touch_share_def_3rd": "touches_def_3rd", "touch_share_mid_3rd": "touches_mid_3rd", "touch_share_att_3rd": "touches_att_3rd"}
 METRICS = [f"padj_{m}_p90" for m in PADJ] + list(PROPS) + list(ZONES)
-SHARES = [*ZONES, "touch_share_att_pen", "touch_share_def_pen"]        # team territory moves them too: `padj_` versions, same idea on the logit scale
-
-# Fit = weighted mean of `_lg_pos_pct` percentiles; a minus sign means "low is typical". Shortened names: see _col().
-RECIPES = {
-    "stepping_cb": {"tkl_mid_3rd": 0.25, "tkl_att_3rd": 0.15, "int": 0.25, "duels": 0.20, "recov": 0.15},
-    "covering_cb": {"challenges_tkl_pct": 0.20, "clr": 0.25, "blocks": 0.20, "touch_share_def_pen": 0.20, "-fls": 0.10, "-err": 0.05},
-    "pressing_fb": {"tkl_att_3rd": 0.30, "tkl_mid_3rd": 0.20, "int": 0.10, "recov": 0.15, "touch_share_att_3rd": 0.25},
-    "holding_fb": {"tkl_def_3rd": 0.25, "clr": 0.25, "blocks": 0.15, "touch_share_def_3rd": 0.25, "aerial_won_pct": 0.10},
-    "pressing_mid": {"tkl_att_3rd": 0.35, "tkl_mid_3rd": 0.20, "recov": 0.15, "touch_share_att_3rd": 0.30},
-    "screening_mid": {"int": 0.30, "blocks": 0.20, "recov": 0.15, "tkl_mid_3rd": 0.15, "touch_share_mid_3rd": 0.20},
-    "dropping_dm": {"tkl_def_3rd": 0.25, "clr": 0.30, "touch_share_def_3rd": 0.35, "aerial_won_pct": 0.10},
-    "tracking_att": {"tkl_def_3rd": 0.25, "tkl_mid_3rd": 0.20, "int": 0.15, "recov": 0.15, "blocks": 0.10, "touch_share_def_3rd": 0.15},
-    "outlet_att": {"-tkl_def_3rd": 0.20, "-tkl_mid_3rd": 0.15, "-int": 0.10, "-recov": 0.15, "touch_share_att_3rd": 0.20, "touch_share_att_pen": 0.20}}
-BY_POSITION = {"CB": {"stepping_cb": "Stepping / Aggressive CB", "covering_cb": "Covering / Holding CB"},
-               "FB": {"pressing_fb": "Pressing FB/WB", "holding_fb": "Holding FB/WB"},
-               "DM_CM": {"pressing_mid": "Pressing Midfielder", "screening_mid": "Screening Midfielder", "dropping_dm": "Dropping DM"},
-               "AM_W": {"tracking_att": "Tracking (Defensively Active)", "outlet_att": "Outlet (Stays High)"},
-               "CF": {"tracking_att": "Tracking (Defensively Active)", "outlet_att": "Outlet (Stays High)"}}
-
-
-def _col(k: str) -> str:
-    return (f"padj_{k}_p90" if k in PADJ else f"padj_{k}" if k in SHARES else k) + "_lg_pos_pct"
 
 
 def player_counts(stints: pd.DataFrame, poss: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:

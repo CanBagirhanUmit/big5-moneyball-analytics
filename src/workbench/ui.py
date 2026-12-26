@@ -1,6 +1,8 @@
 """Cached loading and the small pieces every tab uses."""
 from __future__ import annotations
 
+import math
+
 import pandas as pd
 import streamlit as st
 
@@ -9,16 +11,18 @@ from src.workbench import charts, data, logic
 POOLS = {"Outfield": "out", "Goalkeepers": "gk"}
 POSITIONS = {"CB": "Centre-back", "FB": "Full-back / wing-back", "DM_CM": "Defensive / central midfield", "AM": "Attacking midfield (#10)", "W": "Winger", "CF": "Centre-forward"}
 ALPHA_NOTE = "The value signal is a **tie-breaker between similar players**, not a buy list. As a stand-alone pick list it lost to simply buying everyone aged 22 or younger (tab 4)."
+CREDITS = ("**Data:** season statistics from [FBref](https://fbref.com) (Opta), prices, transfers and injuries from [Transfermarkt](https://www.transfermarkt.com), shots from [Understat](https://understat.com). "
+           "The data belongs to its providers. This is a non-commercial, educational portfolio project, not affiliated with or endorsed by them, and its estimates are not financial or transfer advice.")
 
 
 def stamp() -> float:
-    """Part of every cache key, so a rebuilt database is picked up."""
-    return data.DB_PATH.stat().st_mtime
+    """Part of every cache key, so a rebuilt bundle is picked up."""
+    return max(p.stat().st_mtime for p in data.FILES)
 
 
 @st.cache_data(show_spinner="Loading season…")
 def _frame(kind: str, season: int, _: float) -> pd.DataFrame:
-    return logic.add_value_signal(data.goalkeepers(season) if kind == "gk" else data.outfield(season), gk=kind == "gk")
+    return logic.add_value_signal(data.season(kind, season), gk=kind == "gk")
 
 
 @st.cache_data(show_spinner=False)
@@ -46,6 +50,15 @@ def _report(name: str, _: float) -> dict:
     return data.report(name)
 
 
+@st.cache_data(show_spinner=False)
+def _evidence(_: float) -> dict:
+    return data.evidence()
+
+
+def evidence() -> dict:
+    return _evidence(stamp())
+
+
 def frame(kind: str, season: int) -> pd.DataFrame:
     return _frame(kind, season, stamp())
 
@@ -68,6 +81,15 @@ def contract(pid) -> str | None:
 
 def report(name: str) -> dict:
     return _report(name, (data.REPORT_DIR / data.REPORTS[name]).stat().st_mtime)
+
+
+def signal_note() -> str:
+    """What the app's own signal was worth, and why the backtest figure is another comparison."""
+    e, m = evidence()["peer_signal"], report("backtest")["alpha_backtest"]["outfield"]["matched_controls"]["all"]
+    up, young, a = e["by_signal"][logic.UP], e["favoured_up_to_22"], m["mean_log"]
+    return (f"**What this signal was worth:** from 2020-21 to 2023-24, players marked '{logic.UP}' grew {up['value']:+.3f} log points more in a year than the same five peers ({up['ci95'][0]:.3f} to {up['ci95'][1]:.3f}, n = {up['n']}). "
+            f"Up to age 22 it was {young['value']:+.3f} and undecided ({young['ci95'][0]:.3f} to {young['ci95'][1]:.3f}, n = {young['n']}). "
+            f"The backtest figure of {a['value']:+.3f} is a different comparison: Strong Value players against peers the model did **not** call undervalued, who also cost more (the players were {-100 * math.expm1(m['balance_log_price']):.0f}% cheaper on average).")
 
 
 def gk_note() -> str:

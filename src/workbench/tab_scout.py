@@ -7,7 +7,7 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 
-from src import ip_roles as ip
+from src import role_recipes as rr
 from src.workbench import data, logic, ui
 
 ANY = "Any"
@@ -32,7 +32,9 @@ def filters(d: pd.DataFrame, gk: bool) -> tuple[pd.DataFrame, str | None]:
     if foot:
         q = q[q["foot"].isin(foot)]
     if budget is not None:
-        q = q[q["mv_entry_eur"].le(budget * 1e6)]
+        if k := int(q["mv_entry_eur"].isna().sum()):
+            unpriced = st.toggle(f"Also show {k} player{'s' * (k > 1)} without a listed price", key="s_unpriced", help="A price limit cannot be checked for them, so they are hidden by default.")
+        q = q[q["mv_entry_eur"].le(budget * 1e6) | (q["mv_entry_eur"].isna() if k and unpriced else False)]
     if n := int(q["stale"].sum()):
         st.caption(f"{n} player{'s' * (n > 1)} with a stale price {'hidden' if fresh else 'shown with a ⚠ badge and no value signal'}.")
     return q[~q["stale"]] if fresh else q, group
@@ -57,7 +59,7 @@ def role_layers(q: pd.DataFrame, group: str | None, gk: bool) -> tuple[pd.DataFr
                 by.append(col)
     if not gk:
         with st.container(border=True):
-            st.markdown("**Layer 2: data-driven clusters** (Session 2 Gaussian mixture, 10 roles)")
+            st.markdown("**Layer 2: Data-driven role clusters (GMM)**")
             a, b = st.columns([4, 1.5])
             chosen = a.multiselect("Cluster", sorted(q["cluster"].dropna().unique()) if len(q) else [], placeholder="All clusters", key="s_cluster")
             p = b.slider("Minimum membership", 0.0, 1.0, 0.0, 0.05, key="s_cluster_p", disabled=not chosen, help="Clusters overlap (silhouette 0.13). A high probability keeps only typical members.")
@@ -65,17 +67,20 @@ def role_layers(q: pd.DataFrame, group: str | None, gk: bool) -> tuple[pd.DataFr
                 q = q[q["cluster"].isin(chosen) & q["cluster_prob"].ge(p)]
         with st.container(border=True):
             if st.toggle("**Layer 3: custom role builder** (edit the weights, ranking updates live)", key="s_custom"):
-                keys = [k for k, r in ip.ROLES.items() if group in (None, r["group"])]
+                keys = [k for k, r in rr.ROLES.items() if group in (None, r["group"])]
                 start = ip_col[4:] if ip_col else keys[0]
-                base = st.selectbox("Base role", keys, index=keys.index(start), format_func=lambda k: f"{ip.ROLES[k]['label']} ({ui.POSITIONS[ip.ROLES[k]['group']]})", key=f"s_base_{group}_{start}")
-                recipe = ip.ROLES[base]["weights"]
-                more = st.multiselect("Add metrics", [m for x in ip.METRICS for m in (x, f"-{x}") if x not in {r.lstrip("-") for r in recipe}], format_func=logic.metric_label, key=f"s_more_{base}")
+                base = st.selectbox("Base role", keys, index=keys.index(start), format_func=lambda k: f"{rr.ROLES[k]['label']} ({ui.POSITIONS[rr.ROLES[k]['group']]})", key=f"s_base_{group}_{start}")
+                recipe = rr.ROLES[base]["weights"]
+                more = st.multiselect("Add metrics", [m for x in rr.METRICS for m in (x, f"-{x}") if x not in {r.lstrip("-") for r in recipe}], format_func=logic.metric_label, key=f"s_more_{base}")
                 cols, weights = st.columns(3), {}
                 for i, m in enumerate([*recipe, *more]):
                     weights[m] = cols[i % 3].slider(logic.metric_label(m), 0, 100, round(100 * recipe.get(m, 0.1)), 5, key=f"s_w_{base}_{m}")
                 st.caption("Weights are rescaled to 100%. 'Low' means that little of it is typical for the role. The recipes are football judgement, not fitted to results.")
-                q = q.assign(custom=logic.custom_fit(q, ip.ROLES[base]["group"], weights))
+                n, own = len(q), rr.ROLES[base]["group"]
+                q = q.assign(custom=logic.custom_fit(q, own, weights))
                 q = q[q["custom"].notna()]
+                if sum(weights.values()) and n > len(q):
+                    st.info(f"This role is scored among **{ui.POSITIONS[own]}** players with 900+ minutes only, so {n - len(q):,} other players are hidden. Pick another base role to change the position.", icon="ℹ️")
                 extra, by = {"custom": "Custom fit"} | ({f"fit_{base}": "Template fit"} if f"fit_{base}" not in extra else {}) | extra, ["custom"]
                 if not sum(weights.values()):
                     st.warning("All weights are zero. Raise at least one slider.")
@@ -150,4 +155,8 @@ def render() -> None:
                 ui.set_player(prefix, pool, season, uid)
             st.toast(f"{q['player'].iloc[picked[0]]} is loaded in the Twins and Dossier tabs.")
         st.session_state["s_last"] = (uid, season)
-    st.caption("Select a row to load the player into the Twins and Dossier tabs.")
+    if uid and not np.isfinite(q["ip_role_fit"].iloc[picked[0]]):
+        x = q.iloc[picked[0]]
+        why = f"only {x['min']:,.0f} league minutes, and role fits need {data.REG}" if x["min"] < data.REG else "no known position"
+        st.warning(f"**{x['player']} was not loaded:** {why}. The other tabs still show the previous player.", icon="⚠️")
+    st.caption("Select a row to load the player into the Twins and Dossier tabs. This needs 900+ league minutes.")

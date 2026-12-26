@@ -1,7 +1,3 @@
-# This machine only. Streamlit would otherwise listen on every network interface.
-[server]
-address = "localhost"
-
 [browser]
 gatherUsageStats = false
 

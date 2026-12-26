@@ -4,8 +4,7 @@ from __future__ import annotations
 import pandas as pd
 import streamlit as st
 
-from src import ip_roles as ip
-from src import team_possession_oop as tp
+from src import role_recipes as rr
 from src.workbench import charts, data, logic, ui
 
 
@@ -46,10 +45,10 @@ def roles(r: pd.Series, gk: bool) -> None:
             st.caption("Fits compare with regulars of the same league, season and position. Defending is possession-adjusted; passing and carrying volume is not.")
         st.caption(ui.possession_note(r) + ".")
         if not gk:
-            key = next(k for k, v in ip.ROLES.items() if v["label"] == r["ip_role"])
-            oop = next(k for k, v in tp.BY_POSITION[r["macro_pos"]].items() if v == r["oop_role"])
-            name = lambda k: ("Low: " if k[0] == "-" else "") + tp._col(k.lstrip("-")).removesuffix("_lg_pos_pct").replace("padj_", "").replace("_p90", "").replace("_", " ")
-            rows = [("In", logic.metric_label(m), w, r[ip.pct_col(m)]) for m, w in ip.ROLES[key]["weights"].items()] + [("Out", name(k), w, r[f"oop_{tp._col(k.lstrip('-'))}"]) for k, w in tp.RECIPES[oop].items()]
+            key = next(k for k, v in rr.ROLES.items() if v["label"] == r["ip_role"])
+            oop = next(k for k, v in rr.OOP_BY_POSITION[r["macro_pos"]].items() if v == r["oop_role"])
+            name = lambda k: ("Low: " if k[0] == "-" else "") + rr.oop_col(k.lstrip("-")).removesuffix("_lg_pos_pct").replace("padj_", "").replace("_p90", "").replace("_", " ")
+            rows = [("In", logic.metric_label(m), w, r[rr.pct_col(m)]) for m, w in rr.ROLES[key]["weights"].items()] + [("Out", name(k), w, r[f"oop_{rr.oop_col(k.lstrip('-'))}"]) for k, w in rr.OOP_RECIPES[oop].items()]
             with st.expander("Percentiles behind both labels"):
                 st.dataframe(pd.DataFrame(rows, columns=["Axis", "Metric", "Weight", "Percentile"]), hide_index=True, column_config={
                     "Weight": st.column_config.NumberColumn(format="percent"), "Percentile": st.column_config.ProgressColumn(format="%.0f", min_value=0, max_value=100)})
@@ -102,8 +101,7 @@ def valuation(kind: str, season: int, d: pd.DataFrame, r: pd.Series) -> None:
             if not r["stale"]:
                 if pd.notna(r["peer_edge_pct"]):
                     st.markdown(f"**{r['signal']}**: fair value relative to price is {abs(r['peer_edge_pct']):.0f}% {'higher' if r['peer_edge'] > 0 else 'lower'} than for the five matched peers.")
-            a = ui.report("backtest")["alpha_backtest"]["outfield"]["matched_controls"]["all"]["mean_log"]
-            st.caption(f"In the backtest, Strong Value players beat five peers of equal age, price and position by {a['value']:+.3f} log points a year ({a['ci95'][0]:.3f} to {a['ci95'][1]:.3f}). {ui.ALPHA_NOTE}")
+            st.caption(ui.signal_note() + " " + ui.ALPHA_NOTE)
             st.caption("Fair value means 'at this club': club and league carry a large part of it, and a buyer does not acquire that part.")
         else:
             st.caption("Ridge model on last year's price, club results and keeper metrics. The gap is not a value signal.")
@@ -124,12 +122,15 @@ def fees(r: pd.Series, spells: pd.DataFrame) -> None:
                             help="A winter deal depends on the autumn, which this season's data does not contain. Set the status you see in January.")
     status = choice or found
     left.caption(f"Played {100 * share:.0f}% of the club's league minutes. Healthy regular: " + table["definitions"]["healthy regular"] + ".")
-    e = logic.fee_estimate(r["mv_entry_eur"], status, table)
+    june = None if pd.isna(r["mv_entry_eur"]) else r["mv_entry_eur"] / 1e6
+    now = left.number_input("Current / pre-window MV (€m)", min_value=0.001, value=june, step=0.5, format="%.2f", placeholder="Transfermarkt price before the window", key=f"d_mv_{r['fbref_player_uid']}_{r['season_start']}",
+                            help="Used for the winter figure only. It starts at the listed price of 30 June, and the winter ratio assumes that this price has not changed when the window opens.")
+    e = logic.fee_estimate(r["mv_entry_eur"], status, table, None if now is None or now == june else now * 1e6)
     if e is None:
-        right.info("No estimate: " + ("there is no listed price." if pd.isna(r["mv_entry_eur"]) else "the injury record is missing, so the status is unknown. Set it on the left."))
+        right.info("No estimate: " + ("there is no listed price. Enter a current one on the left." if pd.isna(r["mv_entry_eur"]) and now is None else "the injury record is missing, so the status is unknown. Set it on the left."))
         return
     a, b = right.columns(2)
-    a.metric("Summer, typical fee", ui.eur(e["summer"]), f"{ui.eur(e['summer_ci'][0])} to {ui.eur(e['summer_ci'][1])}", delta_color="off", delta_arrow="off")
+    a.metric("Summer, typical fee", ui.eur(e["summer"]), None if pd.isna(e["summer"]) else f"{ui.eur(e['summer_ci'][0])} to {ui.eur(e['summer_ci'][1])}", delta_color="off", delta_arrow="off")
     lo, hi = e["premium_ci"]
     if e["applied"]:
         b.metric("Winter, typical fee", ui.eur(e["winter"]), f"{ui.eur(e['winter_ci'][0])} to {ui.eur(e['winter_ci'][1])}", delta_color="off", delta_arrow="off")
@@ -137,18 +138,22 @@ def fees(r: pd.Series, spells: pd.DataFrame) -> None:
         extra = []
         if status == logic.INJURED:
             x = logic.premium_row(table, "of which injured or returning")
-            extra.append(f"The discount is proven for fringe and injured players together. Injured players alone are undecided: {ui.pct(x['premium_pct'])} {ui.ci(x['premium_pct_lo95'], x['premium_pct_hi95'])}, {x['n_winter']} winter deals.")
-        if r["mv_entry_eur"] >= 5e6:
+            extra.append(f"The discount was measured on fringe and injured players together. For injured players alone it is undecided: {ui.pct(x['premium_pct'])} {ui.ci(x['premium_pct_lo95'], x['premium_pct_hi95'])}, {x['n_winter']} winter deals.")
+        if e["base"] >= 5e6:
             x = ui.report("backtest")["transfers"]["sensitivity_fee_to_mv_2022_2024"]["price at least EUR 5m"][logic.SEGMENT[status]]
             extra.append(f"For prices of €5m and more it is weaker and no longer certain: {ui.pct(x['premium_pct']['value'])} {ui.ci(*x['premium_pct']['ci95'])}.")
         for x in extra:
             right.caption("⚠ " + x)
     else:
         b.metric("Winter, typical fee", ui.eur(e["winter"]), "no winter adjustment", delta_color="off", delta_arrow="off")
-        right.info(f"**Suggestive only, not applied:** the winter premium for healthy regulars is {ui.pct(e['premium_pct'])}, 95% CI {ui.ci(lo, hi)}. The interval touches zero (`usable: false`), so the winter figure equals the summer one.", icon="ℹ️")
+        right.info(f"**Suggestive only, not applied:** the winter premium for healthy regulars is {ui.pct(e['premium_pct'])}, 95% CI {ui.ci(lo, hi)}. The interval touches zero (`usable: false`), so both windows use the same ratio of fee to price.", icon="ℹ️")
+    if now == june:
+        x = logic.june_base_error(e["segment"], table, ui.evidence()["winter_price_base"])
+        right.warning(f"**The winter figure assumes that the price of 30 June still holds.** It usually does not: in {x['n']} past winter deals of this group the price had moved to {100 * x['price_move']:.0f}% of its June level, and the median fee was {x['fee_to_june']:.2f} times the June price. "
+                      f"With the June price this estimate would have been about {abs(x['error_pct']):.0f}% too {'high' if x['error_pct'] > 0 else 'low'}. Enter the current price on the left.", icon="⚠️")
     if r["stale"]:
         right.caption("⚠ The listed price behind this estimate is stale.")
-    right.caption("Median of paid permanent deals 2022-23 to 2024-25 relative to the listed price. The ranges describe that median, not one deal: single fees scatter far wider. Loans, free transfers and add-ons are not in it.")
+    right.caption("Median of paid permanent deals 2022-23 to 2024-25 relative to the last price before each deal. The ranges describe that median, not one deal: single fees scatter far wider. Loans, free transfers and add-ons are not in it.")
 
 
 def availability(kind: str, season: int, r: pd.Series, spells: pd.DataFrame) -> None:

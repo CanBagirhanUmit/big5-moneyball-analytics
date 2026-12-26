@@ -1,10 +1,10 @@
-"""Tab 4: what the signals are worth. Every number comes from the three report files."""
+"""Tab 4: what the signals are worth. Every number comes from the three report files and evidence.json."""
 from __future__ import annotations
 
 import pandas as pd
 import streamlit as st
 
-from src.workbench import charts, ui
+from src.workbench import charts, logic, ui
 
 row = lambda label, x, n=None, key="value": {"label": label, "value": x[key], "lo": x["ci95"][0], "hi": x["ci95"][1], "n": n if n is not None else x.get("n")}
 SIGNALS = {"GK passes_launch_pct": "Passing style: launch share", "GK short_med_att_p90": "Passing style: short passes per 90", "open_play_sca_p90": "Open-play shot creation per 90", "GK launched_cmp_pct": "Long-pass completion",
@@ -23,11 +23,17 @@ def alpha(o: dict, c: dict) -> None:
     m = o["matched_controls"]
     left, right = st.columns(2)
     with left:
-        st.markdown("**Yes, between similar players.** Strong Value against five peers of the same season, position, age and price")
+        st.markdown("**Yes, between similar players.** Strong Value against five peers of the same season and position and of similar age and price. Players the model also calls undervalued are left out of these peers")
         t = pd.DataFrame([row(k, m[v]["mean_log"], m[v]["n"]) for k, v in (("All ages", "all"), ("Up to 22", "<=22"), ("23 to 26", "23-26"), ("27 and older", "27+"))])
         ui.plot(charts.intervals({"Strong Value minus peers": t}, c, "Extra price growth in one year, log points", nd=3), "e_alpha", "Matched-peer alpha by age band")
         y = m["<=22"]
         st.caption(f"The youngest group is small (n = {y['n']}) and its players are {abs(y['balance_age_years']):.1f} years younger than their peers, which helps them. Its median ({y['median_log']['value']:+.2f}) has an interval that touches zero.")
+        numbers(t)
+        st.markdown("**The signal of this app is weaker,** because its five peers can be undervalued too")
+        e = ui.evidence()["peer_signal"]
+        t = pd.DataFrame([row(k, x) for k, x in e["by_signal"].items()] + [row(f"{logic.UP}, up to 22", e["favoured_up_to_22"])])
+        ui.plot(charts.intervals({"Against the app's peers": t}, c, "Extra price growth in one year, log points", nd=3), "e_signal", "Price growth by value signal of the app")
+        st.caption(ui.signal_note())
         numbers(t)
     with right:
         st.markdown("**No, as a stand-alone buy list.** Price growth of each pick list against the season average")
@@ -37,8 +43,10 @@ def alpha(o: dict, c: dict) -> None:
         ui.plot(charts.intervals({"Pick list": t}, c, "Price growth against the season average, log points", nd=3), "e_naive", "Model pick list against naive baselines")
         x = o["strategy_differences"]["Strong Value vs every player <= 22"]["mean_log"]
         st.caption(f"Buying everyone up to 22 beats the model list by {-x['value']:.3f} ({-x['ci95'][1]:.3f} to {-x['ci95'][0]:.3f}). Age matters more than the gap, so use the gap only after age, price and role are fixed.")
+        y = o["strategy_differences"]["Strong Value vs largest spreadsheet gap"]["mean_log"]
+        st.caption(f"**A simple regression also beats it:** the largest gaps of an age, position, league and minutes regression did better by {-y['value']:.3f} ({-y['ci95'][1]:.3f} to {-y['ci95'][0]:.3f}).")
         numbers(t)
-    st.caption(f"{o['with_outcome']:,} outfield signals, 2020-21 to 2023-24, price one year later. Transfermarkt prices are crowd estimates: this shows the crowd moving towards the model, not profit.")
+    st.caption(f"{o['with_outcome']:,} outfield signals, 2020-21 to 2023-24, price one year later. The test stops at prices of 30 June 2025: 2024-25 picks and two-year outcomes were planned but not evaluated. Transfermarkt prices are crowd estimates: this shows the crowd moving towards the model, not profit.")
 
 
 def winter(table: dict, c: dict) -> None:
@@ -49,9 +57,12 @@ def winter(table: dict, c: dict) -> None:
     with left:
         ui.plot(charts.intervals({"Winter premium": t}, c, "Winter fee against summer fee, each relative to listed price, %", suffix="%", nd=0), "e_winter", "Winter premium by group")
     with right:
+        big = ui.report("backtest")["transfers"]["sensitivity_fee_to_mv_2022_2024"]["price at least EUR 5m"]["Fringe / out of favour / injured"]
+        base, hurt = ui.evidence()["winter_price_base"]["segments"]["Fringe / out of favour / injured"], next(x for x in r if "injured or returning" in x["segment"])
         fringe, regular = (next(x for x in r if x["segment"].startswith(s)) for s in ("Fringe", "Healthy"))
-        st.markdown(f"- **Fringe or injured: {ui.pct(fringe['premium_pct'])} {ui.ci(fringe['premium_pct_lo95'], fringe['premium_pct_hi95'])}.** Solid, applied in the fee estimate.\n"
+        st.markdown(f"- **Fringe or injured: {ui.pct(fringe['premium_pct'])} {ui.ci(fringe['premium_pct_lo95'], fringe['premium_pct_hi95'])}.** The interval excludes zero, so the fee estimate applies it. It is uncertain for prices of €5m and more ({ui.pct(big['premium_pct']['value'])} {ui.ci(*big['premium_pct']['ci95'])}) and for injured players alone ({ui.pct(hurt['premium_pct'])} {ui.ci(hurt['premium_pct_lo95'], hurt['premium_pct_hi95'])}).\n"
                     f"- **Healthy regulars: {ui.pct(regular['premium_pct'])} {ui.ci(regular['premium_pct_lo95'], regular['premium_pct_hi95'])}.** Suggestive only, shown but never applied.\n"
+                    f"- Both are relative to the last price before the deal, not to the price of the previous 30 June. For fringe or injured winter deals the fee was {base['fee_to_june_price']['value']:.2f} times the June price.\n"
                     "- Paid permanent deals only. Loans, the usual winter exit, are not in the data.")
     numbers(t, 1)
 

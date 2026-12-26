@@ -19,7 +19,6 @@ import numpy as np
 import pandas as pd
 
 from src import gk_pipeline as gk
-from src import gk_valuation as gv
 from src import ip_roles as ip
 from src import player_history as ph
 from src import valuation_and_age_curves as va

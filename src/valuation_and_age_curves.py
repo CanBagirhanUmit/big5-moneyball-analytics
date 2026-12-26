@@ -358,7 +358,6 @@ LGB_GRID = [dict(n_estimators=n, learning_rate=lr, num_leaves=nl, min_child_samp
             for n, lr, nl, mc in ((400, 0.03, 15, 30), (700, 0.03, 15, 30), (900, 0.03, 7, 30), (700, 0.03, 15, 80),
                                   (600, 0.03, 31, 40))]
 RIDGE_ALPHAS = [3.0, 10.0, 30.0, 100.0, 300.0, 1000.0]
-QUANTILES = {"p20": 0.20, "p50": 0.50, "p80": 0.80}
 INNER_FOLDS = 3
 
 
