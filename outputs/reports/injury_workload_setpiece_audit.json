@@ -1,0 +1,4545 @@
+{
+ "minutes_rebuild": {
+  "defect": "minutes_played holds minutes per goal, rounded up; blank when goals = 0",
+  "weights_non_scorers": {
+   "full match": 89.88503109897796,
+   "subbed off": 70.70056112953402,
+   "subbed on": 16.534419723037374
+  },
+  "weights_all": [
+   89.82015289677453,
+   73.85828764438544,
+   16.791840003070085
+  ],
+  "fitted_on": "2017-2021, 12311 league rows with equal appearances in FBref",
+  "tested_on": "2022-2024, 7747 rows",
+  "test": {
+   "uniform regression": {
+    "mean_abs_error": 44.79699950164217,
+    "bias_scorers": -2.325698795612226,
+    "bias_non_scorers": 14.352721813307538
+   },
+   "hybrid, same regression for non-scorers": {
+    "mean_abs_error": 20.731433335934664,
+    "bias_scorers": 2.1391650099403576,
+    "bias_non_scorers": 14.352721813307538
+   },
+   "hybrid, non-scorer weights (stored)": {
+    "mean_abs_error": 19.909135523436593,
+    "bias_scorers": 0.356734592445328,
+    "bias_non_scorers": 3.8007021301656203
+   }
+  }
+ },
+ "injury_cleaning": {
+  "raw_rows": 143195,
+  "exact_duplicates_removed": 111,
+  "rows_of_matched_players": 41395,
+  "undatable_rows_dropped": 2,
+  "rows_where_season_name_disagrees_with_from_date": 721,
+  "open_ended_rows": 342,
+  "open_ended_but_played_later": 27,
+  "rows_by_class": {
+   "medical": 35406,
+   "illness": 2980,
+   "covid": 1643,
+   "non_injury": 1364
+  },
+  "muscle_rows": 14637,
+  "source_rows_absorbed_by_merging": 413,
+  "spells": 40980,
+  "double_counted_days_removed": 10674,
+  "class_rule": {
+   "covid": [
+    "Corona virus",
+    "Quarantine"
+   ],
+   "non_injury": [
+    "Fitness",
+    "Rest"
+   ],
+   "illness": [
+    "Abdominal problems",
+    "Appendectomy",
+    "Appendicitis",
+    "Balance disorder",
+    "Blood clots in the lungs",
+    "Blood poisoning",
+    "Cancer",
+    "Cerebral hemorrhage",
+    "Circulation problems",
+    "Cyst in the lungs",
+    "Cyst on jaw",
+    "Dental surgery",
+    "Fever",
+    "Food poisoning",
+    "Ill",
+    "Inflammation of the leg skin",
+    "Inflammation of the pancreas",
+    "Insect bite",
+    "Intestinal surgery",
+    "Intestinal virus",
+    "Kidney problems",
+    "Kidney stone surgery",
+    "Kidney tumor",
+    "Liver transplant",
+    "Liver tumor",
+    "Lymphatic cancer",
+    "Mononucleation",
+    "Nerval disease",
+    "Pelvic tumor",
+    "Pneumothorax",
+    "Shingles",
+    "Skin disease",
+    "Splenic infarction",
+    "Stomach flu",
+    "Swine flu",
+    "Testicular cancer",
+    "Tonsillitis",
+    "Tooth infection",
+    "Toothache",
+    "Varicose vein",
+    "Vein occlusion",
+    "Virus",
+    "abscess",
+    "allergic reaction",
+    "angina",
+    "bronchitis",
+    "chickenpox",
+    "cold",
+    "collapsed lung",
+    "coma",
+    "depression",
+    "flu",
+    "heart problems",
+    "infection",
+    "influenza",
+    "malaria",
+    "meningitis",
+    "pneumonia",
+    "stomach problems",
+    "stroke",
+    "tuberculosis"
+   ],
+   "medical": "every other label, including 'unknown injury' and 'surgery'",
+   "muscle (subset of medical)": {
+    "matches": "muscle|muscular|hamstring|adductor|\\bcalf|^thigh problems$|thigh and gluteal|^groin (?:strain|injury|problems)$|hip flexor|^strain$|^contracture$|^overstretching$",
+    "unless": "contusion|tendon|ligament|fracture"
+   }
+  }
+ },
+ "coverage": {
+  "matched_players": 6631,
+  "covered": 6297,
+  "not_on_file": 334,
+  "covered_without_any_injury_record": 757
+ },
+ "set_piece": {
+  "share_priors": [
+   {
+    "season": 2017,
+    "group": "DF",
+    "prior_share": 0.098086500655308,
+    "prior_actions": 9.414821335166623
+   },
+   {
+    "season": 2017,
+    "group": "FW",
+    "prior_share": 0.05609359262415743,
+    "prior_actions": 7.787271477593151
+   },
+   {
+    "season": 2017,
+    "group": "MF",
+    "prior_share": 0.10768033212247016,
+    "prior_actions": 6.922725060426634
+   },
+   {
+    "season": 2018,
+    "group": "DF",
+    "prior_share": 0.09758822981655647,
+    "prior_actions": 9.06326244181558
+   },
+   {
+    "season": 2018,
+    "group": "FW",
+    "prior_share": 0.04912818096135721,
+    "prior_actions": 8.722520021183863
+   },
+   {
+    "season": 2018,
+    "group": "MF",
+    "prior_share": 0.11341442521843413,
+    "prior_actions": 6.053174944703273
+   },
+   {
+    "season": 2019,
+    "group": "DF",
+    "prior_share": 0.0971754868971143,
+    "prior_actions": 8.119567964155719
+   },
+   {
+    "season": 2019,
+    "group": "FW",
+    "prior_share": 0.04697442029294956,
+    "prior_actions": 8.449232461883815
+   },
+   {
+    "season": 2019,
+    "group": "MF",
+    "prior_share": 0.11663184667090562,
+    "prior_actions": 6.088237318089024
+   },
+   {
+    "season": 2020,
+    "group": "DF",
+    "prior_share": 0.08709628811090461,
+    "prior_actions": 9.430142831415543
+   },
+   {
+    "season": 2020,
+    "group": "FW",
+    "prior_share": 0.05646313158364578,
+    "prior_actions": 6.920038196047354
+   },
+   {
+    "season": 2020,
+    "group": "MF",
+    "prior_share": 0.10861308502817937,
+    "prior_actions": 7.3277762287286485
+   },
+   {
+    "season": 2021,
+    "group": "DF",
+    "prior_share": 0.10181783931430724,
+    "prior_actions": 8.325517011852707
+   },
+   {
+    "season": 2021,
+    "group": "FW",
+    "prior_share": 0.05725665919840677,
+    "prior_actions": 7.979792556767645
+   },
+   {
+    "season": 2021,
+    "group": "MF",
+    "prior_share": 0.10655861175549061,
+    "prior_actions": 6.072062446557553
+   },
+   {
+    "season": 2022,
+    "group": "DF",
+    "prior_share": 0.09793909283282731,
+    "prior_actions": 7.101353023595411
+   },
+   {
+    "season": 2022,
+    "group": "FW",
+    "prior_share": 0.05711022272986865,
+    "prior_actions": 7.2870507348790685
+   },
+   {
+    "season": 2022,
+    "group": "MF",
+    "prior_share": 0.10763519065153221,
+    "prior_actions": 6.394157356989399
+   },
+   {
+    "season": 2023,
+    "group": "DF",
+    "prior_share": 0.08453302141443225,
+    "prior_actions": 7.929860655881582
+   },
+   {
+    "season": 2023,
+    "group": "FW",
+    "prior_share": 0.05602879424115177,
+    "prior_actions": 6.933846826904226
+   },
+   {
+    "season": 2023,
+    "group": "MF",
+    "prior_share": 0.1138156273108208,
+    "prior_actions": 6.909617427461562
+   },
+   {
+    "season": 2024,
+    "group": "DF",
+    "prior_share": 0.08972282633843875,
+    "prior_actions": 8.272601365331187
+   },
+   {
+    "season": 2024,
+    "group": "FW",
+    "prior_share": 0.0632498198312773,
+    "prior_actions": 7.703733592234201
+   },
+   {
+    "season": 2024,
+    "group": "MF",
+    "prior_share": 0.09811102544333077,
+    "prior_actions": 7.8974710374239425
+   }
+  ],
+  "taker_rule": "any of {'ck_p90': 1.0, 'fk_shots_p90': 0.25, 'pk_att': 2}",
+  "taker_share_of_regulars": 0.2393212404915155,
+  "most_dependent_creators_2024_25": [
+   {
+    "player": "Yanis Zouaoui",
+    "primary_club": "Le Havre",
+    "macro_pos": "FB",
+    "min": 976,
+    "sca_p90": 3.6885245901639343,
+    "open_play_sca_p90": 1.4754098360655736,
+    "dead_ball_sca_p90": 2.2131147540983607,
+    "dead_ball_sca_share": 0.5125524723314027,
+    "ck_p90": 4.518442622950819,
+    "sca_lg_pos_pct": 93.0,
+    "open_play_sca_lg_pos_pct": 27.0
+   },
+   {
+    "player": "Sergi Darder",
+    "primary_club": "Mallorca",
+    "macro_pos": "AM_W",
+    "min": 2744,
+    "sca_p90": 3.1486880466472305,
+    "open_play_sca_p90": 1.7055393586005831,
+    "dead_ball_sca_p90": 1.4431486880466473,
+    "dead_ball_sca_share": 0.4309520581666781,
+    "ck_p90": 2.3287172011661808,
+    "sca_lg_pos_pct": 56.024096385542165,
+    "open_play_sca_lg_pos_pct": 7.831325301204819
+   },
+   {
+    "player": "Sergio Gómez",
+    "primary_club": "Real Sociedad",
+    "macro_pos": "AM_W",
+    "min": 2738,
+    "sca_p90": 3.352812271731191,
+    "open_play_sca_p90": 1.906501095690285,
+    "dead_ball_sca_p90": 1.4463111760409058,
+    "dead_ball_sca_share": 0.40742365187496693,
+    "ck_p90": 4.371804236669102,
+    "sca_lg_pos_pct": 59.63855421686747,
+    "open_play_sca_lg_pos_pct": 19.879518072289155
+   },
+   {
+    "player": "Leif Davis",
+    "primary_club": "Ipswich Town",
+    "macro_pos": "FB",
+    "min": 2743,
+    "sca_p90": 3.051403572730587,
+    "open_play_sca_p90": 1.7717827196500182,
+    "dead_ball_sca_p90": 1.2796208530805686,
+    "dead_ball_sca_share": 0.39242836305055917,
+    "ck_p90": 2.6248632883703973,
+    "sca_lg_pos_pct": 90.17857142857143,
+    "open_play_sca_lg_pos_pct": 52.67857142857143
+   },
+   {
+    "player": "Ryan Manning",
+    "primary_club": "Southampton",
+    "macro_pos": "FB",
+    "min": 1462,
+    "sca_p90": 3.077975376196991,
+    "open_play_sca_p90": 1.7236662106703147,
+    "dead_ball_sca_p90": 1.354309165526676,
+    "dead_ball_sca_share": 0.39027331272015353,
+    "ck_p90": 1.969904240766074,
+    "sca_lg_pos_pct": 91.96428571428571,
+    "open_play_sca_lg_pos_pct": 49.107142857142854
+   }
+  ],
+  "creator_rule": "2024-25 regulars in the top quarter of total SCA per 90"
+ },
+ "injury_by_season": {
+  "all": {
+   "2017": {
+    "player_seasons": 2366,
+    "missing": 125,
+    "with_medical_injury": 0.47701918786256137,
+    "mean_days": 29.142347166443553
+   },
+   "2018": {
+    "player_seasons": 2357,
+    "missing": 106,
+    "with_medical_injury": 0.5219902265659707,
+    "mean_days": 32.50022212350066
+   },
+   "2019": {
+    "player_seasons": 2411,
+    "missing": 69,
+    "with_medical_injury": 0.5234842015371477,
+    "mean_days": 31.455593509820666
+   },
+   "2020": {
+    "player_seasons": 2499,
+    "missing": 56,
+    "with_medical_injury": 0.5669259107654523,
+    "mean_days": 32.43962341383545
+   },
+   "2021": {
+    "player_seasons": 2576,
+    "missing": 63,
+    "with_medical_injury": 0.5165141265419817,
+    "mean_days": 31.237564663748508
+   },
+   "2022": {
+    "player_seasons": 2523,
+    "missing": 51,
+    "with_medical_injury": 0.5461165048543689,
+    "mean_days": 31.92718446601942
+   },
+   "2023": {
+    "player_seasons": 2509,
+    "missing": 83,
+    "with_medical_injury": 0.5717230008244023,
+    "mean_days": 36.530915086562246
+   },
+   "2024": {
+    "player_seasons": 2500,
+    "missing": 79,
+    "with_medical_injury": 0.5906650144568361,
+    "mean_days": 39.679471292854195
+   }
+  },
+  "regulars": {
+   "2017": {
+    "player_seasons": 1516,
+    "missing": 58,
+    "with_medical_injury": 0.4849108367626886,
+    "mean_days": 23.0281207133059
+   },
+   "2018": {
+    "player_seasons": 1483,
+    "missing": 55,
+    "with_medical_injury": 0.5245098039215687,
+    "mean_days": 24.892156862745097
+   },
+   "2019": {
+    "player_seasons": 1460,
+    "missing": 26,
+    "with_medical_injury": 0.5648535564853556,
+    "mean_days": 26.26080892608089
+   },
+   "2020": {
+    "player_seasons": 1521,
+    "missing": 25,
+    "with_medical_injury": 0.6022727272727273,
+    "mean_days": 27.789438502673796
+   },
+   "2021": {
+    "player_seasons": 1511,
+    "missing": 28,
+    "with_medical_injury": 0.550236008091706,
+    "mean_days": 26.459204315576535
+   },
+   "2022": {
+    "player_seasons": 1515,
+    "missing": 29,
+    "with_medical_injury": 0.5955585464333782,
+    "mean_days": 28.099596231493944
+   },
+   "2023": {
+    "player_seasons": 1499,
+    "missing": 31,
+    "with_medical_injury": 0.5994550408719346,
+    "mean_days": 30.482970027247955
+   },
+   "2024": {
+    "player_seasons": 1458,
+    "missing": 27,
+    "with_medical_injury": 0.6135569531795947,
+    "mean_days": 29.55625436757512
+   }
+  }
+ },
+ "most_injured_regulars_2024_25": [
+  {
+   "player": "Éder Militão",
+   "primary_club": "Real Madrid",
+   "min": 938,
+   "inj_days_season": 253.0,
+   "inj_days_season_carryover": 0.0,
+   "inj_days_prev_3y": 485.0,
+   "severe_inj_count_prev_3y": 2.0
+  },
+  {
+   "player": "Marc Roca",
+   "primary_club": "Betis",
+   "min": 906,
+   "inj_days_season": 227.0,
+   "inj_days_season_carryover": 0.0,
+   "inj_days_prev_3y": 227.0,
+   "severe_inj_count_prev_3y": 2.0
+  },
+  {
+   "player": "Karol Mets",
+   "primary_club": "St. Pauli",
+   "min": 900,
+   "inj_days_season": 221.0,
+   "inj_days_season_carryover": 0.0,
+   "inj_days_prev_3y": 221.0,
+   "severe_inj_count_prev_3y": 1.0
+  },
+  {
+   "player": "Edon Zhegrova",
+   "primary_club": "Lille",
+   "min": 978,
+   "inj_days_season": 213.0,
+   "inj_days_season_carryover": 0.0,
+   "inj_days_prev_3y": 241.0,
+   "severe_inj_count_prev_3y": 1.0
+  },
+  {
+   "player": "Benjamin Henrichs",
+   "primary_club": "RB Leipzig",
+   "min": 935,
+   "inj_days_season": 201.0,
+   "inj_days_season_carryover": 0.0,
+   "inj_days_prev_3y": 222.0,
+   "severe_inj_count_prev_3y": 1.0
+  }
+ ],
+ "workload_coverage": {
+  "players_with_pre21_senior_minutes": 5865,
+  "players_with_pre21_reserve_minutes": 3488,
+  "players_with_pre21_youth_minutes": 3086,
+  "median_share_of_career_minutes_estimated": 0.2603503398503799
+ },
+ "pre21_workload_test": {
+  "design": "Primary cohort: players with Big 5 minutes before 21, followed forward whatever happened next.\n\n    The wide cohort adds players who only reached the Big 5 later. They are in the data *because* their careers went\n    well after 21, and they had little senior football before it, so that comparison is biased and only shown as such.\n    ",
+  "limits": "Club football only: national-team minutes are not in the data.",
+  "cohorts": {
+   "primary: Big 5 minutes before 21": {
+    "players": 1519,
+    "player_seasons": 5409,
+    "groups": {
+     "<1,500": {
+      "players": 700,
+      "player_seasons": 2365,
+      "injury_days_per_season": 26.70782241014799,
+      "severe_injury_rate": 0.11120507399577167,
+      "senior_minutes": 1457.1579174064461,
+      "low_minute_rate": 0.333615221987315,
+      "no_senior_football_rate": 0.07188160676532769,
+      "injuries_per_1000_min": 0.37548838793827155
+     },
+     "1,500-3,000": {
+      "players": 310,
+      "player_seasons": 1143,
+      "injury_days_per_season": 36.52230971128609,
+      "severe_injury_rate": 0.1557305336832896,
+      "senior_minutes": 1741.0620110528946,
+      "low_minute_rate": 0.23009623797025372,
+      "no_senior_football_rate": 0.026246719160104987,
+      "injuries_per_1000_min": 0.4854188716944583
+     },
+     "3,000-5,000": {
+      "players": 295,
+      "player_seasons": 1086,
+      "injury_days_per_season": 38.36279926335175,
+      "severe_injury_rate": 0.14732965009208104,
+      "senior_minutes": 1863.0822460821973,
+      "low_minute_rate": 0.212707182320442,
+      "no_senior_football_rate": 0.02578268876611418,
+      "injuries_per_1000_min": 0.5253774302544015
+     },
+     "5,000+": {
+      "players": 214,
+      "player_seasons": 815,
+      "injury_days_per_season": 42.11165644171779,
+      "severe_injury_rate": 0.17791411042944785,
+      "senior_minutes": 2293.507898288124,
+      "low_minute_rate": 0.12515337423312883,
+      "no_senior_football_rate": 0.007361963190184049,
+      "injuries_per_1000_min": 0.4916518328996543
+     }
+    },
+    "adjusted": {
+     "season, age, position": {
+      "injury_days": {
+       "reading": "medical days per season, difference",
+       "vs_under_1500": {
+        "1,500-3,000": {
+         "effect": 8.954153188958779,
+         "ci95": [
+          3.6948464392810436,
+          14.213459938636515
+         ],
+         "p": 0.0008469758779852192
+        },
+        "3,000-5,000": {
+         "effect": 10.81487504679788,
+         "ci95": [
+          5.565599228370572,
+          16.064150865225187
+         ],
+         "p": 5.388350227659688e-05
+        },
+        "5,000+": {
+         "effect": 15.015603058956385,
+         "ci95": [
+          9.16066304480028,
+          20.87054307311249
+         ],
+         "p": 4.991897459388005e-07
+        }
+       },
+       "joint_p_any_group_differs": 2.3072278398308526e-07,
+       "per_1000_min": {
+        "effect": 2.212304728797598,
+        "ci95": [
+         1.4116774235596798,
+         3.012932034035516
+        ],
+        "p": 6.098124363053081e-08
+       },
+       "player_seasons": 5409,
+       "players": 1519
+      },
+      "injury_days_ratio": {
+       "reading": "medical days per season, ratio",
+       "vs_under_1500": {
+        "1,500-3,000": {
+         "effect": 1.3270302587211549,
+         "ci95": [
+          1.1299225608603674,
+          1.558522122277684
+         ],
+         "p": 0.0005628055164204176
+        },
+        "3,000-5,000": {
+         "effect": 1.393377520340498,
+         "ci95": [
+          1.1917799096415638,
+          1.629076726737368
+         ],
+         "p": 3.177501096286189e-05
+        },
+        "5,000+": {
+         "effect": 1.5477837018297063,
+         "ci95": [
+          1.3155961346317298,
+          1.8209497007379627
+         ],
+         "p": 1.3817129590477215e-07
+        }
+       },
+       "joint_p_any_group_differs": 6.924891735552307e-07,
+       "per_1000_min": {
+        "effect": 1.0608067791432727,
+        "ci95": [
+         1.0397682225745677,
+         1.0822710275660707
+        ],
+        "p": 7.663391204049075e-09
+       },
+       "player_seasons": 5409,
+       "players": 1519
+      },
+      "severe_injury": {
+       "reading": "season with a new injury of 60+ days, odds ratio",
+       "vs_under_1500": {
+        "1,500-3,000": {
+         "effect": 1.4271749379474776,
+         "ci95": [
+          1.1401618134812992,
+          1.7864379243558959
+         ],
+         "p": 0.0019024901075423502
+        },
+        "3,000-5,000": {
+         "effect": 1.333989657448696,
+         "ci95": [
+          1.042646743726793,
+          1.7067414413240456
+         ],
+         "p": 0.021894955626137476
+        },
+        "5,000+": {
+         "effect": 1.6959073091594572,
+         "ci95": [
+          1.3134660584921445,
+          2.189703786150537
+         ],
+         "p": 5.0930578431576016e-05
+        }
+       },
+       "joint_p_any_group_differs": 0.0002669323175515355,
+       "per_1000_min": {
+        "effect": 1.0680636872787284,
+        "ci95": [
+         1.0332905415714797,
+         1.1040070475710624
+        ],
+        "p": 9.649441012244318e-05
+       },
+       "player_seasons": 5409,
+       "players": 1519
+      },
+      "senior_minutes": {
+       "reading": "senior club minutes per season, difference",
+       "vs_under_1500": {
+        "1,500-3,000": {
+         "effect": 225.16249001376,
+         "ci95": [
+          120.59327076636318,
+          329.7317092611568
+         ],
+         "p": 2.4392563382087075e-05
+        },
+        "3,000-5,000": {
+         "effect": 349.591129371615,
+         "ci95": [
+          237.72579869101483,
+          461.4564600522152
+         ],
+         "p": 9.056422491569645e-10
+        },
+        "5,000+": {
+         "effect": 789.0917688966533,
+         "ci95": [
+          660.528701781815,
+          917.6548360114916
+         ],
+         "p": 2.4701714763510474e-33
+        }
+       },
+       "joint_p_any_group_differs": 1.9794980381339462e-33,
+       "per_1000_min": {
+        "effect": 113.20339456662975,
+        "ci95": [
+         96.66568970957884,
+         129.74109942368068
+        ],
+        "p": 4.838275455722897e-41
+       },
+       "player_seasons": 5409,
+       "players": 1519
+      },
+      "low_minute_season": {
+       "reading": "season under 900 senior minutes, dropouts included, odds ratio",
+       "vs_under_1500": {
+        "1,500-3,000": {
+         "effect": 0.6567869927138161,
+         "ci95": [
+          0.531514569015694,
+          0.8115848161921622
+         ],
+         "p": 9.881368730863641e-05
+        },
+        "3,000-5,000": {
+         "effect": 0.5966176822826369,
+         "ci95": [
+          0.4767629783779875,
+          0.7466029766474421
+         ],
+         "p": 6.3613414981058494e-06
+        },
+        "5,000+": {
+         "effect": 0.3090196738872345,
+         "ci95": [
+          0.23005917406643792,
+          0.41508085577059245
+         ],
+         "p": 6.158676386896117e-15
+        }
+       },
+       "joint_p_any_group_differs": 1.4572997403188596e-15,
+       "per_1000_min": {
+        "effect": 0.8394748816852392,
+        "ci95": [
+         0.8080936617067296,
+         0.8720747487265901
+        ],
+        "p": 2.2191679156906773e-19
+       },
+       "player_seasons": 5409,
+       "players": 1519
+      },
+      "injuries_per_minute": {
+       "reading": "new medical injuries per minute played, ratio (seasons with minutes)",
+       "vs_under_1500": {
+        "1,500-3,000": {
+         "effect": 1.2880527410715084,
+         "ci95": [
+          1.1132586348442142,
+          1.4902914847042639
+         ],
+         "p": 0.0006691195163644409
+        },
+        "3,000-5,000": {
+         "effect": 1.393468765861037,
+         "ci95": [
+          1.2188692123304037,
+          1.5930792096370732
+         ],
+         "p": 1.1872342324065721e-06
+        },
+        "5,000+": {
+         "effect": 1.320614228271692,
+         "ci95": [
+          1.1446406938515818,
+          1.5236413918198268
+         ],
+         "p": 0.00013811819163803471
+        }
+       },
+       "joint_p_any_group_differs": 6.4510019047792795e-06,
+       "per_1000_min": {
+        "effect": 1.0378573058785496,
+        "ci95": [
+         1.0202294925737754,
+         1.0557896975200316
+        ],
+        "p": 2.1239539156557817e-05
+       },
+       "player_seasons": 5175,
+       "players": 1500
+      }
+     },
+     "+ price and league at 21": {
+      "injury_days": {
+       "reading": "medical days per season, difference",
+       "vs_under_1500": {
+        "1,500-3,000": {
+         "effect": 4.308658929176403,
+         "ci95": [
+          -1.1745273975206132,
+          9.791845255873419
+         ],
+         "p": 0.12352192415644991
+        },
+        "3,000-5,000": {
+         "effect": 3.418643789090936,
+         "ci95": [
+          -2.2964224440132233,
+          9.133710022195096
+         ],
+         "p": 0.24102258445271396
+        },
+        "5,000+": {
+         "effect": 4.16761704934018,
+         "ci95": [
+          -2.976811151947336,
+          11.312045250627696
+         ],
+         "p": 0.2528963568461595
+        }
+       },
+       "joint_p_any_group_differs": 0.4161407703891692,
+       "per_1000_min": {
+        "effect": 0.5232147714175881,
+        "ci95": [
+         -0.482432481218964,
+         1.5288620240541402
+        ],
+        "p": 0.30785073726673484
+       },
+       "player_seasons": 5409,
+       "players": 1519
+      },
+      "injury_days_ratio": {
+       "reading": "medical days per season, ratio",
+       "vs_under_1500": {
+        "1,500-3,000": {
+         "effect": 1.1487369291086165,
+         "ci95": [
+          0.9730825331624529,
+          1.3560992899639197
+         ],
+         "p": 0.10147902048422662
+        },
+        "3,000-5,000": {
+         "effect": 1.1135216065051765,
+         "ci95": [
+          0.9410991005305831,
+          1.317534324976836
+         ],
+         "p": 0.2103001201634982
+        },
+        "5,000+": {
+         "effect": 1.117768073473219,
+         "ci95": [
+          0.9169556295881363,
+          1.362558258830059
+         ],
+         "p": 0.27049397817640797
+        }
+       },
+       "joint_p_any_group_differs": 0.40773575340827506,
+       "per_1000_min": {
+        "effect": 1.0111064917661383,
+        "ci95": [
+         0.9848516514908932,
+         1.0380612513001215
+        ],
+        "p": 0.41059476140601037
+       },
+       "player_seasons": 5409,
+       "players": 1519
+      },
+      "severe_injury": {
+       "reading": "season with a new injury of 60+ days, odds ratio",
+       "vs_under_1500": {
+        "1,500-3,000": {
+         "effect": 1.2777395058345609,
+         "ci95": [
+          1.0003352352483614,
+          1.6320711170040954
+         ],
+         "p": 0.049682892798741995
+        },
+        "3,000-5,000": {
+         "effect": 1.1170471532329436,
+         "ci95": [
+          0.8455481177415989,
+          1.4757224531214101
+         ],
+         "p": 0.43591539295945747
+        },
+        "5,000+": {
+         "effect": 1.3329137879008808,
+         "ci95": [
+          0.9676933907189375,
+          1.8359732359609529
+         ],
+         "p": 0.07858000008270029
+        }
+       },
+       "joint_p_any_group_differs": 0.17112553315599696,
+       "per_1000_min": {
+        "effect": 1.0281387062432377,
+        "ci95": [
+         0.9849734102323905,
+         1.0731956703543073
+        ],
+        "p": 0.2047585111292567
+       },
+       "player_seasons": 5409,
+       "players": 1519
+      },
+      "senior_minutes": {
+       "reading": "senior club minutes per season, difference",
+       "vs_under_1500": {
+        "1,500-3,000": {
+         "effect": 38.52940226096598,
+         "ci95": [
+          -67.85631639569307,
+          144.91512091762502
+         ],
+         "p": 0.4777987562803687
+        },
+        "3,000-5,000": {
+         "effect": 72.05326323898316,
+         "ci95": [
+          -48.38016620648696,
+          192.4866926844533
+         ],
+         "p": 0.24094240276312595
+        },
+        "5,000+": {
+         "effect": 360.6517572365865,
+         "ci95": [
+          204.8765171517503,
+          516.4269973214227
+         ],
+         "p": 5.684316348444883e-06
+        }
+       },
+       "joint_p_any_group_differs": 4.911865404455725e-05,
+       "per_1000_min": {
+        "effect": 56.09966716576705,
+        "ci95": [
+         34.575251010123026,
+         77.62408332141108
+        ],
+        "p": 3.2489666891475237e-07
+       },
+       "player_seasons": 5409,
+       "players": 1519
+      },
+      "low_minute_season": {
+       "reading": "season under 900 senior minutes, dropouts included, odds ratio",
+       "vs_under_1500": {
+        "1,500-3,000": {
+         "effect": 0.859930531577909,
+         "ci95": [
+          0.68425878133554,
+          1.0807030020083093
+         ],
+         "p": 0.19555626223775102
+        },
+        "3,000-5,000": {
+         "effect": 0.8911332714657407,
+         "ci95": [
+          0.6880904021116226,
+          1.1540903710852966
+         ],
+         "p": 0.3822896011250161
+        },
+        "5,000+": {
+         "effect": 0.573654148224063,
+         "ci95": [
+          0.4007079654825485,
+          0.8212441731184084
+         ],
+         "p": 0.002398943152403297
+        }
+       },
+       "joint_p_any_group_differs": 0.022198277977243445,
+       "per_1000_min": {
+        "effect": 0.9223806111051969,
+        "ci95": [
+         0.8792369707518598,
+         0.9676412844824597
+        ],
+        "p": 0.0009468174438071753
+       },
+       "player_seasons": 5409,
+       "players": 1519
+      },
+      "injuries_per_minute": {
+       "reading": "new medical injuries per minute played, ratio (seasons with minutes)",
+       "vs_under_1500": {
+        "1,500-3,000": {
+         "effect": 1.0953588776088274,
+         "ci95": [
+          0.9438413031967182,
+          1.2712000064977047
+         ],
+         "p": 0.23048993881672553
+        },
+        "3,000-5,000": {
+         "effect": 1.080444435723987,
+         "ci95": [
+          0.9307697757338991,
+          1.2541878874037111
+         ],
+         "p": 0.309155712328288
+        },
+        "5,000+": {
+         "effect": 0.9282684253370338,
+         "ci95": [
+          0.7738621958965543,
+          1.1134828320168795
+         ],
+         "p": 0.4225982863692338
+        }
+       },
+       "joint_p_any_group_differs": 0.10685285144340026,
+       "per_1000_min": {
+        "effect": 0.9882906207812768,
+        "ci95": [
+         0.9655520103955081,
+         1.01156472215739
+        ],
+        "p": 0.3212983864115022
+       },
+       "player_seasons": 5175,
+       "players": 1500
+      }
+     },
+     "+ injuries before 21": {
+      "injury_days": {
+       "reading": "medical days per season, difference",
+       "vs_under_1500": {
+        "1,500-3,000": {
+         "effect": 8.659726886111727,
+         "ci95": [
+          3.4504526450092516,
+          13.869001127214203
+         ],
+         "p": 0.0011210562811518581
+        },
+        "3,000-5,000": {
+         "effect": 10.355407458636506,
+         "ci95": [
+          5.1432035713202024,
+          15.567611345952809
+         ],
+         "p": 9.858306184136637e-05
+        },
+        "5,000+": {
+         "effect": 14.628200691704507,
+         "ci95": [
+          8.898203700446555,
+          20.35819768296246
+         ],
+         "p": 5.623580592906731e-07
+        }
+       },
+       "joint_p_any_group_differs": 3.7618963924796333e-07,
+       "per_1000_min": {
+        "effect": 2.1557761353322533,
+        "ci95": [
+         1.373806845462954,
+         2.9377454252015527
+        ],
+        "p": 6.537618916803277e-08
+       },
+       "player_seasons": 5409,
+       "players": 1519
+      },
+      "injury_days_ratio": {
+       "reading": "medical days per season, ratio",
+       "vs_under_1500": {
+        "1,500-3,000": {
+         "effect": 1.3208091222391984,
+         "ci95": [
+          1.1267636839990698,
+          1.5482720664182519
+         ],
+         "p": 0.0005987077425504166
+        },
+        "3,000-5,000": {
+         "effect": 1.3752733452217432,
+         "ci95": [
+          1.177823361401941,
+          1.605823789932417
+         ],
+         "p": 5.5819956760867366e-05
+        },
+        "5,000+": {
+         "effect": 1.534804343225662,
+         "ci95": [
+          1.3092452547049778,
+          1.799223150528177
+         ],
+         "p": 1.2740945241858873e-07
+        }
+       },
+       "joint_p_any_group_differs": 7.96622943305883e-07,
+       "per_1000_min": {
+        "effect": 1.059406182958984,
+        "ci95": [
+         1.0389739208166684,
+         1.0802402620554001
+        ],
+        "p": 6.325591251069587e-09
+       },
+       "player_seasons": 5409,
+       "players": 1519
+      },
+      "severe_injury": {
+       "reading": "season with a new injury of 60+ days, odds ratio",
+       "vs_under_1500": {
+        "1,500-3,000": {
+         "effect": 1.4190540392276187,
+         "ci95": [
+          1.1336530940407696,
+          1.7763056236812078
+         ],
+         "p": 0.0022507506764469173
+        },
+        "3,000-5,000": {
+         "effect": 1.316646200877307,
+         "ci95": [
+          1.0296657517667958,
+          1.6836116140699524
+         ],
+         "p": 0.028302914352896533
+        },
+        "5,000+": {
+         "effect": 1.6806731963334742,
+         "ci95": [
+          1.3044370666522938,
+          2.1654263475684483
+         ],
+         "p": 5.93182680289002e-05
+        }
+       },
+       "joint_p_any_group_differs": 0.00032590682524127277,
+       "per_1000_min": {
+        "effect": 1.0666002120412097,
+        "ci95": [
+         1.032292104271728,
+         1.1020485457737226
+        ],
+        "p": 0.00011096434002789212
+       },
+       "player_seasons": 5409,
+       "players": 1519
+      },
+      "senior_minutes": {
+       "reading": "senior club minutes per season, difference",
+       "vs_under_1500": {
+        "1,500-3,000": {
+         "effect": 226.49885443140852,
+         "ci95": [
+          122.00125102277437,
+          330.9964578400427
+         ],
+         "p": 2.1539343173918205e-05
+        },
+        "3,000-5,000": {
+         "effect": 351.67659568336694,
+         "ci95": [
+          239.9270709384403,
+          463.4261204282936
+         ],
+         "p": 6.910024518034781e-10
+        },
+        "5,000+": {
+         "effect": 790.8501401219901,
+         "ci95": [
+          662.7148262856632,
+          918.985453958317
+         ],
+         "p": 1.0940235067517656e-33
+        }
+       },
+       "joint_p_any_group_differs": 8.231990451208657e-34,
+       "per_1000_min": {
+        "effect": 113.45624540226993,
+        "ci95": [
+         96.97062793370904,
+         129.94186287083082
+        ],
+        "p": 1.8158400840233827e-41
+       },
+       "player_seasons": 5409,
+       "players": 1519
+      },
+      "low_minute_season": {
+       "reading": "season under 900 senior minutes, dropouts included, odds ratio",
+       "vs_under_1500": {
+        "1,500-3,000": {
+         "effect": 0.65461852636302,
+         "ci95": [
+          0.5297907599873727,
+          0.808857849970629
+         ],
+         "p": 8.665687052629491e-05
+        },
+        "3,000-5,000": {
+         "effect": 0.5937296515281723,
+         "ci95": [
+          0.4744689654015941,
+          0.7429672429795141
+         ],
+         "p": 5.188642035572968e-06
+        },
+        "5,000+": {
+         "effect": 0.30765518848553697,
+         "ci95": [
+          0.22911196011831186,
+          0.41312428627992087
+         ],
+         "p": 4.577536831148228e-15
+        }
+       },
+       "joint_p_any_group_differs": 9.937376958958031e-16,
+       "per_1000_min": {
+        "effect": 0.8389442088923844,
+        "ci95": [
+         0.8076048052305203,
+         0.8714997497237159
+        ],
+        "p": 1.5545265061771924e-19
+       },
+       "player_seasons": 5409,
+       "players": 1519
+      },
+      "injuries_per_minute": {
+       "reading": "new medical injuries per minute played, ratio (seasons with minutes)",
+       "vs_under_1500": {
+        "1,500-3,000": {
+         "effect": 1.2836650201551139,
+         "ci95": [
+          1.1097571499937962,
+          1.4848256521519512
+         ],
+         "p": 0.0007734874421679056
+        },
+        "3,000-5,000": {
+         "effect": 1.3847546673023043,
+         "ci95": [
+          1.2105617955689596,
+          1.5840128902418202
+         ],
+         "p": 2.07629690066834e-06
+        },
+        "5,000+": {
+         "effect": 1.317411538678454,
+         "ci95": [
+          1.1429905418163588,
+          1.5184492773536717
+         ],
+         "p": 0.00014211908660597214
+        }
+       },
+       "joint_p_any_group_differs": 9.373607197262949e-06,
+       "per_1000_min": {
+        "effect": 1.03727543593425,
+        "ci95": [
+         1.0195902631786244,
+         1.0552673645963326
+        ],
+        "p": 3.029686518090437e-05
+       },
+       "player_seasons": 5175,
+       "players": 1500
+      }
+     },
+     "+ price, league, injuries and other minutes before 21": {
+      "injury_days": {
+       "reading": "medical days per season, difference",
+       "vs_under_1500": {
+        "1,500-3,000": {
+         "effect": 4.111575053047416,
+         "ci95": [
+          -1.4011569865502933,
+          9.624307092645125
+         ],
+         "p": 0.14378730243410082
+        },
+        "3,000-5,000": {
+         "effect": 3.091800547739426,
+         "ci95": [
+          -2.8666782022143917,
+          9.050279297693244
+         ],
+         "p": 0.30914096003292657
+        },
+        "5,000+": {
+         "effect": 3.704989012141445,
+         "ci95": [
+          -3.7266490083447352,
+          11.136627032627626
+         ],
+         "p": 0.32849800303516596
+        }
+       },
+       "joint_p_any_group_differs": 0.5003148021965242,
+       "per_1000_min": {
+        "effect": 0.47209948097339804,
+        "ci95": [
+         -0.5699249616173767,
+         1.5141239235641728
+        ],
+        "p": 0.3745421566163111
+       },
+       "player_seasons": 5409,
+       "players": 1519
+      },
+      "injury_days_ratio": {
+       "reading": "medical days per season, ratio",
+       "vs_under_1500": {
+        "1,500-3,000": {
+         "effect": 1.1488523587645463,
+         "ci95": [
+          0.9715913008709979,
+          1.3584536430654035
+         ],
+         "p": 0.10460422743629735
+        },
+        "3,000-5,000": {
+         "effect": 1.109208574635978,
+         "ci95": [
+          0.931549661287321,
+          1.3207494062589746
+         ],
+         "p": 0.24449715106565195
+        },
+        "5,000+": {
+         "effect": 1.116498442014949,
+         "ci95": [
+          0.9076302523262127,
+          1.3734323727386926
+         ],
+         "p": 0.2970258135720195
+        }
+       },
+       "joint_p_any_group_differs": 0.4324959329595456,
+       "per_1000_min": {
+        "effect": 1.0110836731062358,
+        "ci95": [
+         0.984077867558056,
+         1.038830592297298
+        ],
+        "p": 0.42486457335038175
+       },
+       "player_seasons": 5409,
+       "players": 1519
+      },
+      "severe_injury": {
+       "reading": "season with a new injury of 60+ days, odds ratio",
+       "vs_under_1500": {
+        "1,500-3,000": {
+         "effect": 1.2847523990265692,
+         "ci95": [
+          1.0022261963590091,
+          1.6469223542559095
+         ],
+         "p": 0.0479794546056864
+        },
+        "3,000-5,000": {
+         "effect": 1.1243696267551297,
+         "ci95": [
+          0.8443971772792834,
+          1.4971711080831036
+         ],
+         "p": 0.4223517879079428
+        },
+        "5,000+": {
+         "effect": 1.354244717660258,
+         "ci95": [
+          0.9653598213329964,
+          1.8997877421273879
+         ],
+         "p": 0.07911107452779668
+        }
+       },
+       "joint_p_any_group_differs": 0.1672083768322931,
+       "per_1000_min": {
+        "effect": 1.030049651092318,
+        "ci95": [
+         0.9846138394570394,
+         1.0775821354496606
+        ],
+        "p": 0.1983292094301975
+       },
+       "player_seasons": 5409,
+       "players": 1519
+      },
+      "senior_minutes": {
+       "reading": "senior club minutes per season, difference",
+       "vs_under_1500": {
+        "1,500-3,000": {
+         "effect": 52.02937235819894,
+         "ci95": [
+          -55.670468467142285,
+          159.72921318354017
+         ],
+         "p": 0.3437058710578357
+        },
+        "3,000-5,000": {
+         "effect": 96.13827907032413,
+         "ci95": [
+          -28.158545713071845,
+          220.4351038537201
+         ],
+         "p": 0.12952537288015345
+        },
+        "5,000+": {
+         "effect": 401.683709822171,
+         "ci95": [
+          235.47085114784048,
+          567.8965684965016
+         ],
+         "p": 2.172287852882926e-06
+        }
+       },
+       "joint_p_any_group_differs": 1.974943416003398e-05,
+       "per_1000_min": {
+        "effect": 62.94121404631824,
+        "ci95": [
+         39.86633297837196,
+         86.01609511426452
+        ],
+        "p": 8.978019317182955e-08
+       },
+       "player_seasons": 5409,
+       "players": 1519
+      },
+      "low_minute_season": {
+       "reading": "season under 900 senior minutes, dropouts included, odds ratio",
+       "vs_under_1500": {
+        "1,500-3,000": {
+         "effect": 0.8289783043567874,
+         "ci95": [
+          0.658533333658216,
+          1.0435387154614704
+         ],
+         "p": 0.11024195861626901
+        },
+        "3,000-5,000": {
+         "effect": 0.8304428584153771,
+         "ci95": [
+          0.6348656406966598,
+          1.0862697504567131
+         ],
+         "p": 0.175084419794857
+        },
+        "5,000+": {
+         "effect": 0.5083541223273914,
+         "ci95": [
+          0.3467691621163206,
+          0.7452332615452308
+         ],
+         "p": 0.0005268263048581954
+        }
+       },
+       "joint_p_any_group_differs": 0.00638986910867313,
+       "per_1000_min": {
+        "effect": 0.9036422212258725,
+        "ci95": [
+         0.8574670661509031,
+         0.9523039382113401
+        ],
+        "p": 0.00015294879230181866
+       },
+       "player_seasons": 5409,
+       "players": 1519
+      },
+      "injuries_per_minute": {
+       "reading": "new medical injuries per minute played, ratio (seasons with minutes)",
+       "vs_under_1500": {
+        "1,500-3,000": {
+         "effect": 1.098615253856315,
+         "ci95": [
+          0.9444026413037346,
+          1.2780094243908404
+         ],
+         "p": 0.22294112657496779
+        },
+        "3,000-5,000": {
+         "effect": 1.0862229973895745,
+         "ci95": [
+          0.9291742248889007,
+          1.269816110319964
+         ],
+         "p": 0.29925524313736873
+        },
+        "5,000+": {
+         "effect": 0.9383232442930058,
+         "ci95": [
+          0.7716298929257086,
+          1.1410269597542928
+         ],
+         "p": 0.5235101565153297
+        }
+       },
+       "joint_p_any_group_differs": 0.12178674873213391,
+       "per_1000_min": {
+        "effect": 0.9897995498555971,
+        "ci95": [
+         0.9655564866802729,
+         1.0146513046198966
+        ],
+        "p": 0.4177247361830696
+       },
+       "player_seasons": 5175,
+       "players": 1500
+      }
+     }
+    },
+    "exposure without the split season": {
+     "injury_days": {
+      "reading": "medical days per season, difference",
+      "vs_under_1500": {
+       "1,500-3,000": {
+        "effect": 4.111575053047416,
+        "ci95": [
+         -1.4011569865502933,
+         9.624307092645125
+        ],
+        "p": 0.14378730243410082
+       },
+       "3,000-5,000": {
+        "effect": 3.091800547739426,
+        "ci95": [
+         -2.8666782022143917,
+         9.050279297693244
+        ],
+        "p": 0.30914096003292657
+       },
+       "5,000+": {
+        "effect": 3.704989012141445,
+        "ci95": [
+         -3.7266490083447352,
+         11.136627032627626
+        ],
+        "p": 0.32849800303516596
+       }
+      },
+      "joint_p_any_group_differs": 0.5003148021965242,
+      "per_1000_min": {
+       "effect": 0.20310294077938096,
+       "ci95": [
+        -0.8482027022235561,
+        1.254408583782318
+       ],
+       "p": 0.7049443384096479
+      },
+      "player_seasons": 5409,
+      "players": 1519
+     },
+     "injury_days_ratio": {
+      "reading": "medical days per season, ratio",
+      "vs_under_1500": {
+       "1,500-3,000": {
+        "effect": 1.1488523587645463,
+        "ci95": [
+         0.9715913008709979,
+         1.3584536430654035
+        ],
+        "p": 0.10460422743629735
+       },
+       "3,000-5,000": {
+        "effect": 1.109208574635978,
+        "ci95": [
+         0.931549661287321,
+         1.3207494062589746
+        ],
+        "p": 0.24449715106565195
+       },
+       "5,000+": {
+        "effect": 1.116498442014949,
+        "ci95": [
+         0.9076302523262127,
+         1.3734323727386926
+        ],
+        "p": 0.2970258135720195
+       }
+      },
+      "joint_p_any_group_differs": 0.4324959329595456,
+      "per_1000_min": {
+       "effect": 1.004015310115118,
+       "ci95": [
+        0.977198715168874,
+        1.0315678145067468
+       ],
+       "p": 0.7717253152816822
+      },
+      "player_seasons": 5409,
+      "players": 1519
+     },
+     "severe_injury": {
+      "reading": "season with a new injury of 60+ days, odds ratio",
+      "vs_under_1500": {
+       "1,500-3,000": {
+        "effect": 1.2847523990265692,
+        "ci95": [
+         1.0022261963590091,
+         1.6469223542559095
+        ],
+        "p": 0.0479794546056864
+       },
+       "3,000-5,000": {
+        "effect": 1.1243696267551297,
+        "ci95": [
+         0.8443971772792834,
+         1.4971711080831036
+        ],
+        "p": 0.4223517879079428
+       },
+       "5,000+": {
+        "effect": 1.354244717660258,
+        "ci95": [
+         0.9653598213329964,
+         1.8997877421273879
+        ],
+        "p": 0.07911107452779668
+       }
+      },
+      "joint_p_any_group_differs": 0.1672083768322931,
+      "per_1000_min": {
+       "effect": 1.0166495600834085,
+       "ci95": [
+        0.9714059134545286,
+        1.064000448939175
+       ],
+       "p": 0.47712017925119865
+      },
+      "player_seasons": 5409,
+      "players": 1519
+     },
+     "senior_minutes": {
+      "reading": "senior club minutes per season, difference",
+      "vs_under_1500": {
+       "1,500-3,000": {
+        "effect": 52.02937235819894,
+        "ci95": [
+         -55.670468467142285,
+         159.72921318354017
+        ],
+        "p": 0.3437058710578357
+       },
+       "3,000-5,000": {
+        "effect": 96.13827907032413,
+        "ci95": [
+         -28.158545713071845,
+         220.4351038537201
+        ],
+        "p": 0.12952537288015345
+       },
+       "5,000+": {
+        "effect": 401.683709822171,
+        "ci95": [
+         235.47085114784048,
+         567.8965684965016
+        ],
+        "p": 2.172287852882926e-06
+       }
+      },
+      "joint_p_any_group_differs": 1.974943416003398e-05,
+      "per_1000_min": {
+       "effect": 44.65999577174989,
+       "ci95": [
+        20.46755049544086,
+        68.85244104805892
+       ],
+       "p": 0.00029663608221133976
+      },
+      "player_seasons": 5409,
+      "players": 1519
+     },
+     "low_minute_season": {
+      "reading": "season under 900 senior minutes, dropouts included, odds ratio",
+      "vs_under_1500": {
+       "1,500-3,000": {
+        "effect": 0.8289783043567874,
+        "ci95": [
+         0.658533333658216,
+         1.0435387154614704
+        ],
+        "p": 0.11024195861626901
+       },
+       "3,000-5,000": {
+        "effect": 0.8304428584153771,
+        "ci95": [
+         0.6348656406966598,
+         1.0862697504567131
+        ],
+        "p": 0.175084419794857
+       },
+       "5,000+": {
+        "effect": 0.5083541223273914,
+        "ci95": [
+         0.3467691621163206,
+         0.7452332615452308
+        ],
+        "p": 0.0005268263048581954
+       }
+      },
+      "joint_p_any_group_differs": 0.00638986910867313,
+      "per_1000_min": {
+       "effect": 0.945150498337162,
+       "ci95": [
+        0.897153772085711,
+        0.9957149959144819
+       ],
+       "p": 0.03388011092349492
+      },
+      "player_seasons": 5409,
+      "players": 1519
+     },
+     "injuries_per_minute": {
+      "reading": "new medical injuries per minute played, ratio (seasons with minutes)",
+      "vs_under_1500": {
+       "1,500-3,000": {
+        "effect": 1.098615253856315,
+        "ci95": [
+         0.9444026413037346,
+         1.2780094243908404
+        ],
+        "p": 0.22294112657496779
+       },
+       "3,000-5,000": {
+        "effect": 1.0862229973895745,
+        "ci95": [
+         0.9291742248889007,
+         1.269816110319964
+        ],
+        "p": 0.29925524313736873
+       },
+       "5,000+": {
+        "effect": 0.9383232442930058,
+        "ci95": [
+         0.7716298929257086,
+         1.1410269597542928
+        ],
+        "p": 0.5235101565153297
+       }
+      },
+      "joint_p_any_group_differs": 0.12178674873213391,
+      "per_1000_min": {
+       "effect": 0.9933985302335341,
+       "ci95": [
+        0.9691276712572924,
+        1.0182772292425348
+       ],
+       "p": 0.5997066791696439
+      },
+      "player_seasons": 5175,
+      "players": 1500
+     }
+    }
+   },
+   "sensitivity: only seasons with Big 5 minutes": {
+    "players": 930,
+    "player_seasons": 2624,
+    "groups": {
+     "<1,500": {
+      "players": 270,
+      "player_seasons": 633,
+      "injury_days_per_season": 30.71563981042654,
+      "severe_injury_rate": 0.13270142180094788,
+      "senior_minutes": 1648.103438137887,
+      "low_minute_rate": 0.26066350710900477,
+      "no_senior_football_rate": 0.0,
+      "injuries_per_1000_min": 0.5022767917772544
+     },
+     "1,500-3,000": {
+      "players": 226,
+      "player_seasons": 625,
+      "injury_days_per_season": 37.44,
+      "severe_injury_rate": 0.1552,
+      "senior_minutes": 1779.8049864963773,
+      "low_minute_rate": 0.2144,
+      "no_senior_football_rate": 0.0,
+      "injuries_per_1000_min": 0.5645562337579422
+     },
+     "3,000-5,000": {
+      "players": 232,
+      "player_seasons": 690,
+      "injury_days_per_season": 40.2536231884058,
+      "severe_injury_rate": 0.15072463768115943,
+      "senior_minutes": 1937.5663046898471,
+      "low_minute_rate": 0.17681159420289855,
+      "no_senior_football_rate": 0.0,
+      "injuries_per_1000_min": 0.6133497440706585
+     },
+     "5,000+": {
+      "players": 202,
+      "player_seasons": 676,
+      "injury_days_per_season": 41.67307692307692,
+      "severe_injury_rate": 0.17751479289940827,
+      "senior_minutes": 2332.0441884668307,
+      "low_minute_rate": 0.10798816568047337,
+      "no_senior_football_rate": 0.0,
+      "injuries_per_1000_min": 0.5106371518413453
+     }
+    },
+    "adjusted": {
+     "season, age, position": {
+      "injury_days": {
+       "reading": "medical days per season, difference",
+       "vs_under_1500": {
+        "1,500-3,000": {
+         "effect": 5.993804487205061,
+         "ci95": [
+          -1.1873465737620394,
+          13.17495554817216
+         ],
+         "p": 0.10185434515009201
+        },
+        "3,000-5,000": {
+         "effect": 9.103196618464162,
+         "ci95": [
+          2.3085412306035433,
+          15.897852006324781
+         ],
+         "p": 0.008641348474791153
+        },
+        "5,000+": {
+         "effect": 11.49218408192569,
+         "ci95": [
+          4.786970368380686,
+          18.197397795470692
+         ],
+         "p": 0.0007814624677638875
+        }
+       },
+       "joint_p_any_group_differs": 0.0056272926733216535,
+       "per_1000_min": {
+        "effect": 1.6508751441500777,
+        "ci95": [
+         0.7463089697743812,
+         2.5554413185257743
+        ],
+        "p": 0.0003474395962821179
+       },
+       "player_seasons": 2624,
+       "players": 930
+      },
+      "injury_days_ratio": {
+       "reading": "medical days per season, ratio",
+       "vs_under_1500": {
+        "1,500-3,000": {
+         "effect": 1.1959274535427118,
+         "ci95": [
+          0.9685359989029377,
+          1.4767055388309707
+         ],
+         "p": 0.09633679085256999
+        },
+        "3,000-5,000": {
+         "effect": 1.2967637821609728,
+         "ci95": [
+          1.0662097935774415,
+          1.5771720695625857
+         ],
+         "p": 0.009271383382313293
+        },
+        "5,000+": {
+         "effect": 1.376295379297715,
+         "ci95": [
+          1.1366959234161809,
+          1.666399018467068
+         ],
+         "p": 0.0010643331346713387
+        }
+       },
+       "joint_p_any_group_differs": 0.00956337924420595,
+       "per_1000_min": {
+        "effect": 1.042796666326056,
+        "ci95": [
+         1.0199717455177253,
+         1.0661323630575392
+        ],
+        "p": 0.00020618483170671992
+       },
+       "player_seasons": 2624,
+       "players": 930
+      },
+      "severe_injury": {
+       "reading": "season with a new injury of 60+ days, odds ratio",
+       "vs_under_1500": {
+        "1,500-3,000": {
+         "effect": 1.1662966995314343,
+         "ci95": [
+          0.8220024507581547,
+          1.6547979754601996
+         ],
+         "p": 0.38877098481075545
+        },
+        "3,000-5,000": {
+         "effect": 1.1391066552343634,
+         "ci95": [
+          0.7998718724164948,
+          1.622214778073325
+         ],
+         "p": 0.4702646039648082
+        },
+        "5,000+": {
+         "effect": 1.433025337577877,
+         "ci95": [
+          1.0321076469786363,
+          1.9896777474246297
+         ],
+         "p": 0.03165496469430329
+        }
+       },
+       "joint_p_any_group_differs": 0.16766616164469006,
+       "per_1000_min": {
+        "effect": 1.051274641332107,
+        "ci95": [
+         1.0083596020563734,
+         1.0960161129562627
+        ],
+        "p": 0.018698403019177745
+       },
+       "player_seasons": 2624,
+       "players": 930
+      },
+      "senior_minutes": {
+       "reading": "senior club minutes per season, difference",
+       "vs_under_1500": {
+        "1,500-3,000": {
+         "effect": 106.17011861173812,
+         "ci95": [
+          -49.9861144782504,
+          262.32635170172665
+         ],
+         "p": 0.18266386998928175
+        },
+        "3,000-5,000": {
+         "effect": 272.6739641938375,
+         "ci95": [
+          125.64652873509098,
+          419.701399652584
+         ],
+         "p": 0.0002780081977632316
+        },
+        "5,000+": {
+         "effect": 677.4894202776615,
+         "ci95": [
+          520.632803068766,
+          834.346037486557
+         ],
+         "p": 2.549226133883266e-17
+        }
+       },
+       "joint_p_any_group_differs": 8.498482610712939e-17,
+       "per_1000_min": {
+        "effect": 104.18952565993095,
+        "ci95": [
+         83.51015518930294,
+         124.86889613055897
+        ],
+        "p": 5.336375738707974e-23
+       },
+       "player_seasons": 2624,
+       "players": 930
+      },
+      "low_minute_season": {
+       "reading": "season under 900 senior minutes, dropouts included, odds ratio",
+       "vs_under_1500": {
+        "1,500-3,000": {
+         "effect": 0.800224430657844,
+         "ci95": [
+          0.5810515600568743,
+          1.1020693918436277
+         ],
+         "p": 0.1723123663172248
+        },
+        "3,000-5,000": {
+         "effect": 0.6228537680654354,
+         "ci95": [
+          0.45489728011151725,
+          0.8528228972883871
+         ],
+         "p": 0.0031470791590169915
+        },
+        "5,000+": {
+         "effect": 0.3458699528109454,
+         "ci95": [
+          0.23972356203694267,
+          0.49901654739724993
+         ],
+         "p": 1.3737740826577145e-08
+        }
+       },
+       "joint_p_any_group_differs": 1.6837876107738084e-07,
+       "per_1000_min": {
+        "effect": 0.8470020836515694,
+        "ci95": [
+         0.805909381680471,
+         0.8901900710153808
+        ],
+        "p": 5.975837952341042e-11
+       },
+       "player_seasons": 2624,
+       "players": 930
+      },
+      "injuries_per_minute": {
+       "reading": "new medical injuries per minute played, ratio (seasons with minutes)",
+       "vs_under_1500": {
+        "1,500-3,000": {
+         "effect": 1.1357204425401937,
+         "ci95": [
+          0.9234907292953498,
+          1.3967231967644056
+         ],
+         "p": 0.22787624635322534
+        },
+        "3,000-5,000": {
+         "effect": 1.2346443727492789,
+         "ci95": [
+          1.032722116103304,
+          1.4760473348950518
+         ],
+         "p": 0.020701736171513403
+        },
+        "5,000+": {
+         "effect": 1.0351248900473018,
+         "ci95": [
+          0.8612684694456769,
+          1.2440761226114068
+         ],
+         "p": 0.7128784056713497
+        }
+       },
+       "joint_p_any_group_differs": 0.04044593251266853,
+       "per_1000_min": {
+        "effect": 1.004100586043754,
+        "ci95": [
+         0.9834515322080739,
+         1.02518319802678
+        ],
+        "p": 0.6994976363329293
+       },
+       "player_seasons": 2624,
+       "players": 930
+      }
+     },
+     "+ price and league at 21": {
+      "injury_days": {
+       "reading": "medical days per season, difference",
+       "vs_under_1500": {
+        "1,500-3,000": {
+         "effect": 2.6490335018917506,
+         "ci95": [
+          -4.78061859880687,
+          10.078685602590372
+         ],
+         "p": 0.48465475411058434
+        },
+        "3,000-5,000": {
+         "effect": 3.7270422983436617,
+         "ci95": [
+          -3.7459200741503578,
+          11.200004670837682
+         ],
+         "p": 0.32830961433714545
+        },
+        "5,000+": {
+         "effect": 4.641984335943391,
+         "ci95": [
+          -3.6433461748147558,
+          12.927314846701538
+         ],
+         "p": 0.27215197943658487
+        }
+       },
+       "joint_p_any_group_differs": 0.714196293594822,
+       "per_1000_min": {
+        "effect": 0.7759017205798655,
+        "ci95": [
+         -0.32817577347499016,
+         1.8799792146347212
+        ],
+        "p": 0.16838552533634787
+       },
+       "player_seasons": 2624,
+       "players": 930
+      },
+      "injury_days_ratio": {
+       "reading": "medical days per season, ratio",
+       "vs_under_1500": {
+        "1,500-3,000": {
+         "effect": 1.0917992207679519,
+         "ci95": [
+          0.8794264384654104,
+          1.3554579284079504
+         ],
+         "p": 0.42614952468117073
+        },
+        "3,000-5,000": {
+         "effect": 1.1196500364050215,
+         "ci95": [
+          0.9064810485320135,
+          1.3829480561694203
+         ],
+         "p": 0.29426202046117855
+        },
+        "5,000+": {
+         "effect": 1.140017370930526,
+         "ci95": [
+          0.9055139018706158,
+          1.435250859582106
+         ],
+         "p": 0.26472939135618034
+        }
+       },
+       "joint_p_any_group_differs": 0.7067963898312191,
+       "per_1000_min": {
+        "effect": 1.019118756642525,
+        "ci95": [
+         0.9909328940146472,
+         1.0481063313307006
+        ],
+        "p": 0.18567897353637264
+       },
+       "player_seasons": 2624,
+       "players": 930
+      },
+      "severe_injury": {
+       "reading": "season with a new injury of 60+ days, odds ratio",
+       "vs_under_1500": {
+        "1,500-3,000": {
+         "effect": 1.1246851051912885,
+         "ci95": [
+          0.7789327225455362,
+          1.6239099337172764
+         ],
+         "p": 0.5306809484450233
+        },
+        "3,000-5,000": {
+         "effect": 1.056654647205406,
+         "ci95": [
+          0.7085803932350044,
+          1.575712585502604
+         ],
+         "p": 0.786929970079605
+        },
+        "5,000+": {
+         "effect": 1.3210202466991037,
+         "ci95": [
+          0.8831627855750365,
+          1.9759601748308624
+         ],
+         "p": 0.17535295473591528
+        }
+       },
+       "joint_p_any_group_differs": 0.4525164521434093,
+       "per_1000_min": {
+        "effect": 1.0445371151562457,
+        "ci95": [
+         0.9922922063777151,
+         1.0995327565070303
+        ],
+        "p": 0.09602521336610885
+       },
+       "player_seasons": 2624,
+       "players": 930
+      },
+      "senior_minutes": {
+       "reading": "senior club minutes per season, difference",
+       "vs_under_1500": {
+        "1,500-3,000": {
+         "effect": -90.25743606419564,
+         "ci95": [
+          -244.5796279071088,
+          64.06475577871751
+         ],
+         "p": 0.25165751804747827
+        },
+        "3,000-5,000": {
+         "effect": -39.6797466675871,
+         "ci95": [
+          -196.39694761057038,
+          117.03745427539619
+         ],
+         "p": 0.6197117700213037
+        },
+        "5,000+": {
+         "effect": 212.4852717384274,
+         "ci95": [
+          19.8223768710817,
+          405.1481666057731
+         ],
+         "p": 0.03064460946172426
+        }
+       },
+       "joint_p_any_group_differs": 0.0038197235509356306,
+       "per_1000_min": {
+        "effect": 48.94888464938253,
+        "ci95": [
+         22.747113742660105,
+         75.15065555610495
+        ],
+        "p": 0.00025066704095682874
+       },
+       "player_seasons": 2624,
+       "players": 930
+      },
+      "low_minute_season": {
+       "reading": "season under 900 senior minutes, dropouts included, odds ratio",
+       "vs_under_1500": {
+        "1,500-3,000": {
+         "effect": 1.0732723394897965,
+         "ci95": [
+          0.7631724851902696,
+          1.5093750588069388
+         ],
+         "p": 0.6844049412633973
+        },
+        "3,000-5,000": {
+         "effect": 1.0012719072492913,
+         "ci95": [
+          0.699448661481851,
+          1.4333366942509291
+         ],
+         "p": 0.9944588548850695
+        },
+        "5,000+": {
+         "effect": 0.7005331184584683,
+         "ci95": [
+          0.4465192937885542,
+          1.0990491494630368
+         ],
+         "p": 0.12138994823430513
+        }
+       },
+       "joint_p_any_group_differs": 0.2108050018005076,
+       "per_1000_min": {
+        "effect": 0.9328782343540436,
+        "ci95": [
+         0.8783202704871901,
+         0.990825134490859
+        ],
+        "p": 0.02383492659624259
+       },
+       "player_seasons": 2624,
+       "players": 930
+      },
+      "injuries_per_minute": {
+       "reading": "new medical injuries per minute played, ratio (seasons with minutes)",
+       "vs_under_1500": {
+        "1,500-3,000": {
+         "effect": 1.0818303700781815,
+         "ci95": [
+          0.8776850127362807,
+          1.3334589660757414
+         ],
+         "p": 0.46100670024485
+        },
+        "3,000-5,000": {
+         "effect": 1.1294716914120169,
+         "ci95": [
+          0.9282497322716058,
+          1.374313675888948
+         ],
+         "p": 0.22389687708788242
+        },
+        "5,000+": {
+         "effect": 0.9585409398189155,
+         "ci95": [
+          0.7700973428542334,
+          1.193096875134711
+         ],
+         "p": 0.7045828603290538
+        }
+       },
+       "joint_p_any_group_differs": 0.1633084935111894,
+       "per_1000_min": {
+        "effect": 0.9965618698384713,
+        "ci95": [
+         0.9705829354229925,
+         1.023236164751989
+        ],
+        "p": 0.7982938304633936
+       },
+       "player_seasons": 2624,
+       "players": 930
+      }
+     },
+     "+ injuries before 21": {
+      "injury_days": {
+       "reading": "medical days per season, difference",
+       "vs_under_1500": {
+        "1,500-3,000": {
+         "effect": 5.3130813619445405,
+         "ci95": [
+          -1.8666442225428685,
+          12.49280694643195
+         ],
+         "p": 0.14694058362368148
+        },
+        "3,000-5,000": {
+         "effect": 8.557785162002418,
+         "ci95": [
+          1.7560880683010902,
+          15.359482255703746
+         ],
+         "p": 0.013661597525929338
+        },
+        "5,000+": {
+         "effect": 10.829100023488365,
+         "ci95": [
+          4.159408907279897,
+          17.498791139696834
+         ],
+         "p": 0.001461044880127119
+        }
+       },
+       "joint_p_any_group_differs": 0.010354822329207758,
+       "per_1000_min": {
+        "effect": 1.5740837287437905,
+        "ci95": [
+         0.6766943594106044,
+         2.471473098076977
+        ],
+        "p": 0.0005860772438611661
+       },
+       "player_seasons": 2624,
+       "players": 930
+      },
+      "injury_days_ratio": {
+       "reading": "medical days per season, ratio",
+       "vs_under_1500": {
+        "1,500-3,000": {
+         "effect": 1.1760337395655895,
+         "ci95": [
+          0.9526238029596568,
+          1.4518379157645267
+         ],
+         "p": 0.13143357529120148
+        },
+        "3,000-5,000": {
+         "effect": 1.2788379502573566,
+         "ci95": [
+          1.0514182196641655,
+          1.5554481294235234
+         ],
+         "p": 0.013821047833545156
+        },
+        "5,000+": {
+         "effect": 1.3549779334535343,
+         "ci95": [
+          1.1200496530840098,
+          1.639181972951607
+         ],
+         "p": 0.0017659950659427407
+        }
+       },
+       "joint_p_any_group_differs": 0.014762871357215686,
+       "per_1000_min": {
+        "effect": 1.0410764029142137,
+        "ci95": [
+         1.0184772002100062,
+         1.06417706403375
+        ],
+        "p": 0.00032427285310298486
+       },
+       "player_seasons": 2624,
+       "players": 930
+      },
+      "severe_injury": {
+       "reading": "season with a new injury of 60+ days, odds ratio",
+       "vs_under_1500": {
+        "1,500-3,000": {
+         "effect": 1.1470831649236508,
+         "ci95": [
+          0.8070612321880507,
+          1.6303593020865974
+         ],
+         "p": 0.44427398413371366
+        },
+        "3,000-5,000": {
+         "effect": 1.1236793989639633,
+         "ci95": [
+          0.788019318880801,
+          1.6023152750231089
+         ],
+         "p": 0.5195116279496852
+        },
+        "5,000+": {
+         "effect": 1.4110391359913357,
+         "ci95": [
+          1.0172973659398796,
+          1.9571774290987805
+         ],
+         "p": 0.03913768554011246
+        }
+       },
+       "joint_p_any_group_differs": 0.18862818159493924,
+       "per_1000_min": {
+        "effect": 1.0495219764908286,
+        "ci95": [
+         1.0068647993010202,
+         1.093986382185463
+        ],
+        "p": 0.022420933069883773
+       },
+       "player_seasons": 2624,
+       "players": 930
+      },
+      "senior_minutes": {
+       "reading": "senior club minutes per season, difference",
+       "vs_under_1500": {
+        "1,500-3,000": {
+         "effect": 113.93415918764913,
+         "ci95": [
+          -41.85913164013016,
+          269.7274500154284
+         ],
+         "p": 0.15174933532995066
+        },
+        "3,000-5,000": {
+         "effect": 278.89469700192876,
+         "ci95": [
+          132.13465075522865,
+          425.65474324862885
+         ],
+         "p": 0.00019556631733648957
+        },
+        "5,000+": {
+         "effect": 685.0522771043352,
+         "ci95": [
+          528.7892791135065,
+          841.3152750951639
+         ],
+         "p": 8.503720078915049e-18
+        }
+       },
+       "joint_p_any_group_differs": 3.511061566052562e-17,
+       "per_1000_min": {
+        "effect": 105.12491537932442,
+        "ci95": [
+         84.48287596374998,
+         125.76695479489887
+        ],
+        "p": 1.831031226143013e-23
+       },
+       "player_seasons": 2624,
+       "players": 930
+      },
+      "low_minute_season": {
+       "reading": "season under 900 senior minutes, dropouts included, odds ratio",
+       "vs_under_1500": {
+        "1,500-3,000": {
+         "effect": 0.7832587063455494,
+         "ci95": [
+          0.5684357115098735,
+          1.0792675207483817
+         ],
+         "p": 0.13527838669980713
+        },
+        "3,000-5,000": {
+         "effect": 0.611605354107379,
+         "ci95": [
+          0.4466811127762073,
+          0.8374231604465033
+         ],
+         "p": 0.002164761195135239
+        },
+        "5,000+": {
+         "effect": 0.33802054536967374,
+         "ci95": [
+          0.2342202329544005,
+          0.4878224551772866
+         ],
+         "p": 6.827080532496879e-09
+        }
+       },
+       "joint_p_any_group_differs": 8.850353107291583e-08,
+       "per_1000_min": {
+        "effect": 0.8444218348640897,
+        "ci95": [
+         0.8033646110111955,
+         0.8875773533236943
+        ],
+        "p": 2.9378112890868403e-11
+       },
+       "player_seasons": 2624,
+       "players": 930
+      },
+      "injuries_per_minute": {
+       "reading": "new medical injuries per minute played, ratio (seasons with minutes)",
+       "vs_under_1500": {
+        "1,500-3,000": {
+         "effect": 1.1187198086983894,
+         "ci95": [
+          0.9078279575683729,
+          1.3786026305319001
+         ],
+         "p": 0.2925027602799951
+        },
+        "3,000-5,000": {
+         "effect": 1.2254743744989252,
+         "ci95": [
+          1.0236135685902517,
+          1.4671429615981297
+         ],
+         "p": 0.026818304852696824
+        },
+        "5,000+": {
+         "effect": 1.0245226391940532,
+         "ci95": [
+          0.85183542037654,
+          1.2322176480489253
+         ],
+         "p": 0.7969897549297197
+        }
+       },
+       "joint_p_any_group_differs": 0.04479900352789065,
+       "per_1000_min": {
+        "effect": 1.0030241687488783,
+        "ci95": [
+         0.9822193070148313,
+         1.0242697083118804
+        ],
+        "p": 0.7776644403865369
+       },
+       "player_seasons": 2624,
+       "players": 930
+      }
+     },
+     "+ price, league, injuries and other minutes before 21": {
+      "injury_days": {
+       "reading": "medical days per season, difference",
+       "vs_under_1500": {
+        "1,500-3,000": {
+         "effect": 1.4600725493747742,
+         "ci95": [
+          -5.933533848115681,
+          8.85367894686523
+         ],
+         "p": 0.6987145023961568
+        },
+        "3,000-5,000": {
+         "effect": 1.9161478957044105,
+         "ci95": [
+          -5.69840824056067,
+          9.53070403196949
+         ],
+         "p": 0.6218572870620527
+        },
+        "5,000+": {
+         "effect": 1.5184286343258446,
+         "ci95": [
+          -7.217208412414924,
+          10.254065681066614
+         ],
+         "p": 0.7333390414779798
+        }
+       },
+       "joint_p_any_group_differs": 0.9658447364243617,
+       "per_1000_min": {
+        "effect": 0.4029857378856718,
+        "ci95": [
+         -0.7674027747216723,
+         1.573374250493016
+        ],
+        "p": 0.4997627318868447
+       },
+       "player_seasons": 2624,
+       "players": 930
+      },
+      "injury_days_ratio": {
+       "reading": "medical days per season, ratio",
+       "vs_under_1500": {
+        "1,500-3,000": {
+         "effect": 1.0583877534335009,
+         "ci95": [
+          0.8514527846764631,
+          1.315615682722399
+         ],
+         "p": 0.6091852429159568
+        },
+        "3,000-5,000": {
+         "effect": 1.0716244754167779,
+         "ci95": [
+          0.8639684218333402,
+          1.3291909603309633
+         ],
+         "p": 0.5290419176716039
+        },
+        "5,000+": {
+         "effect": 1.0603317733578446,
+         "ci95": [
+          0.833535966522536,
+          1.348836180738212
+         ],
+         "p": 0.6332867359099692
+        }
+       },
+       "joint_p_any_group_differs": 0.9356230195483572,
+       "per_1000_min": {
+        "effect": 1.0108666278062748,
+        "ci95": [
+         0.981616223059975,
+         1.040988642207879
+        ],
+        "p": 0.4706356588422944
+       },
+       "player_seasons": 2624,
+       "players": 930
+      },
+      "severe_injury": {
+       "reading": "season with a new injury of 60+ days, odds ratio",
+       "vs_under_1500": {
+        "1,500-3,000": {
+         "effect": 1.0880216377512195,
+         "ci95": [
+          0.7501945368107702,
+          1.577978812332309
+         ],
+         "p": 0.6565066459421183
+        },
+        "3,000-5,000": {
+         "effect": 1.0014187694800474,
+         "ci95": [
+          0.6659576342502428,
+          1.5058608840725467
+         ],
+         "p": 0.9945650821696056
+        },
+        "5,000+": {
+         "effect": 1.2063880747534583,
+         "ci95": [
+          0.7854683501531743,
+          1.852871839614599
+         ],
+         "p": 0.39142861087261815
+        }
+       },
+       "joint_p_any_group_differs": 0.6965064802564191,
+       "per_1000_min": {
+        "effect": 1.0336591413823426,
+        "ci95": [
+         0.9787876710639849,
+         1.0916067418399629
+        ],
+        "p": 0.23421463008104015
+       },
+       "player_seasons": 2624,
+       "players": 930
+      },
+      "senior_minutes": {
+       "reading": "senior club minutes per season, difference",
+       "vs_under_1500": {
+        "1,500-3,000": {
+         "effect": -79.3717276545747,
+         "ci95": [
+          -236.30951170567744,
+          77.56605639652804
+         ],
+         "p": 0.32155105466942624
+        },
+        "3,000-5,000": {
+         "effect": -28.180822674783375,
+         "ci95": [
+          -188.55212566615566,
+          132.19048031658892
+         ],
+         "p": 0.7305335996656487
+        },
+        "5,000+": {
+         "effect": 231.51958526450076,
+         "ci95": [
+          25.051630768250448,
+          437.9875397607511
+         ],
+         "p": 0.027962285267125124
+        }
+       },
+       "joint_p_any_group_differs": 0.003895619757269619,
+       "per_1000_min": {
+        "effect": 52.285502149407876,
+        "ci95": [
+         24.421720737086446,
+         80.1492835617293
+        ],
+        "p": 0.00023518254088420154
+       },
+       "player_seasons": 2624,
+       "players": 930
+      },
+      "low_minute_season": {
+       "reading": "season under 900 senior minutes, dropouts included, odds ratio",
+       "vs_under_1500": {
+        "1,500-3,000": {
+         "effect": 1.0421524793174923,
+         "ci95": [
+          0.7396296252045527,
+          1.4684130450388981
+         ],
+         "p": 0.8134281000553074
+        },
+        "3,000-5,000": {
+         "effect": 0.9586839110803558,
+         "ci95": [
+          0.6631667905876469,
+          1.3858879159945794
+         ],
+         "p": 0.8224445118164846
+        },
+        "5,000+": {
+         "effect": 0.6470801420739872,
+         "ci95": [
+          0.400876260728614,
+          1.0444936537410792
+         ],
+         "p": 0.0747811406374548
+        }
+       },
+       "joint_p_any_group_differs": 0.16287312303800341,
+       "per_1000_min": {
+        "effect": 0.9217312095502624,
+        "ci95": [
+         0.8640034581257441,
+         0.9833159979497947
+        ],
+        "p": 0.013516388645782109
+       },
+       "player_seasons": 2624,
+       "players": 930
+      },
+      "injuries_per_minute": {
+       "reading": "new medical injuries per minute played, ratio (seasons with minutes)",
+       "vs_under_1500": {
+        "1,500-3,000": {
+         "effect": 1.0552660222943206,
+         "ci95": [
+          0.8527121886273522,
+          1.3059346314745024
+         ],
+         "p": 0.6208099584599713
+        },
+        "3,000-5,000": {
+         "effect": 1.092801931710799,
+         "ci95": [
+          0.8899552338585384,
+          1.3418832953800899
+         ],
+         "p": 0.3969234239214854
+        },
+        "5,000+": {
+         "effect": 0.9024350518592034,
+         "ci95": [
+          0.7118248382783215,
+          1.1440862681806268
+         ],
+         "p": 0.39641409403426475
+        }
+       },
+       "joint_p_any_group_differs": 0.10440410841818072,
+       "per_1000_min": {
+        "effect": 0.9905411966059624,
+        "ci95": [
+         0.9630238549060164,
+         1.0188448159151018
+        ],
+        "p": 0.5084994863138216
+       },
+       "player_seasons": 2624,
+       "players": 930
+      }
+     }
+    }
+   },
+   "wide: every matched player (survivorship bias)": {
+    "players": 4308,
+    "player_seasons": 15883,
+    "groups": {
+     "<1,500": {
+      "players": 1715,
+      "player_seasons": 6127,
+      "injury_days_per_season": 26.109025624285948,
+      "severe_injury_rate": 0.1121266525216256,
+      "senior_minutes": 1604.818566515128,
+      "low_minute_rate": 0.29247592622817037,
+      "no_senior_football_rate": 0.05598172025461074,
+      "injuries_per_1000_min": 0.3508692225669622
+     },
+     "1,500-3,000": {
+      "players": 951,
+      "player_seasons": 3627,
+      "injury_days_per_season": 31.205128205128204,
+      "severe_injury_rate": 0.13399503722084366,
+      "senior_minutes": 1856.0319321812929,
+      "low_minute_rate": 0.19795974634684313,
+      "no_senior_football_rate": 0.02178108629721533,
+      "injuries_per_1000_min": 0.3972175272875407
+     },
+     "3,000-5,000": {
+      "players": 935,
+      "player_seasons": 3534,
+      "injury_days_per_season": 31.291171477079796,
+      "severe_injury_rate": 0.12478777589134125,
+      "senior_minutes": 1955.1343886294635,
+      "low_minute_rate": 0.18477645727221279,
+      "no_senior_football_rate": 0.01726089417091115,
+      "injuries_per_1000_min": 0.43042531352097235
+     },
+     "5,000+": {
+      "players": 707,
+      "player_seasons": 2595,
+      "injury_days_per_season": 35.932562620423894,
+      "severe_injury_rate": 0.14219653179190753,
+      "senior_minutes": 2202.1523118399155,
+      "low_minute_rate": 0.14258188824662812,
+      "no_senior_football_rate": 0.011175337186897881,
+      "injuries_per_1000_min": 0.42715260925212767
+     }
+    },
+    "adjusted": {
+     "season, age, position": {
+      "injury_days": {
+       "reading": "medical days per season, difference",
+       "vs_under_1500": {
+        "1,500-3,000": {
+         "effect": 4.796482692404052,
+         "ci95": [
+          1.913251373934425,
+          7.679714010873678
+         ],
+         "p": 0.0011117104002691435
+        },
+        "3,000-5,000": {
+         "effect": 4.881559945480581,
+         "ci95": [
+          2.1410986322970817,
+          7.6220212586640805
+         ],
+         "p": 0.00048062044696613984
+        },
+        "5,000+": {
+         "effect": 9.635263483929073,
+         "ci95": [
+          6.359314269732218,
+          12.911212698125928
+         ],
+         "p": 8.17659194462362e-09
+        }
+       },
+       "joint_p_any_group_differs": 4.9969751099755626e-08,
+       "per_1000_min": {
+        "effect": 1.514719758351065,
+        "ci95": [
+         1.0591591186392484,
+         1.9702803980628816
+        ],
+        "p": 7.176726838223251e-11
+       },
+       "player_seasons": 15883,
+       "players": 4308
+      },
+      "injury_days_ratio": {
+       "reading": "medical days per season, ratio",
+       "vs_under_1500": {
+        "1,500-3,000": {
+         "effect": 1.1807771314441902,
+         "ci95": [
+          1.0695081581840382,
+          1.3036222524089005
+         ],
+         "p": 0.0009991980088016937
+        },
+        "3,000-5,000": {
+         "effect": 1.1842287939843263,
+         "ci95": [
+          1.0774026237773255,
+          1.3016469475309311
+         ],
+         "p": 0.0004554822531350951
+        },
+        "5,000+": {
+         "effect": 1.3654985733917977,
+         "ci95": [
+          1.2335659730896678,
+          1.5115416561506423
+         ],
+         "p": 1.8665874836199692e-09
+        }
+       },
+       "joint_p_any_group_differs": 4.5130389282339344e-08,
+       "per_1000_min": {
+        "effect": 1.0483729468419327,
+        "ci95": [
+         1.0343116368530108,
+         1.06262541820965
+        ],
+        "p": 7.042029607077891e-12
+       },
+       "player_seasons": 15883,
+       "players": 4308
+      },
+      "severe_injury": {
+       "reading": "season with a new injury of 60+ days, odds ratio",
+       "vs_under_1500": {
+        "1,500-3,000": {
+         "effect": 1.2131437296014391,
+         "ci95": [
+          1.0561277005106224,
+          1.393503558291043
+         ],
+         "p": 0.006290978288941262
+        },
+        "3,000-5,000": {
+         "effect": 1.1213962177712429,
+         "ci95": [
+          0.9726916989910156,
+          1.2928345934648138
+         ],
+         "p": 0.11444350598494579
+        },
+        "5,000+": {
+         "effect": 1.317302297524997,
+         "ci95": [
+          1.128516359580253,
+          1.5376696388433997
+         ],
+         "p": 0.0004794359855343299
+        }
+       },
+       "joint_p_any_group_differs": 0.0023843610355181793,
+       "per_1000_min": {
+        "effect": 1.040918831400223,
+        "ci95": [
+         1.0189200599566657,
+         1.0633925625231946
+        ],
+        "p": 0.00023337149993588426
+       },
+       "player_seasons": 15883,
+       "players": 4308
+      },
+      "senior_minutes": {
+       "reading": "senior club minutes per season, difference",
+       "vs_under_1500": {
+        "1,500-3,000": {
+         "effect": 211.00927523872983,
+         "ci95": [
+          151.45171419649373,
+          270.5668362809659
+         ],
+         "p": 3.806759696394405e-12
+        },
+        "3,000-5,000": {
+         "effect": 299.68877136839876,
+         "ci95": [
+          237.31177109816187,
+          362.0657716386356
+         ],
+         "p": 4.6516868770575774e-21
+        },
+        "5,000+": {
+         "effect": 531.9852692261297,
+         "ci95": [
+          459.7846787663199,
+          604.1858596859395
+         ],
+         "p": 2.8324327533254047e-47
+        }
+       },
+       "joint_p_any_group_differs": 7.230696834633876e-51,
+       "per_1000_min": {
+        "effect": 80.5032146499824,
+        "ci95": [
+         70.62071312330114,
+         90.38571617666365
+        ],
+        "p": 2.1966517400732134e-57
+       },
+       "player_seasons": 15883,
+       "players": 4308
+      },
+      "low_minute_season": {
+       "reading": "season under 900 senior minutes, dropouts included, odds ratio",
+       "vs_under_1500": {
+        "1,500-3,000": {
+         "effect": 0.6380708269044214,
+         "ci95": [
+          0.5628234279277732,
+          0.7233785232528369
+         ],
+         "p": 2.250965673564449e-12
+        },
+        "3,000-5,000": {
+         "effect": 0.5996693395789492,
+         "ci95": [
+          0.5261520092057502,
+          0.6834589824600121
+         ],
+         "p": 1.8090099774058725e-14
+        },
+        "5,000+": {
+         "effect": 0.4486040194697306,
+         "ci95": [
+          0.38152993189493645,
+          0.5274699295147735
+         ],
+         "p": 2.971971254191608e-22
+        }
+       },
+       "joint_p_any_group_differs": 6.340781632361867e-29,
+       "per_1000_min": {
+        "effect": 0.8738772223690148,
+        "ci95": [
+         0.8537263074262443,
+         0.8945037691032603
+        ],
+        "p": 9.702017615732827e-30
+       },
+       "player_seasons": 15883,
+       "players": 4308
+      },
+      "injuries_per_minute": {
+       "reading": "new medical injuries per minute played, ratio (seasons with minutes)",
+       "vs_under_1500": {
+        "1,500-3,000": {
+         "effect": 1.1469982061667148,
+         "ci95": [
+          1.0518815550606941,
+          1.2507158040942647
+         ],
+         "p": 0.0019014728380278535
+        },
+        "3,000-5,000": {
+         "effect": 1.2482462078833942,
+         "ci95": [
+          1.1493041004543036,
+          1.35570611370774
+         ],
+         "p": 1.4195100666698584e-07
+        },
+        "5,000+": {
+         "effect": 1.2521989002443936,
+         "ci95": [
+          1.1480647377161726,
+          1.3657784567902254
+         ],
+         "p": 3.8335695292752005e-07
+        }
+       },
+       "joint_p_any_group_differs": 5.280889630248563e-08,
+       "per_1000_min": {
+        "effect": 1.039879082169321,
+        "ci95": [
+         1.0281453420666493,
+         1.0517467339391116
+        ],
+        "p": 1.437370787468997e-11
+       },
+       "player_seasons": 15371,
+       "players": 4286
+      }
+     },
+     "+ price and league at 21": {
+      "injury_days": {
+       "reading": "medical days per season, difference",
+       "vs_under_1500": {
+        "1,500-3,000": {
+         "effect": 3.3875643907793176,
+         "ci95": [
+          0.48604315423166433,
+          6.289085627326971
+         ],
+         "p": 0.022118549085601562
+        },
+        "3,000-5,000": {
+         "effect": 2.667151513512948,
+         "ci95": [
+          -0.10629800591960903,
+          5.440601032945505
+         ],
+         "p": 0.05944616571912489
+        },
+        "5,000+": {
+         "effect": 6.298317953049036,
+         "ci95": [
+          2.8463807304038986,
+          9.750255175694173
+         ],
+         "p": 0.00034866926862055247
+        }
+       },
+       "joint_p_any_group_differs": 0.0029211480078877032,
+       "per_1000_min": {
+        "effect": 0.981780866182028,
+        "ci95": [
+         0.493194883819289,
+         1.470366848544767
+        ],
+        "p": 8.199636613214101e-05
+       },
+       "player_seasons": 15883,
+       "players": 4308
+      },
+      "injury_days_ratio": {
+       "reading": "medical days per season, ratio",
+       "vs_under_1500": {
+        "1,500-3,000": {
+         "effect": 1.1282601211705405,
+         "ci95": [
+          1.0216145485213557,
+          1.2460383447614467
+         ],
+         "p": 0.017213368355881838
+        },
+        "3,000-5,000": {
+         "effect": 1.1020490351033245,
+         "ci95": [
+          1.001470611562126,
+          1.2127286230374088
+         ],
+         "p": 0.046580311087987124
+        },
+        "5,000+": {
+         "effect": 1.2258129779495572,
+         "ci95": [
+          1.0978254745172995,
+          1.3687216154008854
+         ],
+         "p": 0.0002958807440769314
+        }
+       },
+       "joint_p_any_group_differs": 0.0032297725940112145,
+       "per_1000_min": {
+        "effect": 1.0310981749347867,
+        "ci95": [
+         1.0156177894733458,
+         1.0468145176003243
+        ],
+        "p": 7.250650989284564e-05
+       },
+       "player_seasons": 15883,
+       "players": 4308
+      },
+      "severe_injury": {
+       "reading": "season with a new injury of 60+ days, odds ratio",
+       "vs_under_1500": {
+        "1,500-3,000": {
+         "effect": 1.1539437683778386,
+         "ci95": [
+          1.0017523480838377,
+          1.3292568997967598
+         ],
+         "p": 0.04722655370748027
+        },
+        "3,000-5,000": {
+         "effect": 1.0371238870365609,
+         "ci95": [
+          0.8954580189229749,
+          1.2012019930934894
+         ],
+         "p": 0.6266521778230902
+        },
+        "5,000+": {
+         "effect": 1.1788572889126199,
+         "ci95": [
+          0.9997159267575795,
+          1.3900993976655938
+         ],
+         "p": 0.050391975029065415
+        }
+       },
+       "joint_p_any_group_differs": 0.10323103055117955,
+       "per_1000_min": {
+        "effect": 1.022883067309717,
+        "ci95": [
+         0.9992256990621543,
+         1.047100540319323
+        ],
+        "p": 0.05807673267419071
+       },
+       "player_seasons": 15883,
+       "players": 4308
+      },
+      "senior_minutes": {
+       "reading": "senior club minutes per season, difference",
+       "vs_under_1500": {
+        "1,500-3,000": {
+         "effect": 153.3964447947492,
+         "ci95": [
+          93.15938292966315,
+          213.63350665983523
+         ],
+         "p": 5.999599698715464e-07
+        },
+        "3,000-5,000": {
+         "effect": 221.8283453490285,
+         "ci95": [
+          157.933824060732,
+          285.72286663732496
+         ],
+         "p": 1.0125443384986285e-11
+        },
+        "5,000+": {
+         "effect": 418.65905759475027,
+         "ci95": [
+          343.3578184647557,
+          493.9602967247448
+         ],
+         "p": 1.188745295249629e-27
+        }
+       },
+       "joint_p_any_group_differs": 2.105270621676517e-27,
+       "per_1000_min": {
+        "effect": 63.63788144812736,
+        "ci95": [
+         53.14228564915929,
+         74.13347724709543
+        ],
+        "p": 1.4324434309564266e-32
+       },
+       "player_seasons": 15883,
+       "players": 4308
+      },
+      "low_minute_season": {
+       "reading": "season under 900 senior minutes, dropouts included, odds ratio",
+       "vs_under_1500": {
+        "1,500-3,000": {
+         "effect": 0.6906459181429779,
+         "ci95": [
+          0.6070683540241542,
+          0.785729944718183
+         ],
+         "p": 1.8629839537484843e-08
+        },
+        "3,000-5,000": {
+         "effect": 0.6665331099899194,
+         "ci95": [
+          0.5816778822998879,
+          0.7637670267885303
+         ],
+         "p": 5.253768607522237e-09
+        },
+        "5,000+": {
+         "effect": 0.5231017023893199,
+         "ci95": [
+          0.44055240436041354,
+          0.6211188234005073
+         ],
+         "p": 1.4156823029002442e-13
+        }
+       },
+       "joint_p_any_group_differs": 6.0437967579442625e-16,
+       "per_1000_min": {
+        "effect": 0.8962451725513995,
+        "ci95": [
+         0.873974379256208,
+         0.9190834747413243
+        ],
+        "p": 1.4331358026360292e-17
+       },
+       "player_seasons": 15883,
+       "players": 4308
+      },
+      "injuries_per_minute": {
+       "reading": "new medical injuries per minute played, ratio (seasons with minutes)",
+       "vs_under_1500": {
+        "1,500-3,000": {
+         "effect": 1.0970580958383591,
+         "ci95": [
+          1.006137598175979,
+          1.1961947032159124
+         ],
+         "p": 0.035849950359057206
+        },
+        "3,000-5,000": {
+         "effect": 1.1614060707203664,
+         "ci95": [
+          1.0673203292781812,
+          1.2637855984794604
+         ],
+         "p": 0.0005174605999952273
+        },
+        "5,000+": {
+         "effect": 1.117999120312852,
+         "ci95": [
+          1.0174501043956368,
+          1.2284848442398677
+         ],
+         "p": 0.020352096599673873
+        }
+       },
+       "joint_p_any_group_differs": 0.005594918603196547,
+       "per_1000_min": {
+        "effect": 1.023032069973936,
+        "ci95": [
+         1.0099871076750964,
+         1.0362455206030572
+        ],
+        "p": 0.0005056508346237268
+       },
+       "player_seasons": 15371,
+       "players": 4286
+      }
+     },
+     "+ injuries before 21": {
+      "injury_days": {
+       "reading": "medical days per season, difference",
+       "vs_under_1500": {
+        "1,500-3,000": {
+         "effect": 4.602568425924289,
+         "ci95": [
+          1.763593989623109,
+          7.44154286222547
+         ],
+         "p": 0.0014851589563534898
+        },
+        "3,000-5,000": {
+         "effect": 4.987581562199544,
+         "ci95": [
+          2.302887182596363,
+          7.6722759418027255
+         ],
+         "p": 0.00027131105189142604
+        },
+        "5,000+": {
+         "effect": 9.304994169294446,
+         "ci95": [
+          6.10358443253306,
+          12.506403906055832
+         ],
+         "p": 1.2207753117814499e-08
+        }
+       },
+       "joint_p_any_group_differs": 4.892637673240803e-08,
+       "per_1000_min": {
+        "effect": 1.4853586991211483,
+        "ci95": [
+         1.0426857517388588,
+         1.9280316465034377
+        ],
+        "p": 4.811801091319743e-11
+       },
+       "player_seasons": 15883,
+       "players": 4308
+      },
+      "injury_days_ratio": {
+       "reading": "medical days per season, ratio",
+       "vs_under_1500": {
+        "1,500-3,000": {
+         "effect": 1.1892924969543428,
+         "ci95": [
+          1.0789826128226225,
+          1.3108799219774048
+         ],
+         "p": 0.00048179326801077297
+        },
+        "3,000-5,000": {
+         "effect": 1.200358318961241,
+         "ci95": [
+          1.094103997898128,
+          1.3169315683586549
+         ],
+         "p": 0.00011251991343073159
+        },
+        "5,000+": {
+         "effect": 1.3725938930670167,
+         "ci95": [
+          1.2429516753348462,
+          1.5157580400519781
+         ],
+         "p": 3.9350776466022894e-10
+        }
+       },
+       "joint_p_any_group_differs": 6.931759666584398e-09,
+       "per_1000_min": {
+        "effect": 1.04950566097932,
+        "ci95": [
+         1.0359132569512544,
+         1.0632764133835864
+        ],
+        "p": 3.7296610038441573e-13
+       },
+       "player_seasons": 15883,
+       "players": 4308
+      },
+      "severe_injury": {
+       "reading": "season with a new injury of 60+ days, odds ratio",
+       "vs_under_1500": {
+        "1,500-3,000": {
+         "effect": 1.2134001984993363,
+         "ci95": [
+          1.056249769533216,
+          1.3939317045899986
+         ],
+         "p": 0.006270008998812472
+        },
+        "3,000-5,000": {
+         "effect": 1.1289518618220864,
+         "ci95": [
+          0.9795238404882077,
+          1.301175380965012
+         ],
+         "p": 0.09405317532331126
+        },
+        "5,000+": {
+         "effect": 1.3141536170321564,
+         "ci95": [
+          1.1262719669166574,
+          1.5333771769944935
+         ],
+         "p": 0.0005191152198258394
+        }
+       },
+       "joint_p_any_group_differs": 0.0025934271559794925,
+       "per_1000_min": {
+        "effect": 1.040978307873627,
+        "ci95": [
+         1.019129543736032,
+         1.0632954800730572
+        ],
+        "p": 0.0002065402993535697
+       },
+       "player_seasons": 15883,
+       "players": 4308
+      },
+      "senior_minutes": {
+       "reading": "senior club minutes per season, difference",
+       "vs_under_1500": {
+        "1,500-3,000": {
+         "effect": 212.46751535978728,
+         "ci95": [
+          153.03007753710045,
+          271.9049531824741
+         ],
+         "p": 2.4470853785693667e-12
+        },
+        "3,000-5,000": {
+         "effect": 298.89148616598186,
+         "ci95": [
+          236.6797094226814,
+          361.1032629092823
+         ],
+         "p": 4.6565349308582835e-21
+        },
+        "5,000+": {
+         "effect": 534.468902710651,
+         "ci95": [
+          462.361329580713,
+          606.5764758405891
+         ],
+         "p": 8.086068964142735e-48
+        }
+       },
+       "joint_p_any_group_differs": 2.2831824688903633e-51,
+       "per_1000_min": {
+        "effect": 80.72177789825469,
+        "ci95": [
+         70.85899802033134,
+         90.58455777617803
+        ],
+        "p": 6.545535692669177e-58
+       },
+       "player_seasons": 15883,
+       "players": 4308
+      },
+      "low_minute_season": {
+       "reading": "season under 900 senior minutes, dropouts included, odds ratio",
+       "vs_under_1500": {
+        "1,500-3,000": {
+         "effect": 0.6361778015914252,
+         "ci95": [
+          0.5612024858058751,
+          0.7211696410370069
+         ],
+         "p": 1.557245988019511e-12
+        },
+        "3,000-5,000": {
+         "effect": 0.6008742393258644,
+         "ci95": [
+          0.527321635479995,
+          0.684686208933548
+         ],
+         "p": 2.074742622654911e-14
+        },
+        "5,000+": {
+         "effect": 0.4463849943158461,
+         "ci95": [
+          0.3795828597555378,
+          0.5249435216297355
+         ],
+         "p": 1.8088908358870825e-22
+        }
+       },
+       "joint_p_any_group_differs": 4.182458065855331e-29,
+       "per_1000_min": {
+        "effect": 0.8736526000568666,
+        "ci95": [
+         0.8535161088671753,
+         0.8942641593480503
+        ],
+        "p": 7.137117966792038e-30
+       },
+       "player_seasons": 15883,
+       "players": 4308
+      },
+      "injuries_per_minute": {
+       "reading": "new medical injuries per minute played, ratio (seasons with minutes)",
+       "vs_under_1500": {
+        "1,500-3,000": {
+         "effect": 1.145785411245925,
+         "ci95": [
+          1.050695829165865,
+          1.2494807461701154
+         ],
+         "p": 0.002078611090226305
+        },
+        "3,000-5,000": {
+         "effect": 1.2506961615866274,
+         "ci95": [
+          1.1516466752606642,
+          1.3582645808042406
+         ],
+         "p": 1.0718968426542063e-07
+        },
+        "5,000+": {
+         "effect": 1.2486202775378334,
+         "ci95": [
+          1.144734530954773,
+          1.3619337543511671
+         ],
+         "p": 5.444281513121649e-07
+        }
+       },
+       "joint_p_any_group_differs": 5.541399831419654e-08,
+       "per_1000_min": {
+        "effect": 1.039508701136428,
+        "ci95": [
+         1.0277522927871512,
+         1.0513995904674012
+        ],
+        "p": 2.4357153424348486e-11
+       },
+       "player_seasons": 15371,
+       "players": 4286
+      }
+     },
+     "+ price, league, injuries and other minutes before 21": {
+      "injury_days": {
+       "reading": "medical days per season, difference",
+       "vs_under_1500": {
+        "1,500-3,000": {
+         "effect": 3.5294339290700947,
+         "ci95": [
+          0.6748951184619045,
+          6.383972739678285
+         ],
+         "p": 0.01537596887975283
+        },
+        "3,000-5,000": {
+         "effect": 3.432983839840915,
+         "ci95": [
+          0.7006752487546573,
+          6.165292430927173
+         ],
+         "p": 0.013792452535729223
+        },
+        "5,000+": {
+         "effect": 7.164438362254444,
+         "ci95": [
+          3.746050021314921,
+          10.582826703193966
+         ],
+         "p": 3.9932258661325204e-05
+        }
+       },
+       "joint_p_any_group_differs": 0.0003536421691585015,
+       "per_1000_min": {
+        "effect": 1.1520786115943196,
+        "ci95": [
+         0.6681763534998633,
+         1.6359808696887759
+        ],
+        "p": 3.0654557646498515e-06
+       },
+       "player_seasons": 15883,
+       "players": 4308
+      },
+      "injury_days_ratio": {
+       "reading": "medical days per season, ratio",
+       "vs_under_1500": {
+        "1,500-3,000": {
+         "effect": 1.1495391118271048,
+         "ci95": [
+          1.0426625248213108,
+          1.2673709260306583
+         ],
+         "p": 0.005124252818197504
+        },
+        "3,000-5,000": {
+         "effect": 1.1433825527877821,
+         "ci95": [
+          1.0401529562936698,
+          1.256857132510427
+         ],
+         "p": 0.005512481009231792
+        },
+        "5,000+": {
+         "effect": 1.287952002126734,
+         "ci95": [
+          1.1541278789548475,
+          1.4372933797288165
+         ],
+         "p": 6.15668089201922e-06
+        }
+       },
+       "joint_p_any_group_differs": 9.00136764362916e-05,
+       "per_1000_min": {
+        "effect": 1.0396163175881452,
+        "ci95": [
+         1.0241424478724706,
+         1.0553239835344859
+        ],
+        "p": 3.8153473477105004e-07
+       },
+       "player_seasons": 15883,
+       "players": 4308
+      },
+      "severe_injury": {
+       "reading": "season with a new injury of 60+ days, odds ratio",
+       "vs_under_1500": {
+        "1,500-3,000": {
+         "effect": 1.172946792223882,
+         "ci95": [
+          1.0184810885325912,
+          1.3508391985662966
+         ],
+         "p": 0.02681623736727085
+        },
+        "3,000-5,000": {
+         "effect": 1.0780378671648023,
+         "ci95": [
+          0.9303904513658652,
+          1.2491160472843548
+         ],
+         "p": 0.31735665775780386
+        },
+        "5,000+": {
+         "effect": 1.2477201630092916,
+         "ci95": [
+          1.0556724232294186,
+          1.4747051935083164
+         ],
+         "p": 0.00945007362913236
+        }
+       },
+       "joint_p_any_group_differs": 0.03530306432904512,
+       "per_1000_min": {
+        "effect": 1.032677503391722,
+        "ci95": [
+         1.0084550313051497,
+         1.0574817844194675
+        ],
+        "p": 0.007924848574734588
+       },
+       "player_seasons": 15883,
+       "players": 4308
+      },
+      "senior_minutes": {
+       "reading": "senior club minutes per season, difference",
+       "vs_under_1500": {
+        "1,500-3,000": {
+         "effect": 154.43276011674197,
+         "ci95": [
+          94.13067432039283,
+          214.73484591309114
+         ],
+         "p": 5.179769333345528e-07
+        },
+        "3,000-5,000": {
+         "effect": 220.077352630532,
+         "ci95": [
+          155.77910628386343,
+          284.3755989772006
+         ],
+         "p": 1.9649220392840284e-11
+        },
+        "5,000+": {
+         "effect": 420.28727872315903,
+         "ci95": [
+          343.0327737448691,
+          497.541783701449
+         ],
+         "p": 1.516623722656414e-26
+        }
+       },
+       "joint_p_any_group_differs": 4.309249860432427e-26,
+       "per_1000_min": {
+        "effect": 63.949478603356965,
+        "ci95": [
+         53.158486751214795,
+         74.74047045549914
+        ],
+        "p": 3.4443843857263685e-31
+       },
+       "player_seasons": 15883,
+       "players": 4308
+      },
+      "low_minute_season": {
+       "reading": "season under 900 senior minutes, dropouts included, odds ratio",
+       "vs_under_1500": {
+        "1,500-3,000": {
+         "effect": 0.6858288580290433,
+         "ci95": [
+          0.6027933549064434,
+          0.7803026006788415
+         ],
+         "p": 1.0185487132481548e-08
+        },
+        "3,000-5,000": {
+         "effect": 0.6612886162696576,
+         "ci95": [
+          0.5763870620397983,
+          0.7586961311384253
+         ],
+         "p": 3.6571232265809015e-09
+        },
+        "5,000+": {
+         "effect": 0.5102332383005347,
+         "ci95": [
+          0.4281490675069917,
+          0.6080544773401821
+         ],
+         "p": 5.50701653080909e-14
+        }
+       },
+       "joint_p_any_group_differs": 2.8576768737961488e-16,
+       "per_1000_min": {
+        "effect": 0.8926753701525089,
+        "ci95": [
+         0.8699422980781641,
+         0.9160024960705154
+        ],
+        "p": 6.34035491456841e-18
+       },
+       "player_seasons": 15883,
+       "players": 4308
+      },
+      "injuries_per_minute": {
+       "reading": "new medical injuries per minute played, ratio (seasons with minutes)",
+       "vs_under_1500": {
+        "1,500-3,000": {
+         "effect": 1.1179589483486478,
+         "ci95": [
+          1.0250435220997016,
+          1.2192967256967344
+         ],
+         "p": 0.011777903875959585
+        },
+        "3,000-5,000": {
+         "effect": 1.2121632307412902,
+         "ci95": [
+          1.1133026046518528,
+          1.3198026231337594
+         ],
+         "p": 9.304984248433399e-06
+        },
+        "5,000+": {
+         "effect": 1.1982605778994424,
+         "ci95": [
+          1.0884089564886184,
+          1.319199372614608
+         ],
+         "p": 0.0002270318009717623
+        }
+       },
+       "joint_p_any_group_differs": 5.783327154600509e-05,
+       "per_1000_min": {
+        "effect": 1.0338341838178804,
+        "ci95": [
+         1.0202775216217943,
+         1.0475709765039596
+        ],
+        "p": 7.778450596473049e-07
+       },
+       "player_seasons": 15371,
+       "players": 4286
+      }
+     }
+    }
+   }
+  },
+  "retention_within_player": {
+   "players": 764,
+   "by_group": {
+    "1,500-3,000": {
+     "players": 169,
+     "minutes_21_22": 1681.5417154037373,
+     "minutes_24_26": 1846.5756404859678
+    },
+    "3,000-5,000": {
+     "players": 154,
+     "minutes_21_22": 1832.7694560073985,
+     "minutes_24_26": 1968.1536784716727
+    },
+    "5,000+": {
+     "players": 118,
+     "minutes_21_22": 2272.0658356304143,
+     "minutes_24_26": 2317.4749793417927
+    },
+    "<1,500": {
+     "players": 323,
+     "minutes_21_22": 1332.6563550323795,
+     "minutes_24_26": 1658.6607869774284
+    }
+   },
+   "change_per_1000_pre21_min": {
+    "effect": -53.17388008371218,
+    "ci95": [
+     -84.45352289486888,
+     -21.894237272555472
+    ],
+    "p": 0.0008625362845446472
+   },
+   "same_at_equal_minutes_at_21_22": {
+    "effect": 29.75754723354481,
+    "ci95": [
+     0.6767508337244337,
+     58.838343633365184
+    ],
+    "p": 0.04489766665912882
+   }
+  },
+  "pedri_gavi": {
+   "Gavi": {
+    "pre21_senior_min": 9339.618247092814,
+    "seasons_that_start_after_21": []
+   },
+   "Pedri": {
+    "pre21_senior_min": 11356.63952640684,
+    "seasons_that_start_after_21": [
+     {
+      "season_start": 2024,
+      "pre21_injury_days": 377.0,
+      "inj_days": 42.0,
+      "senior_min": 4519.965186513267
+     }
+    ]
+   }
+  },
+  "verdict": "Later injuries: the raw link is clear and dose-dependent, but in the primary cohort it is not significant once price and league at 21 are held fixed, so it does not support delayed damage. Injuries before 21 do not explain it. A modest effect cannot be excluded: the adjusted interval for 5,000+ minutes is wide, and a smaller link remains in the wide cohort, where price at 21 is mostly unknown. Later minutes: the hypothesis is contradicted. Players with heavy early minutes play more, not less, at 21-26."
+ },
+ "valuation_ablation": {
+  "variants": {
+   "Baseline (15f5458, variant C)": {
+    "n_features": 128,
+    "overall": {
+     "n": 7478,
+     "rmse_log": 0.4332156373055559,
+     "mae_log": 0.33972513989023934,
+     "r2_log": 0.8672536014824734,
+     "spearman": 0.9286587182552024,
+     "mdape": 0.2747666903604461,
+     "bias_log": 0.0003354265177788129,
+     "coverage": 0.6464295266113934,
+     "below_p20": 0.1608718908799144,
+     "above_p80": 0.19269858250869215,
+     "mean_width": 0.8079171073306697
+    },
+    "l2_rmse_log": 0.4359837301665167,
+    "rmse_by_season": {
+     "2020": 0.4601919245899114,
+     "2021": 0.4267807511121463,
+     "2022": 0.4354627966123278,
+     "2023": 0.4181750358846727,
+     "2024": 0.4234128189265432
+    },
+    "coverage_by_season": {
+     "2020": 0.6789473684210526,
+     "2021": 0.6505625413633356,
+     "2022": 0.5874587458745875,
+     "2023": 0.6777851901267512,
+     "2024": 0.6371249127704117
+    },
+    "by_league": {
+     "Premier League": {
+      "n": 1538,
+      "mean_log_residual": 0.059785554732491024,
+      "rmse_log": 0.44051679854192355,
+      "coverage": 0.5825747724317295,
+      "Strong Value rate": 0.13459037711313393,
+      "Sell-High rate": 0.27828348504551365
+     },
+     "La Liga": {
+      "n": 1593,
+      "mean_log_residual": -0.05420987860119082,
+      "rmse_log": 0.45857027022134667,
+      "coverage": 0.6547394852479598,
+      "Strong Value rate": 0.1738857501569366,
+      "Sell-High rate": 0.15379786566227244
+     },
+     "Ligue 1": {
+      "n": 1460,
+      "mean_log_residual": 0.0016984195480005805,
+      "rmse_log": 0.43597024412203156,
+      "coverage": 0.6376712328767123,
+      "Strong Value rate": 0.15821917808219177,
+      "Sell-High rate": 0.19041095890410958
+     },
+     "Bundesliga": {
+      "n": 1310,
+      "mean_log_residual": 0.010584806722119925,
+      "rmse_log": 0.4093400306356383,
+      "coverage": 0.6641221374045801,
+      "Strong Value rate": 0.13816793893129772,
+      "Sell-High rate": 0.19389312977099238
+     },
+     "Serie A": {
+      "n": 1577,
+      "mean_log_residual": -0.015502825245962023,
+      "rmse_log": 0.41606245843063644,
+      "coverage": 0.693722257450856,
+      "Strong Value rate": 0.1439441978440076,
+      "Sell-High rate": 0.14965123652504755
+     }
+    },
+    "max_abs_bias": 0.059785554732491024,
+    "mean_abs_bias": 0.028356296969952878,
+    "mean_log_residual_by_injury_days": {
+     "0": {
+      "n": 2995,
+      "residual": -0.058462479565479716
+     },
+     "1-30": {
+      "n": 1864,
+      "residual": -0.02152968035386411
+     },
+     "31-60": {
+      "n": 1227,
+      "residual": 0.016401417338932432
+     },
+     "61-120": {
+      "n": 962,
+      "residual": 0.13056816395367674
+     },
+     "121+": {
+      "n": 291,
+      "residual": 0.24553446445715812
+     }
+    }
+   },
+   "+ Injury history": {
+    "n_features": 137,
+    "overall": {
+     "n": 7478,
+     "rmse_log": 0.42587345933106513,
+     "mae_log": 0.3340240262062151,
+     "r2_log": 0.8717150677428387,
+     "spearman": 0.9312204942520337,
+     "mdape": 0.26960062942208624,
+     "bias_log": 0.0030803018379209034,
+     "coverage": 0.645760898635999,
+     "below_p20": 0.16287777480609789,
+     "above_p80": 0.1913613265579032,
+     "mean_width": 0.7975855053359113
+    },
+    "l2_rmse_log": 0.43009238136273154,
+    "rmse_by_season": {
+     "2020": 0.45515543531478414,
+     "2021": 0.4181037309367324,
+     "2022": 0.4319504230706699,
+     "2023": 0.41081593299462704,
+     "2024": 0.4105916969790019
+    },
+    "coverage_by_season": {
+     "2020": 0.6875,
+     "2021": 0.6551952349437459,
+     "2022": 0.568976897689769,
+     "2023": 0.6737825216811207,
+     "2024": 0.6434054431263084
+    },
+    "by_league": {
+     "Premier League": {
+      "n": 1538,
+      "mean_log_residual": 0.05979448727543031,
+      "rmse_log": 0.4336121264099462,
+      "coverage": 0.5858257477243173,
+      "Strong Value rate": 0.12873862158647595,
+      "Sell-High rate": 0.2808842652795839
+     },
+     "La Liga": {
+      "n": 1593,
+      "mean_log_residual": -0.05106637559823337,
+      "rmse_log": 0.45060985454599517,
+      "coverage": 0.647834274952919,
+      "Strong Value rate": 0.17890772128060264,
+      "Sell-High rate": 0.15630885122410546
+     },
+     "Ligue 1": {
+      "n": 1460,
+      "mean_log_residual": -0.003448672252111251,
+      "rmse_log": 0.428021802284639,
+      "coverage": 0.6349315068493151,
+      "Strong Value rate": 0.16095890410958905,
+      "Sell-High rate": 0.19315068493150686
+     },
+     "Bundesliga": {
+      "n": 1310,
+      "mean_log_residual": 0.007816960442604663,
+      "rmse_log": 0.40415088626089674,
+      "coverage": 0.6732824427480916,
+      "Strong Value rate": 0.14198473282442747,
+      "Sell-High rate": 0.18091603053435115
+     },
+     "Serie A": {
+      "n": 1577,
+      "mean_log_residual": -0.0246384520845455,
+      "rmse_log": 0.40774947332054623,
+      "coverage": 0.689283449587825,
+      "Strong Value rate": 0.15028535193405199,
+      "Sell-High rate": 0.14648065948002537
+     }
+    },
+    "max_abs_bias": 0.05979448727543031,
+    "mean_abs_bias": 0.029352989530585016,
+    "mean_log_residual_by_injury_days": {
+     "0": {
+      "n": 2995,
+      "residual": -0.02131518200304659
+     },
+     "1-30": {
+      "n": 1864,
+      "residual": -0.008257265893356734
+     },
+     "31-60": {
+      "n": 1227,
+      "residual": -0.01494378809697643
+     },
+     "61-120": {
+      "n": 962,
+      "residual": 0.03972846099185729
+     },
+     "121+": {
+      "n": 291,
+      "residual": 0.14052302775481396
+     }
+    }
+   },
+   "+ Set-piece portability": {
+    "n_features": 132,
+    "overall": {
+     "n": 7478,
+     "rmse_log": 0.4319431785686588,
+     "mae_log": 0.33871071703306,
+     "r2_log": 0.8680322725600372,
+     "spearman": 0.9290213358510585,
+     "mdape": 0.27608199175267606,
+     "bias_log": 0.0017666256929069026,
+     "coverage": 0.6417491307836319,
+     "below_p20": 0.1623428724257823,
+     "above_p80": 0.1959079967905857,
+     "mean_width": 0.8006410202367436
+    },
+    "l2_rmse_log": 0.43503960204153225,
+    "rmse_by_season": {
+     "2020": 0.4609688597701197,
+     "2021": 0.4284273122055016,
+     "2022": 0.43543132206474655,
+     "2023": 0.41358010506900905,
+     "2024": 0.41870812291767223
+    },
+    "coverage_by_season": {
+     "2020": 0.6802631578947368,
+     "2021": 0.6631369953673064,
+     "2022": 0.5775577557755776,
+     "2023": 0.6437625083388926,
+     "2024": 0.6441032798325191
+    },
+    "by_league": {
+     "Premier League": {
+      "n": 1538,
+      "mean_log_residual": 0.0630610233321997,
+      "rmse_log": 0.43981512513426574,
+      "coverage": 0.5741222366710013,
+      "Strong Value rate": 0.13459037711313393,
+      "Sell-High rate": 0.288036410923277
+     },
+     "La Liga": {
+      "n": 1593,
+      "mean_log_residual": -0.05104197329775794,
+      "rmse_log": 0.4562553368807007,
+      "coverage": 0.6434400502197113,
+      "Strong Value rate": 0.17702448210922786,
+      "Sell-High rate": 0.15881983678593847
+     },
+     "Ligue 1": {
+      "n": 1460,
+      "mean_log_residual": -0.002520079342832292,
+      "rmse_log": 0.435703755543286,
+      "coverage": 0.6342465753424658,
+      "Strong Value rate": 0.15958904109589042,
+      "Sell-High rate": 0.1917808219178082
+     },
+     "Bundesliga": {
+      "n": 1310,
+      "mean_log_residual": 0.003100630772235334,
+      "rmse_log": 0.40948149636808506,
+      "coverage": 0.6694656488549618,
+      "Strong Value rate": 0.13587786259541984,
+      "Sell-High rate": 0.18931297709923664
+     },
+     "Serie A": {
+      "n": 1577,
+      "mean_log_residual": -0.01856140001537456,
+      "rmse_log": 0.4132168983872635,
+      "coverage": 0.6899175649968294,
+      "Strong Value rate": 0.14457831325301204,
+      "Sell-High rate": 0.15282181357006974
+     }
+    },
+    "max_abs_bias": 0.0630610233321997,
+    "mean_abs_bias": 0.02765702135207997,
+    "mean_log_residual_by_injury_days": {
+     "0": {
+      "n": 2995,
+      "residual": -0.058992650776692857
+     },
+     "1-30": {
+      "n": 1864,
+      "residual": -0.023746914188491855
+     },
+     "31-60": {
+      "n": 1227,
+      "residual": 0.015332252841222119
+     },
+     "61-120": {
+      "n": 962,
+      "residual": 0.12554893766540476
+     },
+     "121+": {
+      "n": 291,
+      "residual": 0.24975232023208624
+     }
+    }
+   },
+   "+ Both": {
+    "n_features": 141,
+    "overall": {
+     "n": 7478,
+     "rmse_log": 0.4268802392428374,
+     "mae_log": 0.3350654673872121,
+     "r2_log": 0.8711078105725409,
+     "spearman": 0.9307541798510673,
+     "mdape": 0.27179492922489124,
+     "bias_log": 0.0029015843134019377,
+     "coverage": 0.6529820807702594,
+     "below_p20": 0.156191495052153,
+     "above_p80": 0.19082642417758758,
+     "mean_width": 0.8021007723234592
+    },
+    "l2_rmse_log": 0.4286213831802774,
+    "rmse_by_season": {
+     "2020": 0.4545175963042228,
+     "2021": 0.419741718385887,
+     "2022": 0.4324729114675262,
+     "2023": 0.41126746347280513,
+     "2024": 0.41396657449560653
+    },
+    "coverage_by_season": {
+     "2020": 0.6927631578947369,
+     "2021": 0.6598279285241562,
+     "2022": 0.5808580858085809,
+     "2023": 0.6784523015343562,
+     "2024": 0.6531751570132589
+    },
+    "by_league": {
+     "Premier League": {
+      "n": 1538,
+      "mean_log_residual": 0.06389869224616311,
+      "rmse_log": 0.4360968508881124,
+      "coverage": 0.5832249674902471,
+      "Strong Value rate": 0.12743823146944083,
+      "Sell-High rate": 0.2847854356306892
+     },
+     "La Liga": {
+      "n": 1593,
+      "mean_log_residual": -0.049741129824598905,
+      "rmse_log": 0.44992256001033554,
+      "coverage": 0.6522284996861268,
+      "Strong Value rate": 0.17325800376647835,
+      "Sell-High rate": 0.15630885122410546
+     },
+     "Ligue 1": {
+      "n": 1460,
+      "mean_log_residual": -0.006550635728276208,
+      "rmse_log": 0.43137709020620596,
+      "coverage": 0.6486301369863013,
+      "Strong Value rate": 0.15205479452054796,
+      "Sell-High rate": 0.18835616438356165
+     },
+     "Bundesliga": {
+      "n": 1310,
+      "mean_log_residual": 0.006265394231712326,
+      "rmse_log": 0.40264865072317585,
+      "coverage": 0.6786259541984733,
+      "Strong Value rate": 0.13358778625954199,
+      "Sell-High rate": 0.18244274809160305
+     },
+     "Serie A": {
+      "n": 1577,
+      "mean_log_residual": -0.02497168968921519,
+      "rmse_log": 0.40888336113322055,
+      "coverage": 0.7045022194039315,
+      "Strong Value rate": 0.140139505389981,
+      "Sell-High rate": 0.14331008243500318
+     }
+    },
+    "max_abs_bias": 0.06389869224616311,
+    "mean_abs_bias": 0.03028550834399315,
+    "mean_log_residual_by_injury_days": {
+     "0": {
+      "n": 2995,
+      "residual": -0.0216393807890472
+     },
+     "1-30": {
+      "n": 1864,
+      "residual": -0.007974495277631636
+     },
+     "31-60": {
+      "n": 1227,
+      "residual": -0.015720521700775446
+     },
+     "61-120": {
+      "n": 962,
+      "residual": 0.043252145359222186
+     },
+     "121+": {
+      "n": 291,
+      "residual": 0.1367544917640044
+     }
+    }
+   },
+   "control: + Both, shuffled between players": {
+    "n_features": 141,
+    "overall": {
+     "n": 7478,
+     "rmse_log": 0.43380718327963147,
+     "mae_log": 0.3400126140054579,
+     "r2_log": 0.8668908296741786,
+     "spearman": 0.9284427482493327,
+     "mdape": 0.27605912778298725,
+     "bias_log": 0.0006828358263027282,
+     "coverage": 0.6511099224391549,
+     "below_p20": 0.15819737897833647,
+     "above_p80": 0.1906926985825087,
+     "mean_width": 0.8160730719773676
+    },
+    "l2_rmse_log": 0.4372886107527153,
+    "rmse_by_season": {
+     "2020": 0.46230655117277125,
+     "2021": 0.4312316016763591,
+     "2022": 0.4350661328233712,
+     "2023": 0.4174599800201907,
+     "2024": 0.4205342419894158
+    },
+    "coverage_by_season": {
+     "2020": 0.675,
+     "2021": 0.6637988087359364,
+     "2022": 0.5894389438943894,
+     "2023": 0.6751167444963309,
+     "2024": 0.6524773203070482
+    },
+    "by_league": {
+     "Premier League": {
+      "n": 1538,
+      "mean_log_residual": 0.062414528713582745,
+      "rmse_log": 0.44058244810167213,
+      "coverage": 0.5858257477243173,
+      "Strong Value rate": 0.13394018205461639,
+      "Sell-High rate": 0.2756827048114434
+     },
+     "La Liga": {
+      "n": 1593,
+      "mean_log_residual": -0.04913835758879535,
+      "rmse_log": 0.45874366266015565,
+      "coverage": 0.6534839924670434,
+      "Strong Value rate": 0.17074701820464533,
+      "Sell-High rate": 0.1556811048336472
+     },
+     "Ligue 1": {
+      "n": 1460,
+      "mean_log_residual": -0.0006240593487062404,
+      "rmse_log": 0.4393518530355414,
+      "coverage": 0.6383561643835617,
+      "Strong Value rate": 0.1547945205479452,
+      "Sell-High rate": 0.19452054794520549
+     },
+     "Bundesliga": {
+      "n": 1310,
+      "mean_log_residual": 0.008009707654865639,
+      "rmse_log": 0.410557496562846,
+      "coverage": 0.6755725190839694,
+      "Strong Value rate": 0.13511450381679388,
+      "Sell-High rate": 0.183206106870229
+     },
+     "Serie A": {
+      "n": 1577,
+      "mean_log_residual": -0.020547861896254856,
+      "rmse_log": 0.4144313629423504,
+      "coverage": 0.703868103994927,
+      "Strong Value rate": 0.13823715916296767,
+      "Sell-High rate": 0.14584654407102093
+     }
+    },
+    "max_abs_bias": 0.062414528713582745,
+    "mean_abs_bias": 0.028146903040440967,
+    "mean_log_residual_by_injury_days": {
+     "0": {
+      "n": 2995,
+      "residual": -0.05899150099873397
+     },
+     "1-30": {
+      "n": 1864,
+      "residual": -0.023176226180082894
+     },
+     "31-60": {
+      "n": 1227,
+      "residual": 0.016247397189596398
+     },
+     "61-120": {
+      "n": 962,
+      "residual": 0.13072891118733038
+     },
+     "121+": {
+      "n": 291,
+      "residual": 0.250477565773285
+     }
+    }
+   }
+  },
+  "paired_rmse_difference_vs_baseline": {
+   "+ Injury history": {
+    "diff": -0.007342177974490771,
+    "ci95_player_bootstrap": [
+     -0.00920998803318614,
+     -0.005544926475499596
+    ]
+   },
+   "+ Set-piece portability": {
+    "diff": -0.0012724587368970752,
+    "ci95_player_bootstrap": [
+     -0.0025837475746884773,
+     2.5965253686794688e-05
+    ]
+   },
+   "+ Both": {
+    "diff": -0.006335398062718489,
+    "ci95_player_bootstrap": [
+     -0.00823157995173729,
+     -0.004453064053644406
+    ]
+   },
+   "control: + Both, shuffled between players": {
+    "diff": 0.0005915459740755691,
+    "ci95_player_bootstrap": [
+     -0.0005946620800257721,
+     0.001764685498280001
+    ]
+   }
+  },
+  "seed_replicates": {
+   "replicates": 6,
+   "mean": {
+    "+ Both": {
+     "rmse": 0.42646476488262897,
+     "max_abs_bias": 0.06275367830365959,
+     "mean_abs_bias": 0.030986702294146573,
+     "bias Premier League": 0.06275367830365959,
+     "bias La Liga": -0.05235889376012221,
+     "bias Ligue 1": -0.008233368069520085,
+     "bias Bundesliga": 0.005658341415110231,
+     "bias Serie A": -0.025929229922320735
+    },
+    "+ Injury history": {
+     "rmse": 0.42648422976059747,
+     "max_abs_bias": 0.061153991642810414,
+     "mean_abs_bias": 0.02953094054791602,
+     "bias Premier League": 0.061153991642810414,
+     "bias La Liga": -0.05021185287659525,
+     "bias Ligue 1": -0.005451882240205523,
+     "bias Bundesliga": 0.006186881540107474,
+     "bias Serie A": -0.024650094439861426
+    },
+    "+ Set-piece portability": {
+     "rmse": 0.431552125849336,
+     "max_abs_bias": 0.06303435803478086,
+     "mean_abs_bias": 0.029029838857736745,
+     "bias Premier League": 0.06303435803478086,
+     "bias La Liga": -0.05139784963395194,
+     "bias Ligue 1": -0.00014132969253750137,
+     "bias Bundesliga": 0.008028749254518047,
+     "bias Serie A": -0.02085445443821651
+    },
+    "Baseline (15f5458, variant C)": {
+     "rmse": 0.43259985334011736,
+     "max_abs_bias": 0.06165091375355739,
+     "mean_abs_bias": 0.028395951698531346,
+     "bias Premier League": 0.06165091375355739,
+     "bias La Liga": -0.050273753613853105,
+     "bias Ligue 1": -0.00032967744581146024,
+     "bias Bundesliga": 0.009929018730510199,
+     "bias Serie A": -0.018736552140949412
+    },
+    "control: + Both, shuffled between players": {
+     "rmse": 0.4336545486768119,
+     "max_abs_bias": 0.058901297237355744,
+     "mean_abs_bias": 0.028526778383811572,
+     "bias Premier League": 0.058901297237355744,
+     "bias La Liga": -0.05301535518092829,
+     "bias Ligue 1": -0.0006752643902931521,
+     "bias Bundesliga": 0.010187234726398405,
+     "bias Serie A": -0.01903833183256626
+    }
+   },
+   "sd": {
+    "+ Both": {
+     "rmse": 0.000551185714724815,
+     "max_abs_bias": 0.0008168735505358427,
+     "mean_abs_bias": 0.0009166916164941246,
+     "bias Premier League": 0.0008168735505358427,
+     "bias La Liga": 0.0016621114056058197,
+     "bias Ligue 1": 0.0019649039095965036,
+     "bias Bundesliga": 0.0018174467037046942,
+     "bias Serie A": 0.0015570314360706385
+    },
+    "+ Injury history": {
+     "rmse": 0.0005910127038893214,
+     "max_abs_bias": 0.00181339824637285,
+     "mean_abs_bias": 0.000756091782477874,
+     "bias Premier League": 0.00181339824637285,
+     "bias La Liga": 0.0011050017440608162,
+     "bias Ligue 1": 0.0019139938608714333,
+     "bias Bundesliga": 0.001974927086498705,
+     "bias Serie A": 0.001958044404793508
+    },
+    "+ Set-piece portability": {
+     "rmse": 0.0006717306570431465,
+     "max_abs_bias": 0.001857058837567517,
+     "mean_abs_bias": 0.0011253484962532468,
+     "bias Premier League": 0.001857058837567517,
+     "bias La Liga": 0.0010787117603186307,
+     "bias Ligue 1": 0.002943174913199342,
+     "bias Bundesliga": 0.0018724640515261984,
+     "bias Serie A": 0.003364350128875539
+    },
+    "Baseline (15f5458, variant C)": {
+     "rmse": 0.00046622632644862473,
+     "max_abs_bias": 0.0022195231814731795,
+     "mean_abs_bias": 0.0008848604219353584,
+     "bias Premier League": 0.0022195231814731795,
+     "bias La Liga": 0.0016893045425865002,
+     "bias Ligue 1": 0.001905957861142558,
+     "bias Bundesliga": 0.0023606887631786896,
+     "bias Serie A": 0.0024734321215919906
+    },
+    "control: + Both, shuffled between players": {
+     "rmse": 0.0005571976490235554,
+     "max_abs_bias": 0.0016823192293802486,
+     "mean_abs_bias": 0.0009339652956623067,
+     "bias Premier League": 0.0016823192293802486,
+     "bias La Liga": 0.003541615468292245,
+     "bias Ligue 1": 0.0020600826692061328,
+     "bias Bundesliga": 0.003597773514818019,
+     "bias Serie A": 0.0033441374588696446
+    }
+   },
+   "share_of_replicate_pairs_better_than_B": {
+    "+ Injury history": {
+     "rmse": 1.0,
+     "max_abs_bias": 0.5833333333333334,
+     "mean_abs_bias": 0.16666666666666666
+    },
+    "+ Set-piece portability": {
+     "rmse": 0.9166666666666666,
+     "max_abs_bias": 0.3055555555555556,
+     "mean_abs_bias": 0.3055555555555556
+    },
+    "+ Both": {
+     "rmse": 1.0,
+     "max_abs_bias": 0.3888888888888889,
+     "mean_abs_bias": 0.0
+    },
+    "control: + Both, shuffled between players": {
+     "rmse": 0.08333333333333333,
+     "max_abs_bias": 0.8611111111111112,
+     "mean_abs_bias": 0.5
+    }
+   }
+  },
+  "decision": {
+   "rule": "Adopt the most accurate variant that improves on, or ties with, the baseline and keeps calibration and balance.\n\n    tie = mean refit RMSE within one baseline refit SD. A variant that does no better than the shuffled control\n    has added columns, not information, and is only ever called a tie.\n    ",
+   "baseline_refit_sd": 0.00046622632644862473,
+   "variants": {
+    "+ Injury history": {
+     "rmse_change": -0.006115623579519891,
+     "pair_wins": 1.0,
+     "accuracy": "improves",
+     "calibration_ok": true,
+     "league_balance_ok": true
+    },
+    "+ Set-piece portability": {
+     "rmse_change": -0.0010477274907813583,
+     "pair_wins": 0.9166666666666666,
+     "accuracy": "improves",
+     "calibration_ok": true,
+     "league_balance_ok": true
+    },
+    "+ Both": {
+     "rmse_change": -0.006135088457488391,
+     "pair_wins": 1.0,
+     "accuracy": "improves",
+     "calibration_ok": true,
+     "league_balance_ok": true
+    }
+   },
+   "adopted": "+ Both",
+   "adopted_blocks": [
+    "injury",
+    "set_piece"
+   ]
+  }
+ }
+}

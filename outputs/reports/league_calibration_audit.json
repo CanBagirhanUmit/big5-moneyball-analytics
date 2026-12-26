@@ -689,47 +689,47 @@
   "by_league": {
    "Premier League": {
     "n": 1538,
-    "mean_log_residual": 0.059785554732491024,
-    "rmse_log": 0.44051679854192355,
-    "coverage": 0.5825747724317295,
-    "Strong Value rate": 0.13459037711313393,
-    "Sell-High rate": 0.27828348504551365
+    "mean_log_residual": 0.0638986922461631,
+    "rmse_log": 0.4360968508881124,
+    "coverage": 0.5832249674902471,
+    "Strong Value rate": 0.12743823146944083,
+    "Sell-High rate": 0.2847854356306892
    },
    "La Liga": {
     "n": 1593,
-    "mean_log_residual": -0.05420987860119082,
-    "rmse_log": 0.4585702702213466,
-    "coverage": 0.6547394852479598,
-    "Strong Value rate": 0.1738857501569366,
-    "Sell-High rate": 0.15379786566227244
+    "mean_log_residual": -0.049741129824598905,
+    "rmse_log": 0.44992256001033554,
+    "coverage": 0.6522284996861268,
+    "Strong Value rate": 0.17325800376647835,
+    "Sell-High rate": 0.15630885122410546
    },
    "Ligue 1": {
     "n": 1460,
-    "mean_log_residual": 0.0016984195480005794,
-    "rmse_log": 0.43597024412203156,
-    "coverage": 0.6376712328767123,
-    "Strong Value rate": 0.15821917808219177,
-    "Sell-High rate": 0.19041095890410958
+    "mean_log_residual": -0.006550635728276211,
+    "rmse_log": 0.43137709020620596,
+    "coverage": 0.6486301369863013,
+    "Strong Value rate": 0.15205479452054796,
+    "Sell-High rate": 0.18835616438356165
    },
    "Bundesliga": {
     "n": 1310,
-    "mean_log_residual": 0.010584806722119923,
-    "rmse_log": 0.4093400306356383,
-    "coverage": 0.6641221374045801,
-    "Strong Value rate": 0.13816793893129772,
-    "Sell-High rate": 0.19389312977099238
+    "mean_log_residual": 0.006265394231712327,
+    "rmse_log": 0.40264865072317585,
+    "coverage": 0.6786259541984733,
+    "Strong Value rate": 0.13358778625954199,
+    "Sell-High rate": 0.18244274809160305
    },
    "Serie A": {
     "n": 1577,
-    "mean_log_residual": -0.015502825245962023,
-    "rmse_log": 0.41606245843063644,
-    "coverage": 0.693722257450856,
-    "Strong Value rate": 0.1439441978440076,
-    "Sell-High rate": 0.14965123652504755
+    "mean_log_residual": -0.02497168968921519,
+    "rmse_log": 0.4088833611332205,
+    "coverage": 0.7045022194039315,
+    "Strong Value rate": 0.140139505389981,
+    "Sell-High rate": 0.14331008243500318
    }
   },
-  "max_abs_bias": 0.059785554732491024,
-  "mean_abs_bias": 0.028356296969952878
+  "max_abs_bias": 0.0638986922461631,
+  "mean_abs_bias": 0.03028550834399315
  },
  "centring_choice": {
   "max_league_eta2_left": {

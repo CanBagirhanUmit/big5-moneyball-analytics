@@ -164,6 +164,93 @@
       "expected": "[]"
     },
     {
+      "gate": "injury metrics unchanged when everything after 30 June t+1 is deleted (8 seasons)",
+      "passed": true,
+      "value": "max change 0.0e+00; 1874 injuries ran past a cutoff",
+      "expected": "0"
+    },
+    {
+      "gate": "injury days equal a count of distinct dates up to 30 June",
+      "passed": true,
+      "value": "0 of 17998 player-seasons differ, 808 with an injury across the cutoff",
+      "expected": "0"
+    },
+    {
+      "gate": "injury days per season fit into the season",
+      "passed": true,
+      "value": 365.0,
+      "expected": "<= 366"
+    },
+    {
+      "gate": "overlapping spells inside a class",
+      "passed": true,
+      "value": 0,
+      "expected": "0"
+    },
+    {
+      "gate": "games_missed stored or used (noise in it changes nothing above)",
+      "passed": true,
+      "value": 0,
+      "expected": "0"
+    },
+    {
+      "gate": "players in neither file: every injury metric NULL and injury_data_missing = 1",
+      "passed": true,
+      "value": "334 players, 622 player-seasons",
+      "expected": "334 players, no zeros"
+    },
+    {
+      "gate": "the same players: workload NULL and workload_data_missing = 1",
+      "passed": true,
+      "value": 632,
+      "expected": "all NULL"
+    },
+    {
+      "gate": "career minutes use only seasons that ended by 30 June t+1",
+      "passed": true,
+      "value": "max diff 2.2e-11; 1172 running calendar-year rows held back",
+      "expected": "< 1e-6"
+    },
+    {
+      "gate": "minutes before 21 never exceed career minutes",
+      "passed": true,
+      "value": "3 tiers",
+      "expected": "all"
+    },
+    {
+      "gate": "player_national_performances.csv never opened, no table from it",
+      "passed": true,
+      "value": [
+        "player_injuries.csv",
+        "player_performances.csv"
+      ],
+      "expected": "two other files only"
+    },
+    {
+      "gate": "future targets or snapshots read by the history build",
+      "passed": true,
+      "value": "0 of 35",
+      "expected": "0"
+    },
+    {
+      "gate": "NaN/inf in player_set_piece_profile",
+      "passed": true,
+      "value": 0,
+      "expected": "0"
+    },
+    {
+      "gate": "dead_ball_sca_share between 0 and 1",
+      "passed": true,
+      "value": "0.003-0.615",
+      "expected": "0-1"
+    },
+    {
+      "gate": "open play + dead ball = the master table's shot-creating actions",
+      "passed": true,
+      "value": 0.0,
+      "expected": "0"
+    },
+    {
       "gate": "spot check mohamed-salah_1992_egy",
       "passed": true,
       "value": "2 seasons",
@@ -188,7 +275,7 @@
       "expected": "joined, valued, minutes within 60, goals within 1"
     }
   ],
-  "database_mb": 245.6,
+  "database_mb": 260.0,
   "table_rows": {
     "fbref_stints": 20760,
     "fbref_player_seasons": 19741,
@@ -210,6 +297,10 @@
     "player_conversion_probs": 19741,
     "player_valuation_oof": 19384,
     "age_curves_summary": 5280,
+    "tm_injuries_clean": 40980,
+    "player_season_injuries": 19741,
+    "player_career_workload_asof": 19741,
+    "player_set_piece_profile": 19741,
     "league_transfer_translation": 270
   },
   "kpis": {

@@ -16,7 +16,9 @@ import sys
 import numpy as np
 import pandas as pd
 
+from src import history_ablation as ha
 from src import league_calibration as lc
+from src import player_history as ph
 from src import valuation_and_age_curves as va
 from src.check_roles import Gates, show
 
@@ -209,10 +211,25 @@ def check_league_calibration(g: Gates, t: pd.DataFrame, audit: dict) -> None:
     m = va.metrics(y, r["fair_value_log_p50"], r["fair_value_log_p20"], r["fair_value_log_p80"])
     now = lc.valuation_by_league(y, r["fair_value_log_p50"], r["fair_value_log_p20"], r["fair_value_log_p80"],
                                  r["primary_league"], r["moneyball_tier"])
-    s = v[v["adopted"]]
+    h = json.loads(ph.AUDIT_JSON.read_text(encoding="utf-8"))["valuation_ablation"]
+    adopted = h["decision"]["adopted"]
+    s = h["variants"][adopted]
     diff = max(abs(m[k] - s["overall"][k]) for k in ("rmse_log", "spearman", "mdape", "coverage"))
     diff = max(diff, max(abs(a[k] - s["by_league"][l][k]) for l, a in now["by_league"].items() for k in a))
-    g.add("stored fair values are the adopted variant of the ablation", diff < 1e-6, f"{v['adopted'][:1]}, max diff {diff:.1e}", "< 1e-6")
+    g.add("stored fair values are the adopted variant of the ablation", diff < 1e-6, f"{adopted}, max diff {diff:.1e}", "< 1e-6")
+    d = ha.decide(h["variants"], h["seed_replicates"])
+    g.add("feature blocks in the model are the ones the adoption rule selects", d["adopted"] == adopted and tuple(d["adopted_blocks"]) == va.ADOPTED_BLOCKS,
+          list(va.ADOPTED_BLOCKS), adopted)
+    a, b, c = (h["seed_replicates"]["mean"][x]["rmse"] for x in (ha.BASE, adopted, ha.SHUFFLED))
+    g.add("adopted blocks beat the previous model and the shuffled control (mean of refits)", b < min(a, c), f"{a:.4f} -> {b:.4f}, shuffled {c:.4f}", "lower")
+    blocks = [f for x in va.ADOPTED_BLOCKS for f in va.HISTORY_BLOCKS[x][2]]
+    if "injury" in va.ADOPTED_BLOCKS:
+        f = inp["injury"]
+        cols = [x for x in va.HISTORY_BLOCKS["injury"][2] if x != "injury_data_missing"]
+        gap = f["injury_data_missing"].eq(1)
+        g.add("unknown injury history reaches the model as missing, not zero", f.loc[gap, cols].isna().all().all() and f.loc[~gap, cols].notna().all().all(),
+              f"{int(gap.sum())} player-seasons", "NaN + flag")
+    g.add("adopted features present", set(blocks) <= set(va.FEATURES), len(blocks), "all")
     rep = v["seed_replicates"]["mean"]
     a, b = rep[lc.A], rep[v["adopted"]]
     g.add("adopted variant no worse than the season-centred model (seed-averaged)",

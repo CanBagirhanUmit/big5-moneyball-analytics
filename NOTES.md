@@ -10,7 +10,7 @@ Running record of empirical findings, edge cases, and limits observed across ses
 - Excluded `contract_expiration_date` from historical model features because Transfermarkt `players.csv` stores only a July 2026 snapshot.
 
 ## Session 1 — Warehouse & Entity Resolution Audit
-Rebuild with `python -m src.build_warehouse` (~25 s), verify with `python -m src.check_warehouse` (28/28 gates pass). Full numbers: `outputs/reports/warehouse_audit.json`; edge cases: `outputs/reports/unmatched_audit.csv`.
+Rebuild with `python -m src.build_warehouse` (~25 s), verify with `python -m src.check_warehouse` (42/42 gates pass; the 14 on injuries, workload and set pieces need `python -m src.player_history` first). Full numbers: `outputs/reports/warehouse_audit.json`; edge cases: `outputs/reports/unmatched_audit.csv`.
 
 **Scope.** 22,929 raw FBref rows − 511 Torrasi duplicates − 1,658 GK rows = 20,760 outfield stints → 19,741 player-seasons (6,638 players, 11,963 player-seasons with >=900 min, "regulars"). `football.db` is 156 MB. The Torrasi rows were two variants (256 with the Opta block, 256 with it NULL); the complete one is kept.
 
@@ -104,12 +104,12 @@ Rebuild with `python -m src.roles_and_conversion`, verify with `python -m src.ch
 - Moves into full-back are the weakest common ones: AM_W->FB AUROC 0.78 (median P 0.05, n=45), CB->FB 0.78 (0.08, n=49). A player's numbers show the job he is given, not what he could do elsewhere.
 
 ## Session 3 — Intrinsic Valuation, Age Curves & Moneyball Signals
-Rebuild with `python -m src.valuation_and_age_curves` (~2 min; ~20 s when identical fits are cached in `data/processed/`), verify with `python -m src.check_valuation` (39/39 gates, including the Session 1 and 2 gates). Run it after any Session 1 or 2 rebuild. Figures below are for the model with league-relative features (see the calibration pass). Numbers are in `outputs/reports/valuation_audit.json` unless marked *exploratory*.
+Rebuild with `python -m src.valuation_and_age_curves` (~2 min; ~20 s when identical fits are cached in `data/processed/`), verify with `python -m src.check_valuation` (43/43 gates, including the Session 1 and 2 gates). Run it after any Session 1 or 2 rebuild. Figures below are for the model with injury and set-piece features (last section). Numbers are in `outputs/reports/valuation_audit.json` unless marked *exploratory*.
 
 **Leakage design**
 - Training data comes through a SQLite connection that refuses `target_mv_*`, `snapshot_*`, `tm_transfers`, contract fields and `tm_players.position`. The only raw file read is `games.csv` (results up to 30 June, for league tables and UEFA stage).
 - The gate reruns the 2022-23 chain with later seasons deleted and the 2022-23 prices replaced by noise. Fair values do not change.
-- **Session 2 role probabilities are not causal** (geometry fitted on all seasons). PCA and GMM are refitted inside each training window here. Cost: none (RMSE 0.436 both ways).
+- **Session 2 role probabilities are not causal** (geometry fitted on all seasons). PCA and GMM are refitted inside each training window here. Cost: none (RMSE 0.429 both ways).
 - Player workload stays NULL where appearance data is missing, with a `workload_missing` flag. Club-level UEFA stage covers those rows.
 - `big5_seasons_to_date` is capped at 3 because history starts in 2016-17.
 - 2017-2019 rows are cross-fitted by player inside 2017-2019 and flagged `crossfit_diagnostic_2017_2019`. They are not forward predictions.
@@ -119,22 +119,22 @@ Rebuild with `python -m src.valuation_and_age_curves` (~2 min; ~20 s when identi
 | Model | RMSE | MAE | R² | Spearman | MdAPE |
 |---|---|---|---|---|---|
 | Baseline (age, position, league, minutes) | 0.883 | 0.721 | 0.448 | 0.650 | 59% |
-| Full Ridge | 0.453 | 0.357 | 0.855 | 0.928 | 29% |
-| LightGBM L2 | 0.436 | 0.344 | 0.866 | 0.928 | 28% |
-| LightGBM P50 | 0.442 | 0.347 | 0.862 | 0.926 | 29% |
-| **P50 + drift correction (stored)** | **0.433** | **0.340** | **0.867** | **0.929** | **27%** |
-| Market-anchored P50 (diagnostic) | 0.325 | 0.247 | 0.925 | 0.961 | 19% |
+| Full Ridge | 0.447 | 0.353 | 0.859 | 0.930 | 29% |
+| LightGBM L2 | 0.429 | 0.338 | 0.870 | 0.931 | 28% |
+| LightGBM P50 | 0.436 | 0.344 | 0.866 | 0.928 | 28% |
+| **P50 + drift correction (stored)** | **0.427** | **0.335** | **0.871** | **0.931** | **27%** |
+| Market-anchored P50 (diagnostic) | 0.322 | 0.244 | 0.927 | 0.962 | 19% |
 
 - LightGBM is only about 4% better than the Full Ridge. The gain over the baseline comes from the features, not the algorithm.
 - **Price inertia:** adding last year's price removes 46% of the remaining squared error. Last year's price alone reaches R² 0.62.
-- **Market level.** Without a season term, fair values are 8% too low on average. The model uses a constant-quality price index, extrapolated from past seasons. Using the last known level instead is equally accurate (0.437).
-- **COVID.** Dropping 2019-20 makes results worse (0.441 vs 0.436); down-weighting or flagging it changes nothing. It stays in.
-- **Training threshold.** `>= 450` and `>= 900` minutes tie (0.435 and 0.436); all minutes gives 0.443. `>= 900` is used. Players under 900 minutes have their own model (RMSE about 0.72) and are not rated.
+- **Market level.** Without a season term, fair values are 8% too low on average. The model uses a constant-quality price index, extrapolated from past seasons. Using the last known level instead is almost as accurate (0.430 vs 0.429).
+- **COVID.** Dropping 2019-20 makes results worse (0.438 vs 0.429); down-weighting or flagging it does not help either (0.431, 0.429). It stays in.
+- **Training threshold.** `>= 450` and `>= 900` minutes are close (0.427 and 0.429); all minutes gives 0.434. `>= 900` is used. Players under 900 minutes have their own model (RMSE about 0.70) and are not rated.
 - **Drift correction.** Uncorrected forward values were about 15% too high for ages 29-32 in every season, and too low for teenagers and the Premier League. Deleting each player's own past rows left the bias unchanged, so it is not memorised price history. Recency weights did not fix it either (these three checks are *exploratory*). The correction learns from the errors of earlier folds only.
 - The correction, market level and thresholds were chosen by looking at these same folds, so the accuracy figures are slightly optimistic.
 - **Duan smearing** gives a mean of EUR 16.0m against an actual 15.3m (14.7m without smearing). `fair_value_mid_eur` is a median, `fair_value_mean_eur` a mean; signals use the median.
 
-**Intervals.** Raw P20-P80 quantiles cover 52% instead of 60%. Offsets from earlier folds raise that to 65% (59-68% by season; 2022-23 is lowest, with 26% of prices above P80). Coverage by *actual* price is lopsided by construction: 34% of players above EUR 40m are priced over P80. By *predicted* price it is 60-75%.
+**Intervals.** Raw P20-P80 quantiles cover 52% instead of 60%. Offsets from earlier folds raise that to 65% (58-69% by season; 2022-23 is lowest, with 26% of prices above P80). Coverage by *actual* price is lopsided by construction: 33% of players above EUR 40m are priced over P80. By *predicted* price it is 61-75%.
 
 **Age curves** (7,029 value and 6,270 performance transitions, 95% bootstrap)
 
@@ -156,7 +156,7 @@ Rebuild with `python -m src.valuation_and_age_curves` (~2 min; ~20 s when identi
 - Requiring 900 minutes in both seasons still hides players who lost their place. Counting anyone with Big 5 minutes the next season moves the value peak to 25.9, so `expected_val_retention_*` is somewhat optimistic.
 
 **Signals**
-- `confidence_score` = 40% EB reliability (touch and pass weights excluded), 40% interval tightness, 20% data completeness. It is cut below 900 minutes and for prices older than 180 days. Median error falls from 0.43 in the lowest band to 0.25 in the highest.
+- `confidence_score` = 40% EB reliability (touch and pass weights excluded), 40% interval tightness, 20% data completeness. It is cut below 900 minutes and for prices older than 180 days. Median error falls from 0.39 in the lowest band to 0.25 in the highest.
 - SHAP values are LightGBM's built-in exact TreeSHAP (`pred_contrib`), the routine `shap.TreeExplainer` calls for LightGBM; the `shap` package is not installed.
 - `gca` has no Empirical Bayes version in Session 2, so shot-creating actions stand in for it.
 
@@ -164,11 +164,11 @@ Rebuild with `python -m src.valuation_and_age_curves` (~2 min; ~20 s when identi
 - **Fair value means "at this club".** Club and league are the main driver for 42% of `Strong Value` players (this and the next figure are *exploratory*). Gündoğan, Lucas Vázquez and Javi Galán look cheap because the model credits them with an elite club, and a buyer would not acquire that premium. Average bias by club tier is close to zero, so this affects interpretation rather than calibration.
 - 67% of `Strong Value` players from 2020-21 on are at ages where value is expected to fall. Session 4 should compare them with controls of the same age and price.
 - Winter movers mix two clubs: Khusanov is scored mostly on Lens but priced as a Manchester City player.
-- `Sell-High` flags also catch what the data cannot see: agreed transfers (Zubimendi), reputation, leadership (Van Dijk), contracts and injuries.
+- `Sell-High` flags also catch what the data cannot see: agreed transfers (Zubimendi), reputation, leadership (Van Dijk) and contracts.
 - **Session 4 must use the `as_of_*` curves** and the stored `expected_val_retention_*` columns. The `2017-2024` and `2022-2024` curves contain prices up to June 2025, which are backtest outcomes. The stability check has already shown their average shape. For 2017-18 no earlier transition exists, so its retention is not causal.
 
 ## League-Season Calibration (between Sessions 3 and 4)
-Run order after any rebuild: `roles_and_conversion`, `valuation_and_age_curves`, then `python -m src.league_calibration` (~1 min with cached fits, several minutes without), then the checks. Numbers: `outputs/reports/league_calibration_audit.json`.
+Run order after any rebuild: `roles_and_conversion`, `player_history`, `valuation_and_age_curves`, `league_calibration` (~1 min with cached fits, several minutes without), `history_ablation`, then the checks. Numbers: `outputs/reports/league_calibration_audit.json`.
 
 **What was added**
 - `league_season_baselines`: minute-weighted mean and SD of 52 EB metrics per season, league and position (240 rows; smallest cell 30 players).
@@ -217,7 +217,7 @@ Run order after any rebuild: `roles_and_conversion`, `valuation_and_age_curves`,
 
 **Session 3: three variants in the same forward folds.** A = before; B = metrics centred by league-season; C = A plus 10 `_vs_lg` and 10 `_lg_pos_pct` features
 
-| | A | B | C (stored) | Control |
+| | A | B | C (adopted) | Control |
 |---|---|---|---|---|
 | RMSE | 0.4337 | 0.4331 | 0.4332 | 0.4331 |
 | RMSE, mean of 6 refits | 0.4347 | 0.4339 | 0.4326 | 0.4318 |
@@ -226,5 +226,82 @@ Run order after any rebuild: `roles_and_conversion`, `valuation_and_age_curves`,
 
 - The player bootstrap cannot separate the variants (every RMSE difference CI includes 0). Across refits with other seeds C beat A in all 36 pairings on RMSE and on the largest bias, so it was adopted. The gain is about 0.5%.
 - **The accuracy gain is not a league effect.** The control adds the same percentiles computed over all five leagues together and does at least as well. League information only makes the per-league bias slightly smaller.
-- The Premier League is still undervalued by 6% and La Liga overvalued by 5%. `Sell-High` therefore remains more common in the Premier League (28% vs 15-19% elsewhere): compare within a league, or control for it in Session 4.
+- The Premier League is still undervalued by 6% and La Liga overvalued by 5%. `Sell-High` therefore remains more common in the Premier League (29% vs 14-19% elsewhere): compare within a league, or control for it in Session 4.
 - 14% of regulars changed tier against the previous version (gap correlation 0.99).
+
+## Injuries, Career Workload & Set Pieces (between Sessions 3 and 4)
+Build with `python -m src.player_history` (~10 s), test the valuation with `python -m src.history_ablation` (~30 s with cached fits, ~7 min without). Numbers: `outputs/reports/injury_workload_setpiece_audit.json` unless marked *exploratory*.
+
+**Sources** (`data/raw/tm_extended/`, Transfermarkt snapshot of about 14 September 2025; 2024-25 is complete)
+- `player_national_performances.csv` is **rejected and never opened**. It holds career totals per national team as of the snapshot, so every past season would contain future caps. Its debut column is empty and only 9 of 11,825 debut match ids can be dated. 807 of 3,485 capped players are missing, Bellingham among them.
+- 334 of 6,631 matched players are in neither remaining file (Theo Hernandez, Milinkovic-Savic, Romagnoli). Their 622 player-seasons are NULL with `injury_data_missing = 1` / `workload_data_missing = 1`; the 10 player-seasons without a Transfermarkt match are treated the same way.
+- 757 covered players have no injury record. They count as 0 days, with `has_injury_record = 0`: "none recorded" cannot be told apart from "never injured".
+
+**Injury tables** (`tm_injuries_clean`, `player_season_injuries`)
+- 111 duplicate rows and 2 undatable rows are removed. Overlapping records are merged inside each class, which removes 10,674 double-counted days.
+- Spells belong to the season of `from_date` (`season_name` disagrees in 721 rows). **Days are counted where they fall**: a May-August injury gives May and June to season `t`, the rest to `t+1`. `inj_days_season_carryover` isolates that rest.
+- `_prev_2y` and `_prev_3y` are windows that end on 30 June `t+1` and include season `t`. An injury is severe once it has lasted 60 days *by the cutoff*.
+- Classes by exact label: `covid` (Corona virus, Quarantine), `non_injury` (Fitness, Rest), `illness` (61 labels such as Ill, flu, heart problems), everything else `medical`, including "unknown injury" (the most common label) and "Muscle fatigue". The muscle subset is a text rule. Full lists are in the audit file.
+- `games_missed` cannot be split at a cutoff and is not stored.
+- 342 injuries have no end date. They run to the snapshot, or to the end of their season if the player appeared later. This cannot change a capped value.
+- **Recording drifts.** Player-seasons with a medical injury rise from 48% in 2017-18 to 59% in 2024-25. `*_vs_season_mean` and `*_pct_in_season` compare within a season. Records added to old seasons later cannot be detected.
+
+**The `minutes_played` defect** (`player_career_workload_asof`)
+- The column is **minutes per goal**, rounded up, and blank without a goal: Salah's 3,377 league minutes in 2024-25 appear as 117. Used as it stands, it would be wrong in every row except one-goal seasons.
+- Rebuilt as (value - 0.5) x goals for scorers. Others get 89.9 per full match, 70.7 when subbed off and 16.5 when subbed on, learned from non-scorers in 2017-21.
+
+| Tested on 7,747 league rows, 2022-24 | Mean abs. error | Bias, scorers | Bias, non-scorers |
+|---|---|---|---|
+| One regression for everybody | 44.8 | -2.3 | +14.4 |
+| Hybrid, same regression for non-scorers | 20.7 | +2.1 | +14.4 |
+| **Hybrid, non-scorer weights (stored)** | **19.9** | **+0.4** | **+3.8** |
+
+- Outside the Big 5 only scorers can be checked (typical error 2-3%, *exploratory*).
+- Senior, reserve (B teams, U21-U23) and youth (U20 and younger) minutes are separate, by team name first and competition second.
+- A calendar-year season such as "2019" ends in December, so it counts from the 2019-20 cutoff on. 1,172 rows are held back by this rule. 2019-20 still contains the matches played after 30 June 2020.
+- Pre-21 totals split the season of the 21st birthday by date. `pre21_senior_min_full_seasons` leaves that season out.
+
+**Does heavy senior football before 21 lead to injuries later?** Outcomes are seasons 2018-19 to 2024-25 that start between the 21st and 27th birthday. The primary cohort is everyone with Big 5 minutes *before* 21 (1,519 players, 5,409 seasons), followed to any club; seasons without football count as 0 minutes.
+
+| Senior minutes before 21 | Players | Injury days / season | Seasons with a 60+ day injury | Senior minutes / season | Seasons < 900 min |
+|---|---|---|---|---|---|
+| < 1,500 | 700 | 26.7 | 11.1% | 1,457 | 33% |
+| 1,500-3,000 | 310 | 36.5 | 15.6% | 1,741 | 23% |
+| 3,000-5,000 | 295 | 38.4 | 14.7% | 1,863 | 21% |
+| 5,000+ | 214 | 42.1 | 17.8% | 2,294 | 12% |
+
+| 5,000+ against < 1,500 (95% CI, clustered by player) | Season, age, position | + price and league at 21 | + injuries and other minutes before 21 |
+|---|---|---|---|
+| Injury days per season | +15.0 (9.2 to 20.9), p < 0.001 | +4.2 (-3.0 to 11.3), p = 0.25 | +3.7 (-3.8 to 11.1), p = 0.33 |
+| 60+ day injury, odds ratio | 1.70 (1.31 to 2.19), p < 0.001 | 1.33 (0.97 to 1.84), p = 0.08 | 1.35 (0.96 to 1.90), p = 0.08 |
+| Injuries per minute played, ratio | 1.32 (1.14 to 1.52), p < 0.001 | 0.93 (0.77 to 1.11), p = 0.42 | 0.94 (0.77 to 1.14), p = 0.52 |
+| Senior minutes per season | +789 (660 to 918), p < 0.001 | +361 (205 to 516), p < 0.001 | +402 (236 to 568), p < 0.001 |
+
+- **Verdict: not supported as delayed damage, but a modest effect is not excluded.** The raw link is real. It is no longer significant once players of similar price and league are compared, and the per-minute injury rate is then not raised. Per 1,000 extra minutes: +2.2 days raw (p < 0.001), +0.5 adjusted (p = 0.37).
+- Injuries before 21 explain almost none of the link (+14.6 days with only that control added). Price does. Valuable players play more, and their injuries are probably recorded more completely. Price at 21 is itself partly a result of early minutes, so the adjusted figure may be too low.
+- **The wide cohort disagrees in part.** All 4,308 matched players still show +7.2 days (3.8 to 10.6) after every control. Most of them have no price at 21, and those who reached the Big 5 later are in the data because their careers went well, so this is the weaker test.
+- **Availability: the opposite of the hypothesis.** Heavy early minutes go with more minutes at 21-26. Their growth from 21-22 to 24-26 is smaller (-53 minutes per 1,000, from a higher start); at equal minutes at 21-22 the difference is +30 (p = 0.045).
+- **Pedri and Gavi cannot decide it.** Pedri (about 11,400 minutes before 21) has one season that starts after 21: 42 injury days, about 4,500 minutes. Gavi (about 9,300) has none.
+- **Club football only.** National-team minutes are missing, and they matter most for this kind of player. No correction for multiple outcomes was made.
+
+**Set pieces** (`player_set_piece_profile`, season `t` only)
+- `open_play_sca_p90` + `dead_ball_sca_p90` = total SCA. `dead_ball_sca_share` is shrunk by 6-9 pseudo-actions towards the position-group share of the same season.
+- FBref also counts throw-ins, goal kicks and kick-offs as dead balls. Full-backs with many throw-ins therefore have some share without taking set pieces.
+- `set_piece_taker_flag`: 1+ corner per 90, 0.25+ direct free-kick shots per 90, or 2+ penalties. 24% of regulars.
+- `open_play_pct_gap` shows what a creator loses without set pieces. 2024-25: Yanis Zouaoui falls from the 93rd to the 27th percentile of Ligue 1 full-backs, Leif Davis from the 90th to the 53rd in the Premier League, Sergi Darder from the 56th to the 8th among La Liga wide and attacking midfielders.
+
+**Session 3 ablation**, same forward folds, 7,478 regulars. The shuffled control gives every player somebody else's values.
+
+| | Baseline (C) | + Injury | + Set-piece | **+ Both (stored)** | Shuffled |
+|---|---|---|---|---|---|
+| RMSE | 0.4332 | 0.4259 | 0.4319 | 0.4269 | 0.4338 |
+| RMSE, mean of 6 refits | 0.4326 | 0.4265 | 0.4316 | 0.4265 | 0.4337 |
+| Refit pairs better than baseline | | 100% | 92% | 100% | |
+| P20-P80 coverage | 64.6% | 64.6% | 64.2% | 65.3% | 65.1% |
+| Largest league bias, mean of 6 refits | 0.062 | 0.061 | 0.063 | 0.063 | 0.059 |
+
+- Adoption rule, fixed before the results: lowest refit RMSE among variants that improve or tie, with coverage of 50-70% in every season and at most 0.002 more league bias. It selects both blocks.
+- **The gain comes from injuries (1.4%).** Set-piece features help slightly alone and add nothing on top of injuries (difference 0.00002, refit SD 0.0006). They are kept because a tie is allowed and they cost nothing.
+- **Injuries raise fair value, they do not lower it.** The old model read few minutes as lack of quality. Players who missed more than 120 days were priced 0.25 log points above their fair value on average; that gap is now 0.14. Their `Sell-High` rate falls from 35% to 27%. The model does not price injury *risk*, so Session 4 should look at that separately.
+- Not only fame (*exploratory*): the number of injury records to date, a proxy for how closely a player is followed, brings about a quarter of the gain, and the injury block still adds the rest on top. The missing-data flag has no effect.
+- 17% of regulars changed tier (gap correlation 0.98).

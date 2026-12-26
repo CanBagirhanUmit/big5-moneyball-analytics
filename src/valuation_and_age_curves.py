@@ -186,13 +186,28 @@ PILLARS: dict[str, list[str]] = {
                            "prev_other_league_90s", "big5_seasons_to_date", "is_big5_rookie",
                            "has_prev_season_stats"] + RELIABILITY,
 }
-PILLARS = {p: fs + LEAGUE_RELATIVE.get(p, []) for p, fs in PILLARS.items()}
+# Optional blocks from src/player_history.py, tested in src/history_ablation.py: block -> (table, pillar, features).
+HISTORY_BLOCKS = {
+    "injury": ("player_season_injuries", "minutes_durability", [
+        "inj_days_season", "inj_days_prev_2y", "inj_days_prev_3y", "severe_inj_count_prev_3y", "muscle_inj_days_prev_3y",
+        "inj_days_season_vs_season_mean", "inj_days_prev_3y_vs_season_mean", "inj_days_prev_3y_pct_in_season", "injury_data_missing"]),
+    "set_piece": ("player_set_piece_profile", "attacking_output", [
+        "open_play_sca_p90", "dead_ball_sca_share", "ck_p90", "fk_shots_p90"])}
+ADOPTED_BLOCKS: tuple[str, ...] = ("injury", "set_piece")
+
+
+def with_blocks(pillars: dict[str, list[str]], blocks: tuple[str, ...]) -> dict[str, list[str]]:
+    return {p: fs + [f for b in blocks if HISTORY_BLOCKS[b][1] == p for f in HISTORY_BLOCKS[b][2]] for p, fs in pillars.items()}
+
+
+CORE_PILLARS = {p: fs + LEAGUE_RELATIVE.get(p, []) for p, fs in PILLARS.items()}
+PILLARS = with_blocks(CORE_PILLARS, ADOPTED_BLOCKS)
 FEATURES = [f for fs in PILLARS.values() for f in fs]
 ANCHOR = ["log_mv_prev", "mv_prev_missing"]
 assert len(FEATURES) == len(set(FEATURES)) and not any("mv" in f or "fee" in f for f in FEATURES)
 
 
-def load_inputs(con: sqlite3.Connection) -> dict[str, pd.DataFrame]:
+def load_inputs(con: sqlite3.Connection, blocks: tuple[str, ...] = ADOPTED_BLOCKS) -> dict[str, pd.DataFrame]:
     eb_cols = sorted({c for fs in PERF.values() for c in fs if c != "take_ons_succ_p90"} | set(RELIABILITY)
                      | {c for fs in LEAGUE_RELATIVE.values() for c in fs}
                      | {f"{s[0]}_p90" if s[0][3:] in rc.COUNT_METRICS or s[0].startswith("adj_") else s[0]
@@ -207,6 +222,7 @@ def load_inputs(con: sqlite3.Connection) -> dict[str, pd.DataFrame]:
         "workload": q("SELECT player_id, season_start, big5_minutes, other_league_minutes FROM tm_season_workload"
                       " WHERE season_start BETWEEN 2016 AND 2024"),
         "games": load_games(),
+        **{b: q(f"SELECT {', '.join(KEY + HISTORY_BLOCKS[b][2])} FROM {HISTORY_BLOCKS[b][0]}") for b in blocks},
     }
 
 
@@ -215,6 +231,9 @@ def assemble(inp: dict[str, pd.DataFrame], how: str | None = None) -> pd.DataFra
     d = inp["master"].merge(inp["eb"], on=KEY, validate="one_to_one").merge(inp["roles"], on=KEY, validate="one_to_one")
     d = d.merge(player_club_context(inp["stints"], club_seasons(inp["games"])), on=KEY, validate="one_to_one")
     d = d.merge(rc.league_shares(inp["stints"]), on=KEY, validate="one_to_one")
+    for b in HISTORY_BLOCKS:
+        if b in inp:
+            d = d.merge(inp[b], on=KEY, validate="one_to_one")
     d["nineties"] = d["min"] / 90
     d["starts_share"] = d["starts"] / d["mp"].clip(lower=1)
     d["take_ons_succ_p90"] = d["eb_take_ons_att_p90"] * d["eb_take_ons_succ_pct"]

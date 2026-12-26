@@ -544,12 +544,12 @@ def session2_conversion(df: pd.DataFrame) -> None:
 # 5. Session 3 ablation
 # ---------------------------------------------------------------------------
 RELATIVE = {f for fs in va.LEAGUE_RELATIVE.values() for f in fs}
-PILLARS_A = {p: [f for f in fs if f not in RELATIVE] for p, fs in va.PILLARS.items()}
-PCT = [f for f in va.FEATURES if f.endswith("_lg_pos_pct")]
-PILLARS_D = {p: fs + [f for f in PCT if f in va.PILLARS[p]] for p, fs in PILLARS_A.items()}
+PILLARS_A = {p: [f for f in fs if f not in RELATIVE] for p, fs in va.CORE_PILLARS.items()}
+PCT = [f for fs in va.CORE_PILLARS.values() for f in fs if f.endswith("_lg_pos_pct")]
+PILLARS_D = {p: fs + [f for f in PCT if f in va.CORE_PILLARS[p]] for p, fs in PILLARS_A.items()}
 A, B, C = "A: season-centred metrics (3ceca99)", "B: league-season centred metrics", "C: A + key league-relative metrics"
 D = "control: A + the same position percentiles, season-wide (league ignored)"
-VARIANTS = {A: PILLARS_A, B: PILLARS_A, C: va.PILLARS, D: PILLARS_D}
+VARIANTS = {A: PILLARS_A, B: PILLARS_A, C: va.CORE_PILLARS, D: PILLARS_D}
 ADOPTED = C
 
 
@@ -576,11 +576,18 @@ def valuation_variants() -> tuple[pd.DataFrame, pd.DataFrame, dict, dict]:
     P = {t: va.roles_as_of(d, X, t - 1) for t in seasons}
     folds = {(v, t): va.Fold(x, va.design(x, P[t], flat(v)), t)
              for v, x in ((A, d), (B, dB), (C, d), (D, wide)) for t in seasons}
+    o, best = score_variants(d, folds, VARIANTS)
+    return o, d, folds, best
+
+
+def score_variants(d: pd.DataFrame, folds: dict, variants: dict[str, dict[str, list[str]]]) -> tuple[pd.DataFrame, dict]:
+    """Production steps for every (variant, season) fold: tuning, quantile fits, drift correction, calibration, tiers."""
+    seasons = [va.WARMUP] + va.FORWARD
     best, smear, _ = va.tune(folds)
     jobs = [j for (v, t), f in folds.items() for j in va.model_jobs(f, (v, t), best[v, t]) if j["id"][-1] not in ("huber", "anchored")]
     res = va.run_jobs(sorted(jobs, key=lambda j: -len(j["y"]) * j.get("seeds", 1)))
     out = []
-    for v, pillars in VARIANTS.items():
+    for v, pillars in variants.items():
         hist = []
         for t in seasons:
             o = va.collect(d, folds[v, t].te, folds[v, t].level, res, (v, t), smear[v, t], pillars)
@@ -594,13 +601,13 @@ def valuation_variants() -> tuple[pd.DataFrame, pd.DataFrame, dict, dict]:
     o["confidence"] = va.confidence_score(d.loc[o.index].reset_index(drop=True), (o["p80"] - o["p20"]).reset_index(drop=True)).to_numpy()
     o["tier"] = np.select([(o["y"] < o["p20"]) & o["confidence"].ge(va.STRONG_CONFIDENCE), o["y"] > o["p80"]],
                           ["Strong Value", "Sell-High"], "Other")
-    return o, d, folds, best
+    return o, best
 
 
 REPLICATES = 6
 
 
-def seed_replicates(d: pd.DataFrame, folds: dict, best: dict) -> dict:
+def seed_replicates(d: pd.DataFrame, folds: dict, best: dict, variants: list[str] = list(VARIANTS), ref: str = A) -> dict:
     """The variants differ by less than 0.001 RMSE, so refit P50 with other bagging seeds: is any gap repeatable?
 
     Each replicate is a 3-seed bag like the stored model, with the same drift correction from earlier folds.
@@ -609,7 +616,7 @@ def seed_replicates(d: pd.DataFrame, folds: dict, best: dict) -> dict:
                   extra={"alpha": 0.5, "bagging_seed": 1000 + 10 * i + s, "feature_fraction_seed": 5000 + 10 * i + s})
             for (v, t), f in folds.items() for i in range(REPLICATES) for s in range(3)]
     res, rows = va.run_jobs(jobs), []
-    for v in VARIANTS:
+    for v in variants:
         for i in range(REPLICATES):
             hist, out = [], []
             for t in [va.WARMUP] + va.FORWARD:
@@ -627,9 +634,9 @@ def seed_replicates(d: pd.DataFrame, folds: dict, best: dict) -> dict:
     t = pd.DataFrame(rows).drop(columns="replicate")
     g = t.groupby("variant")
     return {"replicates": REPLICATES, "mean": g.mean().to_dict("index"), "sd": g.std().to_dict("index"),
-            "share_of_replicate_pairs_better_than_A": {
-                v: {c: float((t.loc[t["variant"].eq(v), c].to_numpy()[:, None] < t.loc[t["variant"].eq(A), c].to_numpy()[None]).mean())
-                    for c in ("rmse", "max_abs_bias", "mean_abs_bias")} for v in (B, C, D)}}
+            f"share_of_replicate_pairs_better_than_{ref[0]}": {
+                v: {c: float((t.loc[t["variant"].eq(v), c].to_numpy()[:, None] < t.loc[t["variant"].eq(ref), c].to_numpy()[None]).mean())
+                    for c in ("rmse", "max_abs_bias", "mean_abs_bias")} for v in variants if v != ref}}
 
 
 def session3() -> None:

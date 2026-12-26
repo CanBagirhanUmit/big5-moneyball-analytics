@@ -10,6 +10,7 @@ import sqlite3
 import sys
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -159,6 +160,105 @@ def run_gates(con: sqlite3.Connection, g: Gates) -> None:
     g.add("no snapshot, contract or current-position columns in master", not bad, bad, "[]")
 
 
+def check_history(con: sqlite3.Connection, g: Gates) -> None:
+    """Injury, workload and set-piece tables, re-derived from the raw files instead of trusting the build."""
+    names = {r[0] for r in con.execute("SELECT name FROM sqlite_master WHERE type = 'table'")}
+    need = {"tm_injuries_clean", "player_season_injuries", "player_career_workload_asof", "player_set_piece_profile"}
+    if not need <= names:
+        g.add("history tables present", False, sorted(need - names), "run python -m src.player_history")
+        return
+    from src import player_history as ph
+    from src import valuation_and_age_curves as va
+    opened, reads = [], set()
+    sys.addaudithook(lambda event, args: opened.append(str(args[0])) if event == "open" else None)
+    inp = ph.load_inputs(reads)
+    ps = inp["ps"]
+    ids = set(ps["tm_player_id"].dropna().astype(int))
+    perf = ph.rebuild_minutes(ph.load_performances(ids), inp["stints"].dropna(subset=["player_id"])[
+        ["player_id", "season_start", "competition_id", "team_id", "true_min", "true_mp"]])
+    raw = pd.read_csv(ph.INJURIES_CSV)
+    t = {n: pd.read_sql(f"SELECT * FROM {n}", con) for n in need}
+    inj, work, sp = (t[n].sort_values(ph.KEY).reset_index(drop=True) for n in ("player_season_injuries", "player_career_workload_asof", "player_set_piece_profile"))
+    cols = ph.INJ_METRICS + ph.INJ_RELATIVE
+
+    # A world that ends on each cutoff: later injuries deleted, running ones cut there, games_missed replaced by noise.
+    worst, changed, rng = 0.0, 0, np.random.default_rng(0)
+    start, end = pd.to_datetime(raw["from_date"]), pd.to_datetime(raw["end_date"])
+    for s in range(2017, 2025):
+        cut = pd.Timestamp(s + 1, 6, 30)
+        past = raw[start <= cut].copy()
+        e = end[past.index]
+        past["end_date"] = e.where(e < cut, cut).dt.strftime("%Y-%m-%d")
+        past["games_missed"] = rng.integers(0, 99, len(past))
+        changed += int((past["player_id"].isin(ids) & ~(e <= cut)).sum())
+        q = ps["season_start"].eq(s)
+        a = ph.injury_tables(past, ps[q].reset_index(drop=True), perf)[1].sort_values(ph.KEY)
+        b = inj[inj["season_start"].eq(s)]
+        same_gaps = np.array_equal(a[cols].isna().to_numpy(), b[cols].isna().to_numpy())
+        worst = max(worst, float(np.nanmax(np.abs(a[cols].to_numpy(float) - b[cols].to_numpy(float)))) if same_gaps else np.inf)
+    g.add("injury metrics unchanged when everything after 30 June t+1 is deleted (8 seasons)", worst < 1e-9,
+          f"max change {worst:.1e}; {changed} injuries ran past a cutoff", "0")
+    # Brute force without the build's code: count distinct calendar days. Players with an open-ended record are left to
+    # the test above, because their end date is a rule rather than data.
+    med = raw[~raw["injury_reason"].isin(ph.COVID | ph.NON_INJURY | ph.ILLNESS)].assign(a=start, b=end).dropna(subset=["a", "b"])
+    spans = {p: [(x.toordinal(), y.toordinal()) for x, y in zip(d["a"], d["b"])] for p, d in med[med["player_id"].isin(ids)].groupby("player_id")}
+    open_ids = set(raw.loc[raw["end_date"].isna(), "player_id"])
+    rows = inj[inj["injury_data_missing"].eq(0) & ~inj["tm_player_id"].isin(open_ids)]
+    off = crossing = 0
+    for p, s, stored in zip(rows["tm_player_id"].astype(int), rows["season_start"], rows["inj_days_season"]):
+        lo, cut = pd.Timestamp(s, 7, 1).toordinal(), pd.Timestamp(s + 1, 6, 30).toordinal()
+        days = {x for a, b in spans.get(p, []) for x in range(max(a, lo), min(b, cut) + 1)}
+        off += len(days) != stored
+        crossing += any(a <= cut < b for a, b in spans.get(p, []))
+    g.add("injury days equal a count of distinct dates up to 30 June", off == 0 and crossing > 0,
+          f"{off} of {len(rows)} player-seasons differ, {crossing} with an injury across the cutoff", "0")
+    g.add("injury days per season fit into the season", inj["inj_days_season"].max() <= 366, inj["inj_days_season"].max(), "<= 366")
+    spells = t["tm_injuries_clean"].sort_values(["player_id", "injury_class", "from_date"])
+    prev = spells.groupby(["player_id", "injury_class"])["end_date"].shift()
+    g.add("overlapping spells inside a class", not (spells["from_date"] <= prev).any(), int((spells["from_date"] <= prev).sum()), "0")
+    held = [f"{n}.{r[1]}" for n in names for r in con.execute(f"PRAGMA table_info({n})") if "games_missed" in r[1]]
+    g.add("games_missed stored or used (noise in it changes nothing above)", not held and worst < 1e-9, held or 0, "0")
+
+    known = set(perf["player_id"]) | set(raw["player_id"])
+    gone = inj["tm_player_id"].notna() & ~inj["tm_player_id"].isin(known)
+    nothing = gone | inj["tm_player_id"].isna()
+    ok = (inj.loc[nothing, cols].isna().all().all() and inj["injury_data_missing"].eq(nothing.astype(int)).all()
+          and inj.loc[~nothing, cols].notna().all().all() and inj.loc[gone, "tm_player_id"].nunique() == 334)
+    g.add("players in neither file: every injury metric NULL and injury_data_missing = 1", ok,
+          f"{inj.loc[gone, 'tm_player_id'].nunique()} players, {int(gone.sum())} player-seasons", "334 players, no zeros")
+    wcols = [c for c in work if "_min" in c and c != "estimated_minutes_share"] + [c for c in work if c.endswith("_apps_career")]
+    g.add("the same players: workload NULL and workload_data_missing = 1", work.loc[nothing, wcols].isna().all().all()
+          and work["workload_data_missing"].eq(nothing.astype(int)).all() and work.loc[~nothing, "senior_min_career"].notna().all(), int(nothing.sum()), "all NULL")
+
+    # Calendar-year football: recompute career minutes from the date each season ended.
+    done = pd.to_datetime(np.where(perf["calendar_year"].eq(1), perf["season_name"].str[:4] + "-12-31", (perf["season_start"] + 1).astype(str) + "-06-30"))
+    worst, held_back = 0.0, 0
+    for s in range(2017, 2025):
+        cut, q = pd.Timestamp(s + 1, 6, 30), work["season_start"].eq(s) & work["workload_data_missing"].eq(0)
+        held_back += int((perf["calendar_year"].eq(1) & perf["season_start"].eq(s + 1) & perf["player_id"].isin(work.loc[q, "tm_player_id"])).sum())
+        for tier in ph.TIERS:
+            total = perf[(done <= cut) & perf["tier"].eq(tier)].groupby("player_id")["minutes"].sum()
+            worst = max(worst, float((work.loc[q, f"{tier}_min_career"] - work.loc[q, "tm_player_id"].map(total).fillna(0)).abs().max()))
+    g.add("career minutes use only seasons that ended by 30 June t+1", worst < 1e-6 and held_back > 0,
+          f"max diff {worst:.1e}; {held_back} running calendar-year rows held back", "< 1e-6")
+    g.add("minutes before 21 never exceed career minutes", all((work[f"pre21_{x}_min"].fillna(0) <= work[f"{x}_min_career"].fillna(0) + 1e-6).all() for x in ph.TIERS), "3 tiers", "all")
+
+    files = {Path(f).name for f in opened if "tm_extended" in f}
+    g.add("player_national_performances.csv never opened, no table from it",
+          files == {"player_injuries.csv", "player_performances.csv"} and not any("national" in n for n in names), sorted(files), "two other files only")
+    bad = sorted(f"{a}.{b}" for a, b in reads if va.is_forbidden(a, b))
+    g.add("future targets or snapshots read by the history build", not bad, bad or f"0 of {len(reads)}", "0")
+
+    num = sp.select_dtypes("number").to_numpy(float)
+    g.add("NaN/inf in player_set_piece_profile", len(sp) == len(ps) and np.isfinite(num).all(), int((~np.isfinite(num)).sum()), "0")
+    share = sp["dead_ball_sca_share"]
+    g.add("dead_ball_sca_share between 0 and 1", share.between(0, 1).all(), f"{share.min():.3f}-{share.max():.3f}", "0-1")
+    m = pd.read_sql("SELECT fbref_player_uid, season_start, sca, corners, fk_shots, sca_pass_dead FROM player_season_master", con).merge(sp, on=ph.KEY, suffixes=("_m", ""))
+    err = max((m["sca_m"].fillna(0) - m["open_play_sca"] - m["sca_dead"]).abs().max(), (m["sca_pass_dead"].fillna(0) - m["sca_dead"]).abs().max(),
+              (m["corners"].fillna(0) - m["ck"]).abs().max(), (m["fk_shots_m"].fillna(0) - m["fk_shots"]).abs().max())
+    g.add("open play + dead ball = the master table's shot-creating actions", err == 0, err, "0")
+
+
 def main() -> int:
     if not DB_PATH.exists():
         print("football.db not found: run python -m src.build_warehouse first")
@@ -175,6 +275,7 @@ def main() -> int:
 
     gates = Gates()
     run_gates(con, gates)
+    check_history(con, gates)
 
     cols = ("player, season_label, clubs_played, mp, min, gls, big5_minutes AS tm_min, big5_goals AS tm_gls,"
             " match_tier AS tier, age_june30 AS age, ROUND(mv_entry_eur / 1e6, 1) AS mv_entry, mv_entry_date,"
