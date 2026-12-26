@@ -418,3 +418,83 @@ Run in this order, and again after `build_warehouse`, which replaces the whole d
 - Box-to-Box is rarely the primary role (12% of midfielders), because a recipe that mixes attack and defence seldom gives extreme scores. Compare its fit column directly.
 - "Inverted" is inferred from passing and few crosses. The data has no central-lane touches.
 - The recipe weights are judgement, not fitted.
+
+## Session 4 — Temporal Backtest, Winter Premium, U21 Workload & Blind Spots
+Rebuild with `python -m src.backtest_and_audit` (~40 s), verify with `python -m src.check_backtest` (~40 s, 40/40 gates). `football.db` is only read. Numbers: `outputs/reports/session4_backtest_audit.json`. The winter/summer lookup for Session 5 is `outputs/reports/transfer_window_premiums.json`, not a table: a new table would fail the existing hash gate. Intervals are 95%, resampled or clustered by player.
+
+**Choices that differ from the plan**
+- `player_performances.csv` has season totals only, so autumn playing share comes from the dated `appearances.csv`. The two agree for classified winter deals (Spearman 0.91, median gap 33 minutes, n = 244).
+- **2022-23 to 2024-25 is not free of missing transfers.** Of the club changes visible in match data, 12.9% have no transfer row in 2022-23, 0.3% in 2023-24 and 5.7% in 2024-25 (48% in 2018-19). 17,237 rows are dated after 30 June 2025; 520 of them are the ones flagged as future.
+- Outcomes come from `tm_valuations` for everyone, also players who left the Big 5. 205 of 6,045 outfield signals have no newer price; counting them as -50% keeps the result (+0.071).
+
+**1. Does the valuation gap predict next year's price?** 5,840 outfield signals, 2020-21 to 2023-24. Most prices fall: median -0.18 log, 25.5% rise.
+
+| Tier | n | Median age | Mean log return | Against season mean | Rising |
+|---|---|---|---|---|---|
+| Strong Value | 814 | 28.4 | -0.128 | +0.053 (0.016 to 0.092) | 26.9% |
+| Moderate Value | 1,005 | 27.0 | -0.100 | +0.082 (0.051 to 0.113) | 29.9% |
+| Fairly Valued | 2,151 | 26.7 | -0.182 | -0.001 (-0.023 to 0.020) | 25.9% |
+| Moderate Overvalued | 708 | 26.9 | -0.237 | -0.056 (-0.092 to -0.022) | 21.0% |
+| Sell-High | 1,162 | 26.4 | -0.250 | -0.072 (-0.097 to -0.047) | 22.6% |
+
+- **Real but small.** Gap quintiles are monotone (-0.085 to +0.080), tiers are not: Moderate Value beats Strong Value. Spearman 0.09. About 15% of a gap closes in a year (0.151, 0.122 to 0.180, all controls); the gap adds 1.5 points of R².
+- **As a pick list it loses to "buy everyone aged 22 or younger"** by 0.233 log (0.187 to 0.278). It also loses to the largest gaps of a simple age-position-league-minutes regression, by 0.062 (0.023 to 0.100). It beats cheap starters by 0.149.
+- **At equal age and price it works.** Against five matched peers: +0.158 (0.122 to 0.195). Up to 22: +0.257 (n = 84), 23-26: +0.195, 27+: +0.124. Use it to choose *between* similar players, not instead of age.
+- By league: Ligue 1 +0.207 and La Liga +0.149 are clear, the other three include zero (Bundesliga -0.022).
+- Stale prices do not cause it (4 signals, same result without them). Transfermarkt is a crowd estimate, so this shows the crowd moving towards the model, not profit.
+- **Goalkeepers: no usable signal** (464, Spearman -0.01, -0.10 to 0.08). The gap has a positive coefficient only once last year's price change is held fixed (0.314).
+
+**2a. Real fees** (844 paid deals of rated players, 2022-23 to 2024-25; loans carry a fee of 0 and drop out)
+- **No simple difference:** median fee / prior price is 0.91 for undervalued and 0.90 for overvalued players (+1.4%, -10.7 to 16.2). With age, position, league and price held fixed the gap has a small effect (0.142, 0.021 to 0.263, p = 0.02).
+- **Fair value predicts fees worse than the listed price:** log RMSE 0.836 against 0.710 (difference 0.125, 0.092 to 0.159). In one regression with the price it still adds a little (0.127, p just under 0.05).
+
+**2b. Winter premium**, fee / price just before the deal, 2022-23 to 2024-25
+
+| Group | Winter / summer deals | Median ratio | Premium | With controls |
+|---|---|---|---|---|
+| All | 502 / 1,904 | 0.93 / 1.00 | -7% (-17 to 0) | -9% (-19 to 1) |
+| Healthy regulars | 110 / 675 | 1.00 / 0.92 | **+9% (0 to 30)** | +16% (3 to 32) |
+| Fringe or injured | 191 / 702 | 0.79 / 0.96 | **-18% (-30 to -5)** | -23% (-34 to -10) |
+
+- **The discount for fringe players is solid**: 2018-19 to 2024-25 gives -17% (-25 to -10), shuffled window labels give p = 0.005, and 8 of 10 sensitivity checks exclude zero. The other two are players priced at EUR 5m or more (-10%, -29 to 2) and a two-thirds playing-share threshold (-11%, -23 to 0).
+- **The premium for regulars is suggestive only.** Means and the controlled model support it; the median touches zero, and over all seasons it is +3% (-2 to 26). It is `usable = false` in the lookup. The *difference* between the two groups is clear (+50%, 23 to 83).
+- Injured or returning players alone: 30 winter deals, -13% (-46 to 12), undecided.
+- Fee / fair value shows larger effects (+26% and -41%), but in January the fair value is seven months old and misses the autumn. Prefer fee / price.
+- 728 of 2,406 deals have no known playing share (sellers outside the covered leagues). Only completed paid deals are seen: loans, the usual winter exit, are not.
+- Regular = 50% of league minutes, major injury = 60+ days within 180 days. These are definitions; other values are in the report.
+
+**3. Heavy football before 21** (663 players with Big 5 minutes in the season they turned 21, 2017-18 to 2021-22, followed for three seasons). Top quartile (about 4,200 to 5,000+ senior minutes) against the rest:
+
+| Next three seasons | Raw | Age, price, position, league held fixed |
+|---|---|---|
+| Injury days | +14.8 (-5.7 to 35.3) | -7.2 (-30.5 to 16.1) |
+| Games missed | +4.3 (1.1 to 7.4) | -0.1 (-3.6 to 3.5) |
+| Muscle-injury days | +17.2 (6.4 to 28.1) | +7.5 (-4.3 to 19.3) |
+| Any muscle injury, odds ratio | 1.86 (1.30 to 2.67) | 1.01 (0.65 to 1.56) |
+| Senior minutes per season | +546 (401 to 691) | +174 (19 to 329) |
+| Log price change, 3 years | -0.22 (-0.39 to -0.05) | +0.18 (-0.02 to 0.39) |
+
+- **Not supported.** The raw links disappear once similar players are compared. Muscle-injury days stay positive (+11.7, p = 0.06, when current minutes and past injuries are also held fixed): undecided, one of 11 outcomes.
+- **Horizon:** the cohorts are 23 to 28 on 30 June 2025. Burnout at 28-30 cannot be seen. National-team minutes are missing.
+
+**4a. What repeats next season** (Spearman inside season and position, 6,270 pairs; goalkeepers 554)
+
+| Signal | All | After a change of club |
+|---|---|---|
+| Open-play xG per 90 | 0.50 | 0.40 |
+| Set-piece xG share | 0.39 | 0.32 |
+| Goals minus xG | 0.04 | 0.05 |
+| Valuation gap | 0.46 | 0.30 |
+| GK PSxG+/- per 90 | 0.17 | 0.18 (-0.03 to 0.38) |
+| GK launch share | 0.75 | 0.43 |
+
+- Same role label next season: in possession 66% (34% by chance), out of possession 68% (46%), GK passing 66% (34%), GK sweeping 70% (50%).
+
+**4b. Largest misses 2024-25**
+- **Six of the ten largest outfield misses are stale prices, not model errors** (Damián Rodríguez, Herzog, Savanier, Le Cardinal, Sacko, Sandro Ramírez). Transfermarkt had not updated them since June 2024. 35 regulars are affected, with a mean error of 0.62 against 0.32. Session 5 should hide or mark prices older than 180 days.
+- With fresh prices: arrivals from outside the Big 5 (Grønbaek, Solet, Francés, Mouton), breakouts (Khusanov, Mario Martín), club changes (Casadei, Javi Galán), a long illness (Kirian Rodríguez; illness is not in the injury features) and Zubimendi, where nothing in the data explains the price.
+- In euros the model is too low for players already at EUR 100m+ (+0.24 log; Vinícius, Bellingham, Haaland).
+- Goalkeepers: breakout lag (Joan García 5.4m against 25m, Suzuki 7.4m against 20m) and ages above 31.
+- Tested on all regulars, stale prices, arrivals and small samples do raise the error. Injury absence, age and club change do not. Release clauses for García and Zubimendi are general knowledge and not verified here.
+
+**Blind spots:** wages; contract years and clauses (only a 2026 snapshot exists); tournaments (`intl_tournament_minutes` is empty in every row, so a World Cup effect could not be tested); off-ball positions and sprint speed; loans, free transfers and add-ons.

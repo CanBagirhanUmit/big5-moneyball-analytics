@@ -1,0 +1,138 @@
+{
+ "age_curves_summary": [
+  5280,
+  "161b681d48d37371960ddbf7236809cbdfd82506dbbe9069e67f5d864ee808f7"
+ ],
+ "build_log": [
+  26,
+  "f3e43f4e915f4e510694fa1d9e7860249dbde0cc6a5cb7f6e2203a31d8abd74e"
+ ],
+ "fbref_player_seasons": [
+  19741,
+  "da3a99ccd9c821b7384c391904748e6acb3259ee492245a3805a5af07098e6a6"
+ ],
+ "fbref_stints": [
+  20760,
+  "f142cadf3247bac4041d3019abf670ff1fc218b7c9c6904e3e2b35da06f73597"
+ ],
+ "fbref_tm_bridge": [
+  6631,
+  "f1a9f9e74ce1b926124e34fed05d3965288c96a23a5051acf3e55cfc8bcff2d9"
+ ],
+ "fbref_tm_club_map": [
+  149,
+  "1b98c9706357da3dbb58e6efaf218b9e8d99fba83e27b244b9731f7bb305d8c6"
+ ],
+ "fbref_understat_bridge": [
+  5704,
+  "ccd9610bd8c68f4ef322088860a4e1b86dfc90e4f96b032d0f45c7415c922e25"
+ ],
+ "gk_roles": [
+  956,
+  "1edbaf724cac0fceeb401e634243f400fd048bfca1bfe7fafef1f6d87b052f63"
+ ],
+ "gk_season_injuries": [
+  1634,
+  "f56544c89fa2180deffb63dda6f2c16ef061457ed84a5c8d2a8d29d0aff3292a"
+ ],
+ "gk_season_master": [
+  1634,
+  "5b573a319a680934aefe93c971be5b03fbca0c202b5b40fe867368388dcd1b32"
+ ],
+ "gk_valuation_oof": [
+  596,
+  "f6b140a22aa440ca420cd71c96c87a792be0d1b39a2f3140708952bb11a3bd6e"
+ ],
+ "league_season_baselines": [
+  240,
+  "6223700317179c0c27211ac626409f0e050134387f6aedc125167d54f71059c7"
+ ],
+ "league_transfer_translation": [
+  270,
+  "6ef1bcb562972976f2d3d8e6b5966a689b937ca79a8808cae80a6ab79a798302"
+ ],
+ "player_career_workload_asof": [
+  19741,
+  "ede308784403363d53db57759dce6633f7d4bcd6ba60d730313323b50a414558"
+ ],
+ "player_conversion_probs": [
+  19741,
+  "97eed254095004d2755dd0f14849cd3d956b466cd852a4be6fec95f54746a8a3"
+ ],
+ "player_ip_roles": [
+  19741,
+  "f3faf7880caf547ccfe0eea914edad26074c173f315ec7555b8138cb0013a83f"
+ ],
+ "player_oop_profile": [
+  19741,
+  "fccbd7db227b1623934f3765bb363511e9701a39a28187182346b366219dda9f"
+ ],
+ "player_season_features_eb": [
+  19741,
+  "4c9e6a0f93f91417529866953869fb9d6b4929d9033f211b6b7ca64e8859e00e"
+ ],
+ "player_season_injuries": [
+  19741,
+  "8dc20c89da23f255ef2c3736594aa1edf7450db7e5f894a2f279bf1f36f7a172"
+ ],
+ "player_season_master": [
+  19741,
+  "3cb7a0c88998fefc7a25315de1734feb9288955ff78c5ca00bf78d8cd1f65d4e"
+ ],
+ "player_set_piece_profile": [
+  19741,
+  "8f37558c4610732ba87f51c60fed96d4489d484259f009948c57b89cce84c8f3"
+ ],
+ "player_tactical_roles": [
+  19741,
+  "8584b971490963ce337c294cc7ce5c8c9a8ae9fc84233ffc0d6eb8a2f37698fe"
+ ],
+ "player_tactical_twins": [
+  44720,
+  "7b62829a32821fa2f6d3e7e707c84c2b2876ddc76f40dccbb58902e4bf85cf10"
+ ],
+ "player_understat_shots": [
+  19741,
+  "9a21a7fb8fe29189b95288eef73cca1b7bd53b71d0897ebd33b592e98b91ebdf"
+ ],
+ "player_valuation_oof": [
+  19384,
+  "18a1f3aca993c9f5a10999b8464ebaa0b05d8733c0de45b06082a8f021fc0905"
+ ],
+ "team_season_possession": [
+  780,
+  "a3915b76f2b3fc034a08ed8b32b27c77ec72662582c4652a710f6c8099bc1bc3"
+ ],
+ "tm_clubs": [
+  796,
+  "6db5d0680a0968c32862d095c6d0ebd4cf3f472f16d3c791f9ff7f6dbf3d3ae6"
+ ],
+ "tm_competitions": [
+  65,
+  "6ba06d82d58a4bd5229c914224ca6946ccf3d7dcd4d39fb4713fe7991b818107"
+ ],
+ "tm_injuries_clean": [
+  40980,
+  "597803e91226be9a658234e3db6258b08006628ca1157b3c0360f0b3dc64f9a8"
+ ],
+ "tm_players": [
+  50149,
+  "0f629f9738abb316c386fc22574f52f82a567dbc282aab4611d35332cb29318e"
+ ],
+ "tm_season_lineups": [
+  272527,
+  "b97844671dea8403d313a2d286d43c4b1b8ccf7c2bbbde05396fb9bc021b496b"
+ ],
+ "tm_season_workload": [
+  71247,
+  "1af2d63c7cdcc52bfc67e51fe2c38b930de311c1a20588ed6740d2b535337e6f"
+ ],
+ "tm_transfers": [
+  175165,
+  "35f40669bedd67b288d63dc5565e3e10f2097358834394cc4e083896a5023ea9"
+ ],
+ "tm_valuations": [
+  656300,
+  "b663b17c6bab3e551c1700249660bbfeafbbabbbde9f0c4310b20d0d1ce64e12"
+ ]
+}
