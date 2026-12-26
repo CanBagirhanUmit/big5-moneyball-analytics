@@ -351,3 +351,47 @@ Build with `python -m src.understat_shots` (~20 s, needs `pyreadr`), test the va
 - `player_valuation_oof` is unchanged. The features do beat the shuffled control, so they carry some information, but the FBref shooting and heading metrics already hold most of it.
 - `understat_data_missing` is 0 for every regular, so it cannot contribute to this test.
 - The table is kept for Session 4 (does set-piece output last?) and the Session 5 cards.
+
+## Goalkeepers & Out-of-Possession Layer (between Sessions 3 and 4)
+Run in this order, and again after `build_warehouse`, which replaces the whole database: `python -m src.gk_pipeline` (6 s), `src.gk_valuation` (~1.5 min), `src.team_possession_oop` (9 s), `src.check_gk_and_oop` (20 s, 54 gates). Numbers: `outputs/reports/gk_and_oop_audit.json`. New tables only: `gk_season_master`, `gk_season_injuries` (1,634 rows each), `gk_roles` (956), `gk_valuation_oof` (596), `team_season_possession` (780), `player_oop_profile` (19,741). The 27 existing tables are compared by SHA-256 with `outfield_table_hashes.json`, taken before the first write; after a deliberate rebuild run the check with `--rebaseline`.
+
+**Goalkeeper sources.** Season tables from `worldfootballR_data` for 2017-18 to 2023-24, `players_data-2024_2025.csv` for 2024-25 (all league matches played, 120 keepers with 900+ minutes in the file).
+- 1,634 goalkeeper-seasons, 956 with 900+ minutes. Regulars: 100% have keeper stats and a Transfermarkt link, 99.7% a market value. All rows: 99.9% and 99.9%. Not linked: Alejandro Primo (90 min) and Churripi (244 min).
+- The French and Italian match-level *player* files contain defence tables up to 2022-23. Their *team* files are used instead, with the defence rows naming the keeper.
+- Five stints lack stats in the season tables. Four were summed from match files (Robert Sánchez at Brighton, Léo Jardim twice, Luís Maximiano). Tommaso Martinelli (90 min) stays NULL.
+- `onGA` in the raw FBref file differs from the keeper table by 2+ goals in 21 stints. Transfermarkt agrees with the keeper table in 19 and with the raw file in 2, so the keeper table is used.
+- 2024-25 has no goal-kick block. Goal kicks are derived as all passes minus passes without goal kicks (launch share against match files: r 0.956, mean difference 3.9 points). Goal-kick length is NULL.
+- `save_pct` is saves / shots on target. FBref's own figure treats penalties differently.
+
+**2019-20.** 442 team-matches after 30 June 2020 are subtracted, both stats and minutes (40,225 minutes, 93 keepers), so rates are not depressed: shots faced per 90 are 0.998 of the full season. Six rows were named from Transfermarkt and 20 split by minutes between two keepers. **Fallback:** passing by length, progressive distance and touches exist only as season totals. They keep the July-August matches with full-season minutes. The same holds for outfield defending in `player_oop_profile`.
+
+**Goalkeeper roles.** Fits are weighted means of percentiles among the season's Big 5 regulars (`RECIPES` in `gk_pipeline.py`), one label per axis: Ball-Playing / Balanced / No-Nonsense and Sweeper / Line-Holding. Priors use seasons up to t only.
+- Next-season Spearman (554 pairs): passing roles 0.75, sweeping 0.52, **shot-stopping 0.18**. One season of PSxG+/- says little about the next: a raw +0.43 per 90 is stored as +0.14.
+- After a change of club (99 pairs) sweeping falls to 0.18, so it mostly describes the team. Passing roles keep 0.42-0.57.
+
+**Goalkeeper valuation.** Forward only, 593 priced regulars 2020-21 to 2024-25, trained on 360 to 837 rows. Models predict the change from last year's price. 10 seeds; hyper-parameters by player-grouped CV inside the training window.
+
+| Model | RMSE (log) | P20-P80 coverage | Interval width |
+|---|---|---|---|
+| Last year's price unchanged | 0.681 | | |
+| Baseline (age, league, minutes, prior price) | 0.465 | 63.9% | 0.77 |
+| **Ridge (stored)** | **0.384** | 64.9% | 0.62 |
+| LightGBM | 0.392 | 65.3% | 0.70 |
+| Ridge without prior price | 0.510 | 63.2% | 0.93 |
+| Ridge without goalkeeper metrics | 0.392 | 60.9% | 0.62 |
+
+- Ridge beats the baseline by 0.081 (95% CI 0.054 to 0.110). **Ridge and LightGBM are a statistical tie** (0.009, CI -0.012 to 0.029). Ridge is stored for the lower error, narrower range and simplicity.
+- The first LightGBM grid stopped at 250 trees and scored 0.423; it always chose the largest setting. The grid was widened to 2,000 trees after that was seen. Ridge was unaffected by a wider grid.
+- **The gain comes mostly from club results and European stage.** Added alone to the baseline they bring the RMSE to 0.394. Goalkeeper metrics alone give 0.412, but on top of everything else only 0.009, and that interval includes zero (-0.002 to 0.019). Injuries and last season's minutes add nothing beyond the other features.
+- Prices of regular keepers rise until about age 31 (30.9, CI 30.1 to 31.7), later than the expected 27-30. This is where the yearly price change reaches zero. Keepers who lost their place are not in the sample, so the true peak may be earlier.
+- Breakthroughs are missed: Joan García had a prior price of EUR 0.8m, a model value of 5.4m and a price of 25m.
+
+**Team possession.** Touch share: own touches / both teams' touches, summed over matches up to 30 June. All 780 team-seasons are covered. The files have no `Poss` column; against FBref's published figure (684 team-seasons, 2017-18 to 2023-24) r = 0.9985, mean difference 0.95 points, maximum 3.6.
+- **2024-25 stops on 2-3 February 2025** (58-63% of matches, `partial_season = 1`). The error cannot be measured for that season itself. Earlier seasons cut on 3 February differ from the full season by 0.91 points on average, 2.3 at the 95th percentile and 6.2 at most.
+- 60 repeated team rows were removed (matches listed under two URLs and the 2022-23 Spezia - Verona play-off).
+
+**Outfield profile.** `PAdj per 90 = actions / sum over clubs of (minutes / 90 x opp_poss_pct / 50)`: the rate if opponents had the ball half the time. Priors and percentiles stay inside season and position (percentiles also inside the league), so the fall in recoveries from 5.2 to 4.0 per 90 does not affect them.
+- **The adjustment is too strong for some actions.** Spearman with opponent possession, within season and position, before and after: clearances 0.33 to 0.08 and defensive-third tackles 0.17 to -0.05 (improved), but attacking-third tackles -0.13 to -0.27 and recoveries -0.03 to -0.44 (worse). Recoveries hardly depend on possession.
+- Players at dominant clubs (opponents under 42%) therefore gain 7 to 15 fit points in the active roles and lose 9 as outlets. Their label is the same as without adjustment in 89% of cases, 94% overall. Compare raw `*_p90` columns before calling such a player a presser.
+- Roles: FB pressing / holding, DM_CM pressing / screening / dropping, AM_W and CF tracking / outlet. Same label next season: 69%. Centre-backs have metrics but no role; 1,035 rows have no resolved position. Filter on `reliable_sample = 1` (900+ minutes).
+- "Pressing" means tackles, recoveries and touches high up the pitch. There is no pressure or tracking data.
