@@ -43,12 +43,12 @@ Rebuild with `python -m src.build_warehouse` (~25 s), verify with `python -m src
 - `sca_p90` uses min/90; FBref's own SCA90 skips matches without event data, so 99 of 11,268 one-club regular seasons differ slightly.
 
 ## Session 2 — Empirical Bayes, Tactical Roles & Positional Conversion
-Rebuild with `python -m src.roles_and_conversion`, verify with `python -m src.check_roles` (44/44 gates). The parquet copies and the GMM cache stay in `data/processed/` (git-ignored). Every number below is in `outputs/reports/roles_audit.json` unless marked *exploratory*. `build_warehouse` replaces the whole database, so **rerun this step after any Session 1 rebuild**.
+Rebuild with `python -m src.roles_and_conversion`, verify with `python -m src.check_roles` (52/52 gates). The parquet copies and the GMM cache stay in `data/processed/` (git-ignored). Every number below is in `outputs/reports/roles_audit.json` unless marked *exploratory*. `build_warehouse` replaces the whole database, so **rerun this step after any Session 1 rebuild**.
 
 **Leakage design**
 - EB priors and team-context slopes applied to season `t` are learned from seasons `<= t`. The gate deletes every season after 2022-23 and gets identical features. A SQLite read log confirms that no valuation or snapshot-position column is read.
 - **Exception:** the PCA/GMM role geometry is fitted on all seasons, as specified. For backtests use `role_name_fit_2017_2021`, which is fitted on 2017-21 only.
-- Stored conversion probabilities are out-of-fold by player *and* trained only on seasons `<= t`. Cost of the time restriction: log-loss 0.281 vs 0.273.
+- Stored conversion probabilities are out-of-fold by player *and* trained only on seasons `<= t`. Cost of the time restriction: log-loss 0.278 vs 0.270.
 
 **Empirical Bayes**
 - Prior strength `k` is learned (in 90s): touches 0.3-0.4, SCA 1.9-2.8, tackles+interceptions 2.6-4.5, shots 3-6, blocks 8-16. EB beats raw rates at predicting next season in 30/30 metric x minutes buckets.
@@ -73,10 +73,10 @@ Rebuild with `python -m src.roles_and_conversion`, verify with `python -m src.ch
 - Twins come from the same season, so a 2022-23 query never sees later seasons. `TwinIndex.find(player, season, pool=...)` covers other pools. Rodri has too few 2024-25 minutes, so Pedri is the spot check.
 
 **Positional conversion**
-- Regularized logistic regression narrowly beats LightGBM (log-loss 0.273 vs 0.283; macro-F1 0.898 vs 0.895). Stored version: log-loss 0.281, macro-F1 0.896, calibration error 0.005.
-- **Position-group EB priors leak the label.** A centre-back with three shots gets exactly the defender prior for SoT%. Using them "improves" log-loss from 0.273 to 0.209. The conversion model therefore uses its own pooled priors.
+- Regularized logistic regression narrowly beats LightGBM (log-loss 0.270 vs 0.282; macro-F1 0.899 vs 0.896). Stored version: log-loss 0.278, macro-F1 0.897, calibration error 0.006. Features are centred on the league-season mean since the calibration pass below.
+- **Position-group EB priors leak the label.** A centre-back with three shots gets exactly the defender prior for SoT%. Using them "improves" log-loss from 0.270 to 0.208. The conversion model therefore uses its own pooled priors.
 - `PrgP` and `PrgC` exclude the defensive 40% of the pitch by definition, so these two requested features carry a trace of zone information.
-- **Transfermarkt has no wing-back label.** It files wing-backs as Left/Right Midfield. Decision: when FBref lists such a player as a defender first that season, he is `FB`, and so are his wide-midfield starts that season. This relabels 821 player-seasons, 532 of the 765 wide-midfield regulars. Compared with the literal mapping, log-loss improves from 0.335 to 0.281 and FB F1 from 0.835 to 0.913.
+- **Transfermarkt has no wing-back label.** It files wing-backs as Left/Right Midfield. Decision: when FBref lists such a player as a defender first that season, he is `FB`, and so are his wide-midfield starts that season. This relabels 821 player-seasons, 532 of the 765 wide-midfield regulars. Compared with the literal mapping, log-loss improves from 0.334 to 0.278 and FB F1 from 0.829 to 0.916.
 - Limits of that rule: it needs an FBref season, so wing-back starts outside the Big 5 still count as `AM_W`. Wide midfielders FBref does not list as defenders first (Philipp Treu, 2024-25) stay `AM_W`; if the model says FB they get `wingback_label_artifact`, not `untapped_candidate` (43 regulars, down from 353).
 - Statuses added to the two specified: `limited_exposure` (1-2 starts), `wingback_label_artifact`, `history_unknown`, `macro_pos_unresolved`, `not_flagged`. Line-up history starts in 2016-17, so "0 starts" means none since then.
 - Fallback without line-ups is used only where an FBref label is at least 80% pure (`MF`, `MF,FW`). 1,035 player-seasons stay unresolved, one of them a regular.
@@ -85,31 +85,31 @@ Rebuild with `python -m src.roles_and_conversion`, verify with `python -m src.ch
 
 | Cohort | n | Median P, switchers / stayers | AUROC (95% CI) | Best alternative right | Naive guess | P >= 0.25 |
 |---|---|---|---|---|---|---|
-| All genuine switches | 583 | 0.191 / 0.007 | 0.83 (0.82-0.85) | 80% | 63% | 46% |
-| Under 20% of starts there in `t` | 262 | 0.067 / 0.006 | 0.75 (0.72-0.78) | 69% | 53% | 28% |
-| First time (< 3 career starts there) | 81 | 0.027 / 0.004 | 0.69 (0.62-0.75) | 59% | 63% | 25% |
+| All genuine switches | 583 | 0.195 / 0.008 | 0.83 (0.82-0.85) | 81% | 63% | 46% |
+| Under 20% of starts there in `t` | 262 | 0.071 / 0.006 | 0.75 (0.72-0.78) | 69% | 53% | 27% |
+| First time (< 3 career starts there) | 81 | 0.020 / 0.004 | 0.69 (0.63-0.75) | 57% | 63% | 22% |
 
-- **Why first-time AUROC falls from 0.73 (literal mapping) to 0.69 (0.685).** Not because an artifact had inflated the 0.73: back-three/back-four relabels were already excluded from that test. The set of switches changed.
-  - On the 56 switches both versions contain, the new labels are slightly *better*: 0.713 -> 0.730.
-  - 25 switches become visible that the literal mapping hid inside `AM_W`. 19 are `AM_W -> FB`, typically a winger turned wing-back (Kostić, Ritchie, Dønnum). They score only 0.586.
-  - 5 switches that existed only under the literal mapping, which scored 0.892, disappear.
+- **Why first-time AUROC falls from 0.73 (literal mapping) to 0.69 (0.692).** Not because an artifact had inflated the 0.73: back-three/back-four relabels were already excluded from that test. The set of switches changed.
+  - On the 56 switches both versions contain, the new labels are slightly *better*: 0.713 -> 0.731.
+  - 25 switches become visible that the literal mapping hid inside `AM_W`. 19 are `AM_W -> FB`, typically a winger turned wing-back (Kostić, Ritchie, Dønnum). They score only 0.604.
+  - 5 switches that existed only under the literal mapping, which scored 0.883, disappear.
   - So 0.69 is the more honest number: the old labels left out some of the hardest conversions. The cohorts are small and the confidence intervals overlap.
-- For first-time moves the ranking signal is real but weak, and naming the destination (59%) is *worse* than always guessing the most common one (63%). Part of the headline AUROC is players who were already part-time in the new position.
-- **"Untapped" is a shortlist, not a forecast.** 18 of 255 flags (7.1%) had 3+ starts there next season, vs 1.7% for unflagged players (4.1x lift).
+- For first-time moves the ranking signal is real but weak, and naming the destination (57%) is *worse* than always guessing the most common one (63%). Part of the headline AUROC is players who were already part-time in the new position.
+- **"Untapped" is a shortlist, not a forecast.** 16 of 245 flags (6.5%) had 3+ starts there next season, vs 1.8% for unflagged players (3.7x lift).
 - Named cases, last regular season at the origin position (4 hits, 2 partial, 4 misses, 2 untestable):
-  - **Hits:** Saka FB->AM_W 0.49, Valverde DM_CM->FB 0.49, Llorente AM_W->FB 0.42 and DM_CM->AM_W 0.42. Only Valverde had fewer than 3 earlier starts in the new position.
-  - **Partial** (no flag, but the right alternative and above 80% of stayers): Joelinton CF->AM_W 0.21, Koundé 0.03.
-  - **Misses:** Joelinton CF->DM_CM 0.001, Gvardiol under 0.001, Camavinga 0.02, Valverde DM_CM->AM_W 0.02.
+  - **Hits:** Saka FB->AM_W 0.55, Valverde DM_CM->FB 0.48, Llorente AM_W->FB 0.38 and DM_CM->AM_W 0.38. Only Valverde had fewer than 3 earlier starts in the new position.
+  - **Partial** (no flag, but the right alternative and above 80% of stayers): Joelinton CF->AM_W 0.19, Koundé 0.04.
+  - **Misses:** Joelinton CF->DM_CM 0.002, Gvardiol under 0.001, Camavinga 0.03, Valverde DM_CM->AM_W 0.03.
   - **Untestable:** Davies (80 minutes before the switch) and Zinchenko (already a left-back in his first season here).
-- Moves into full-back are the weakest common ones: AM_W->FB AUROC 0.77 (median P 0.04, n=45), CB->FB 0.79 (0.08, n=49). A player's numbers show the job he is given, not what he could do elsewhere.
+- Moves into full-back are the weakest common ones: AM_W->FB AUROC 0.78 (median P 0.05, n=45), CB->FB 0.78 (0.08, n=49). A player's numbers show the job he is given, not what he could do elsewhere.
 
 ## Session 3 — Intrinsic Valuation, Age Curves & Moneyball Signals
-Rebuild with `python -m src.valuation_and_age_curves` (~2 min; ~20 s when identical fits are cached in `data/processed/`), verify with `python -m src.check_valuation` (35/35 gates, including the Session 1 and 2 gates). Run it after any Session 1 or 2 rebuild. Numbers are in `outputs/reports/valuation_audit.json` unless marked *exploratory*.
+Rebuild with `python -m src.valuation_and_age_curves` (~2 min; ~20 s when identical fits are cached in `data/processed/`), verify with `python -m src.check_valuation` (39/39 gates, including the Session 1 and 2 gates). Run it after any Session 1 or 2 rebuild. Figures below are for the model with league-relative features (see the calibration pass). Numbers are in `outputs/reports/valuation_audit.json` unless marked *exploratory*.
 
 **Leakage design**
 - Training data comes through a SQLite connection that refuses `target_mv_*`, `snapshot_*`, `tm_transfers`, contract fields and `tm_players.position`. The only raw file read is `games.csv` (results up to 30 June, for league tables and UEFA stage).
 - The gate reruns the 2022-23 chain with later seasons deleted and the 2022-23 prices replaced by noise. Fair values do not change.
-- **Session 2 role probabilities are not causal** (geometry fitted on all seasons). PCA and GMM are refitted inside each training window here. Cost: none (RMSE 0.435 both ways).
+- **Session 2 role probabilities are not causal** (geometry fitted on all seasons). PCA and GMM are refitted inside each training window here. Cost: none (RMSE 0.436 both ways).
 - Player workload stays NULL where appearance data is missing, with a `workload_missing` flag. Club-level UEFA stage covers those rows.
 - `big5_seasons_to_date` is capped at 3 because history starts in 2016-17.
 - 2017-2019 rows are cross-fitted by player inside 2017-2019 and flagged `crossfit_diagnostic_2017_2019`. They are not forward predictions.
@@ -119,22 +119,22 @@ Rebuild with `python -m src.valuation_and_age_curves` (~2 min; ~20 s when identi
 | Model | RMSE | MAE | R² | Spearman | MdAPE |
 |---|---|---|---|---|---|
 | Baseline (age, position, league, minutes) | 0.883 | 0.721 | 0.448 | 0.650 | 59% |
-| Full Ridge | 0.454 | 0.358 | 0.854 | 0.927 | 29% |
-| LightGBM L2 | 0.435 | 0.343 | 0.866 | 0.928 | 28% |
-| LightGBM P50 | 0.441 | 0.347 | 0.862 | 0.926 | 29% |
-| **P50 + drift correction (stored)** | **0.434** | **0.340** | **0.867** | **0.928** | **28%** |
-| Market-anchored P50 (diagnostic) | 0.325 | 0.248 | 0.925 | 0.961 | 19% |
+| Full Ridge | 0.453 | 0.357 | 0.855 | 0.928 | 29% |
+| LightGBM L2 | 0.436 | 0.344 | 0.866 | 0.928 | 28% |
+| LightGBM P50 | 0.442 | 0.347 | 0.862 | 0.926 | 29% |
+| **P50 + drift correction (stored)** | **0.433** | **0.340** | **0.867** | **0.929** | **27%** |
+| Market-anchored P50 (diagnostic) | 0.325 | 0.247 | 0.925 | 0.961 | 19% |
 
 - LightGBM is only about 4% better than the Full Ridge. The gain over the baseline comes from the features, not the algorithm.
 - **Price inertia:** adding last year's price removes 46% of the remaining squared error. Last year's price alone reaches R² 0.62.
-- **Market level.** Without a season term, fair values are 8% too low on average. The model uses a constant-quality price index, extrapolated from past seasons. Using the last known level instead is equally accurate (0.436).
-- **COVID.** Dropping 2019-20 makes results worse (0.441 vs 0.435); down-weighting or flagging it changes nothing. It stays in.
-- **Training threshold.** `>= 450` and `>= 900` minutes tie at 0.435; all minutes gives 0.443. `>= 900` is used. Players under 900 minutes have their own model (RMSE about 0.72) and are not rated.
+- **Market level.** Without a season term, fair values are 8% too low on average. The model uses a constant-quality price index, extrapolated from past seasons. Using the last known level instead is equally accurate (0.437).
+- **COVID.** Dropping 2019-20 makes results worse (0.441 vs 0.436); down-weighting or flagging it changes nothing. It stays in.
+- **Training threshold.** `>= 450` and `>= 900` minutes tie (0.435 and 0.436); all minutes gives 0.443. `>= 900` is used. Players under 900 minutes have their own model (RMSE about 0.72) and are not rated.
 - **Drift correction.** Uncorrected forward values were about 15% too high for ages 29-32 in every season, and too low for teenagers and the Premier League. Deleting each player's own past rows left the bias unchanged, so it is not memorised price history. Recency weights did not fix it either (these three checks are *exploratory*). The correction learns from the errors of earlier folds only.
 - The correction, market level and thresholds were chosen by looking at these same folds, so the accuracy figures are slightly optimistic.
-- **Duan smearing** gives a mean of EUR 15.9m against an actual 15.3m (14.7m without smearing). `fair_value_mid_eur` is a median, `fair_value_mean_eur` a mean; signals use the median.
+- **Duan smearing** gives a mean of EUR 16.0m against an actual 15.3m (14.7m without smearing). `fair_value_mid_eur` is a median, `fair_value_mean_eur` a mean; signals use the median.
 
-**Intervals.** Raw P20-P80 quantiles cover 52% instead of 60%. Offsets from earlier folds raise that to 65% (58-69% by season; 2022-23 is lowest, with 27% of prices above P80). Coverage by *actual* price is lopsided by construction: 34% of players above EUR 40m are priced over P80. By *predicted* price it is 60-74%.
+**Intervals.** Raw P20-P80 quantiles cover 52% instead of 60%. Offsets from earlier folds raise that to 65% (59-68% by season; 2022-23 is lowest, with 26% of prices above P80). Coverage by *actual* price is lopsided by construction: 34% of players above EUR 40m are priced over P80. By *predicted* price it is 60-75%.
 
 **Age curves** (7,029 value and 6,270 performance transitions, 95% bootstrap)
 
@@ -156,13 +156,75 @@ Rebuild with `python -m src.valuation_and_age_curves` (~2 min; ~20 s when identi
 - Requiring 900 minutes in both seasons still hides players who lost their place. Counting anyone with Big 5 minutes the next season moves the value peak to 25.9, so `expected_val_retention_*` is somewhat optimistic.
 
 **Signals**
-- `confidence_score` = 40% EB reliability (touch and pass weights excluded), 40% interval tightness, 20% data completeness. It is cut below 900 minutes and for prices older than 180 days. Median error falls from 0.42 in the lowest band to 0.25 in the highest.
+- `confidence_score` = 40% EB reliability (touch and pass weights excluded), 40% interval tightness, 20% data completeness. It is cut below 900 minutes and for prices older than 180 days. Median error falls from 0.43 in the lowest band to 0.25 in the highest.
 - SHAP values are LightGBM's built-in exact TreeSHAP (`pred_contrib`), the routine `shap.TreeExplainer` calls for LightGBM; the `shap` package is not installed.
 - `gca` has no Empirical Bayes version in Session 2, so shot-creating actions stand in for it.
 
 **Limits for later sessions**
-- **Fair value means "at this club".** Club and league are the main driver for 43% of `Strong Value` players (this and the next figure are *exploratory*). Gündoğan, Lucas Vázquez and Javi Galán look cheap because the model credits them with an elite club, and a buyer would not acquire that premium. Average bias by club tier is close to zero, so this affects interpretation rather than calibration.
+- **Fair value means "at this club".** Club and league are the main driver for 42% of `Strong Value` players (this and the next figure are *exploratory*). Gündoğan, Lucas Vázquez and Javi Galán look cheap because the model credits them with an elite club, and a buyer would not acquire that premium. Average bias by club tier is close to zero, so this affects interpretation rather than calibration.
 - 67% of `Strong Value` players from 2020-21 on are at ages where value is expected to fall. Session 4 should compare them with controls of the same age and price.
 - Winter movers mix two clubs: Khusanov is scored mostly on Lens but priced as a Manchester City player.
 - `Sell-High` flags also catch what the data cannot see: agreed transfers (Zubimendi), reputation, leadership (Van Dijk), contracts and injuries.
 - **Session 4 must use the `as_of_*` curves** and the stored `expected_val_retention_*` columns. The `2017-2024` and `2022-2024` curves contain prices up to June 2025, which are backtest outcomes. The stability check has already shown their average shape. For 2017-18 no earlier transition exists, so its retention is not causal.
+
+## League-Season Calibration (between Sessions 3 and 4)
+Run order after any rebuild: `roles_and_conversion`, `valuation_and_age_curves`, then `python -m src.league_calibration` (~1 min with cached fits, several minutes without), then the checks. Numbers: `outputs/reports/league_calibration_audit.json`.
+
+**What was added**
+- `league_season_baselines`: minute-weighted mean and SD of 52 EB metrics per season, league and position (240 rows; smallest cell 30 players).
+- `player_season_features_eb`: `*_vs_lg` (metric minus own league-season mean) for all 52 metrics and `*_lg_pos_pct` (percentile among the league's regulars in that position) for 32. 449 player-seasons split between two leagues use minute-weighted baselines. Existing columns are unchanged.
+- **Additive, not multiplicative.** Both remove the league effect. Scaling by season mean / league mean leaves the season drift in place (take-on success: 25% of variance before and after); subtraction removes both. For rates the spread does grow with the mean, which favours scaling, but a signed difference in per-90 units is easier to read and is never presented as a rate, so negative values are not negative counts.
+- Changing or deleting later seasons leaves earlier baselines bit-identical. **Exception to the 30 June rule:** FBref gives season totals only, so 2019-20 baselines include the matches played after 30 June 2020.
+
+**How much do league and season matter?** Share of variance (eta squared), 11,963 regulars
+- League: at most 2.7% (fouls), then switches 2.2%, carries 2.1%, blocks 2.1%. Within the same position the largest are middle-third touch share 4.2%, blocks 3.4% and fouls 3.2%.
+- Season matters more for a few metrics: take-on success 25%, recoveries 6%, switches 3.6%, tackle success 3.5%.
+- 2017-18 Bundesliga recoveries average 4.5 per 90 against 5.3-5.5 elsewhere; by 2024-25 the gap is gone. This looks like a coding change rather than football.
+
+**What happens to players who change league?** 636 switches with 900+ minutes in both seasons. The adjusted figures use the 448 without a season split between leagues, against 6,220 pairs who stayed, controlling for own level, position, age, season and changing club.
+
+| Joining (n) | npxG | xAG | SCA | Prog. passes | Prog. carries | Tkl+Int | Pass % |
+|---|---|---|---|---|---|---|---|
+| Premier League (147) | -10%* | -11%* | -8%* | -12%* | -9%* | +6%* | -1.7 pp* |
+| La Liga (76) | +9% | -6% | -4% | -9%* | +6% | -9%* | +0.5 pp |
+| Serie A (98) | -5% | 0% | +15%* | +3% | +7% | 0% | +1.4 pp* |
+| Bundesliga (53) | +14% | +21%* | +10%* | +10% | +5% | -2% | -1.8 pp* |
+| Ligue 1 (74) | +11% | +11%* | +1% | +20%* | +6% | +2% | +2.6 pp* |
+
+\* false discovery rate below 5%.
+- The Premier League is the only league where all five attacking and progression metrics fall.
+- Single routes are small: 4 of 20 have 30 or more adjusted cases, La Liga -> Bundesliga has 4. Largest route: Ligue 1 -> Premier League, n=47, progressive passes -19%, npxG -20%.
+- League explains 4-19% of the variation between movers. These are averages, not forecasts for one player. Only 74% of league movers were regulars the next season (72% for club moves inside a league), so failed moves are missing.
+- **A league average is not a league difficulty.** Movers absorb the gap between two league averages for SCA (slope 1.0) and progressive passes (1.5), but not reliably for npxG (0.2), xAG (0.1) or progressive carries (0.1). There the averages also reflect who plays in the league, so centring can remove talent.
+- Stored in `league_transfer_translation`. It is fitted on all years, so it is context only and must not become a feature. It was not tested in the valuation model.
+
+**Session 2: season-centred (before) vs league-season centred (after)**
+
+| | Before | After | Kept |
+|---|---|---|---|
+| Role seed ARI, mean / min of 8 seeds | 0.925 / 0.845 | 0.768 / 0.592 | before |
+| Role ARI on unseen 2022-24 | 0.83 | 0.63 | before |
+| League chi2 over roles (36 df) | 182 | 160 | |
+| League chi2 per df inside positions | 3.98 | 4.09 | |
+| Own next season in top 10, all / league movers | 60.7% / 37.9% | 60.0% / 39.6% | before |
+| Conversion log-loss | 0.2806 | 0.2780 | after |
+| Conversion macro-F1 / FB F1 | 0.896 / 0.913 | 0.897 / 0.916 | after |
+| Switch AUROC, all / first-time | 0.832 / 0.685 | 0.833 / 0.692 | after |
+
+- **Roles and twins stay season-centred.** League skew was weak to begin with (Cramer's V 0.06) and hardly fell, while the roles became much less reproducible: no full-covariance model passed the seed gate. Removing only the league difference at a fixed position mix did not help (mean ARI 0.78).
+- The gain for league movers in the twin test is within noise (+1.7 points, 95% CI -0.6 to +4.2). The loss over all players is small but real (-0.7, CI -1.3 to -0.1). Twins now carry `same_league_flag` and `league_context_note`, and `TwinIndex.find(..., league="same")` searches one league.
+- **Conversion uses league-season centring.** The log-loss gain is 1% (difference CI -0.0050 to -0.0004); AUROC changes are within noise. Not everything improved: position shares within a league are slightly less well calibrated (largest gap 3.1 vs 2.2 points), the "untapped" lift fell from 4.1x to 3.7x, and first-time destinations are named correctly 57% instead of 59% of the time.
+
+**Session 3: three variants in the same forward folds.** A = before; B = metrics centred by league-season; C = A plus 10 `_vs_lg` and 10 `_lg_pos_pct` features
+
+| | A | B | C (stored) | Control |
+|---|---|---|---|---|
+| RMSE | 0.4337 | 0.4331 | 0.4332 | 0.4331 |
+| RMSE, mean of 6 refits | 0.4347 | 0.4339 | 0.4326 | 0.4318 |
+| Largest league bias, mean of 6 refits | 0.067 | 0.065 | 0.062 | 0.064 |
+| Mean absolute league bias, mean of 6 refits | 0.029 | 0.031 | 0.028 | 0.030 |
+
+- The player bootstrap cannot separate the variants (every RMSE difference CI includes 0). Across refits with other seeds C beat A in all 36 pairings on RMSE and on the largest bias, so it was adopted. The gain is about 0.5%.
+- **The accuracy gain is not a league effect.** The control adds the same percentiles computed over all five leagues together and does at least as well. League information only makes the per-league bias slightly smaller.
+- The Premier League is still undervalued by 6% and La Liga overvalued by 5%. `Sell-High` therefore remains more common in the Premier League (28% vs 15-19% elsewhere): compare within a league, or control for it in Session 4.
+- 14% of regulars changed tier against the previous version (gap correlation 0.99).

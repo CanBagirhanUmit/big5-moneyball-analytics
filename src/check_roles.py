@@ -113,7 +113,7 @@ def check_eb(g: Gates, audit: dict, df: pd.DataFrame, feats: pd.DataFrame, store
     rmse = pd.DataFrame(audit["eb_next_season_rmse"])
     wins = int((rmse["rmse_eb"] < rmse["rmse_raw"]).sum())
     g.add("EB predicts next season better than raw rates", wins == len(rmse), f"{wins}/{len(rmse)} buckets", "all")
-    same = stored.rename(columns=lambda c: c.removesuffix("_p90"))[feats.columns]
+    same = stored.rename(columns={f"{p}_{m}_p90": f"{p}_{m}" for p in ("eb", "adj") for m in rc.COUNT_METRICS})[feats.columns]
     g.add("stored features reproduce from source", np.allclose(same, feats, atol=1e-9),
           f"max diff {np.abs(same.to_numpy() - feats.to_numpy()).max():.1e}", "identical")
     eff = pd.DataFrame(audit["team_adjustment"]["effect"])
@@ -144,6 +144,64 @@ def check_leakage(g: Gates, reads, df, feats, master, stints, audit) -> None:
     zone = [c for c in audit["conversion"]["features"] if any(t in c for t in rc.ZONE_TOKENS)]
     g.add("pitch-zone columns in conversion features", not zone and audit["conversion"]["features"] == rc.CONV_FEATURES,
           zone or f"0 of {len(rc.CONV_FEATURES)}", "0")
+
+
+BASE_KEY = ["season_start", "primary_league", "macro_pos_or_all"]
+
+
+def check_league_layer(g: Gates, con, df, feats, master, stints, stored: pd.DataFrame, base: pd.DataFrame) -> None:
+    cols = rc.tracked_metrics(stored)
+    want = df["season_start"].nunique() * len(rc.LEAGUES) * (1 + len(rc.MACRO))
+    stats_ = [f"{c}{x}" for c in cols for x in ("_mean", "_sd")]
+    g.add("league_season_baselines: every season x league x position, every metric",
+          len(base) == want and not base.duplicated(BASE_KEY).any() and set(stats_) <= set(base) and bad_numbers(base) == 0
+          and base[[c for c in stats_ if c.endswith("_sd")]].gt(0).all().all() and base["n_players"].ge(20).all(),
+          f"{len(base)} rows, {len(cols)} metrics, smallest cell {base['n_players'].min()} players", f"{want} rows, 0 gaps, SD > 0")
+    vs, pct = [f"{c}_vs_lg" for c in cols], [f"{c}_lg_pos_pct" for c in rc.PCT_METRICS]
+    bad = bad_numbers(stored[vs + pct])
+    g.add("NaN/inf in league-relative columns", bad == 0 and stored[pct].to_numpy().min() >= 0
+          and stored[pct].to_numpy().max() <= 100 + 1e-9, f"{bad} in {len(vs)} _vs_lg + {len(pct)} _lg_pos_pct", "0, percentiles 0-100")
+
+    table = rc.feature_table(df, feats)
+    now = rc.league_season_baselines(table, df)
+    err = max(np.abs(now[stats_].to_numpy() - base[stats_].to_numpy()).max(), np.abs(table[vs + pct].to_numpy() - stored[vs + pct].to_numpy()).max())
+    g.add("league baselines and relative columns reproduce from source", err < 1e-9, f"max diff {err:.1e}", "identical")
+
+    # Two altered futures: later seasons deleted, and later seasons kept but with every statistic multiplied by 3.
+    cut = CAUSAL_SEASON
+    fake = master.copy()
+    fake[rc.STAT_COLS] = fake[rc.STAT_COLS].astype(float)
+    late = fake["season_start"] > cut
+    fake.loc[late, [*rc.STAT_COLS, "npg", "aerial_duels", "touches_zone", "pass_len", "prg_actions"]] *= 3
+    worlds = {"deleted": (master[~late].reset_index(drop=True), stints[stints["season_start"] <= cut]), "scrambled": (fake, stints)}
+    past, was = base[base["season_start"] <= cut], stored[stored["season_start"] <= cut]
+    for name, (m, s) in worlds.items():
+        d2, f2 = rc.build_features(m, s)
+        d2 = rc.add_macro_positions(d2, con)
+        t2 = rc.feature_table(d2, f2)
+        b2 = rc.league_season_baselines(t2, d2)
+        b2, t2 = b2[b2["season_start"] <= cut], t2[t2["season_start"] <= cut]
+        e1 = np.abs(b2[stats_].to_numpy() - past[stats_].to_numpy()).max()
+        e2 = np.abs(t2[vs + pct].to_numpy() - was[vs + pct].to_numpy()).max()
+        g.add(f"league baselines and relative columns to {cut} when later seasons are {name}", e1 < 1e-12 and e2 < 1e-9,
+              f"baselines {e1:.1e}, columns {e2:.1e}", "0 (machine precision)")
+
+    # Recomputed from the stint table alone, not with the pipeline's own helper.
+    st = pd.read_sql("SELECT fbref_player_uid, season_start, league, SUM(MAX(playing_time_min, 1)) AS m FROM fbref_stints"
+                     " GROUP BY 1, 2, 3", con)
+    st = st[st.groupby(rc.KEY)["league"].transform("size").gt(1)]
+    look = base[base["macro_pos_or_all"].eq(rc.ALL_POSITIONS)].set_index(BASE_KEY[:2])[[f"{c}_mean" for c in cols]]
+    w = st["m"] / st.groupby(rc.KEY)["m"].transform("sum")
+    B = look.reindex(pd.MultiIndex.from_frame(st[["season_start", "league"]])).to_numpy() * w.to_numpy()[:, None]
+    blend = pd.DataFrame(B, columns=cols).assign(**{k: st[k].to_numpy() for k in rc.KEY}).groupby(rc.KEY).sum()
+    q = stored.set_index(rc.KEY).loc[blend.index]
+    used = q[cols].to_numpy() - q[vs].to_numpy()
+    home = look.reindex(pd.MultiIndex.from_arrays([q.index.get_level_values(1), q["primary_league"]])).to_numpy()
+    e = np.abs(used - blend[cols].to_numpy()).max()
+    moved = (np.abs(home - used).max(axis=1) > 1e-6).mean()
+    flag = stored["multi_league_season"].sum() == len(q) and q["multi_league_season"].eq(1).all()
+    g.add("players in two leagues get minute-weighted baselines, not their primary league's", e < 1e-9 and moved == 1 and flag,
+          f"{len(q)} player-seasons, max diff {e:.1e}", "all blended")
 
 
 def check_roles(g: Gates, audit: dict, df: pd.DataFrame, feats: pd.DataFrame, roles: pd.DataFrame) -> None:
@@ -196,6 +254,26 @@ def check_twins(g: Gates, twins: pd.DataFrame, roles: pd.DataFrame) -> None:
     g.add("similarity in 0-100 and falling with rank", twins["similarity_score"].between(0, 100).all()
           and s.diff().dropna().le(1e-9).all(), f"{twins['similarity_score'].min():.0f}-{twins['similarity_score'].max():.0f}",
           "0-100, monotone")
+    lg = roles.set_index(rc.KEY)["primary_league"]
+    a = lg.reindex(pd.MultiIndex.from_frame(twins[rc.KEY])).to_numpy()
+    b = lg.reindex(pd.MultiIndex.from_frame(twins[["twin_uid", "twin_season_start"]])).to_numpy()
+    note = twins["league_context_note"].fillna("")
+    ok = (twins["same_league_flag"].eq(1).to_numpy() == (a == b)).all() and (
+        note.str.startswith("Same league") == twins["same_league_flag"].eq(1)).all() and note.str.len().gt(0).all()
+    g.add("same_league_flag and league_context_note agree with both players' leagues", ok,
+          f"{twins['same_league_flag'].mean():.0%} same-league", "all rows")
+
+
+def check_same_league_lookup(g: Gates, df, feats, roles) -> None:
+    X = rc.style_matrix(df, feats)
+    Z = rc.fit_space(X[df["min"].ge(rc.REGULAR_MIN)].to_numpy())[0].transform(X.to_numpy())
+    idx, ok = rc.TwinIndex(df, Z, roles), True
+    for m in rc.MARQUEE:
+        t = idx.find(m, 2024, league="same")
+        ok &= len(t) == 10 and t["same_league_flag"].eq(1).all() and t["twin_uid"].is_unique
+        o = idx.find(m, 2024, league="other")
+        ok &= len(o) == 10 and o["same_league_flag"].eq(0).all()
+    g.add("same-league and other-league twin lookups return only such twins", ok, f"{len(rc.MARQUEE)} players x 10", "clean")
 
 
 def check_conversion(g: Gates, audit: dict, conv: pd.DataFrame) -> None:
@@ -300,14 +378,17 @@ def main() -> int:
     audit = json.loads(rc.AUDIT_JSON.read_text(encoding="utf-8"))
     t = {n: pd.read_sql(f"SELECT * FROM {n}", con) for n in TABLES}
     n_master = con.execute("SELECT COUNT(*) FROM player_season_master").fetchone()[0]
+    base = pd.read_sql("SELECT * FROM league_season_baselines", con)
     df, feats, master, stints, reads = rebuild_with_read_log(con)
-    con.close()
     g = Gates()
+    check_league_layer(g, con, df, feats, master, stints, t[TABLES[0]], base)
+    con.close()
     check_integrity(g, t, n_master)
     check_eb(g, audit, df, feats, t[TABLES[0]])
     check_leakage(g, reads, df, feats, master, stints, audit)
     check_roles(g, audit, df, feats, t[TABLES[1]])
     check_twins(g, t[TABLES[2]], t[TABLES[1]])
+    check_same_league_lookup(g, df, feats, t[TABLES[1]])
     check_conversion(g, audit, t[TABLES[3]])
     summary(audit, t[TABLES[2]])
     res = pd.DataFrame(g.rows)

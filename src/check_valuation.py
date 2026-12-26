@@ -16,6 +16,7 @@ import sys
 import numpy as np
 import pandas as pd
 
+from src import league_calibration as lc
 from src import valuation_and_age_curves as va
 from src.check_roles import Gates, show
 
@@ -194,6 +195,36 @@ def check_accuracy(g: Gates, t: pd.DataFrame, base: pd.DataFrame, audit: dict) -
           c["median_abs_log_error"].round(3).tolist(), "falling")
 
 
+def check_league_calibration(g: Gates, t: pd.DataFrame, audit: dict) -> None:
+    con = va.guarded_connect()
+    inp = va.load_inputs(con)
+    con.close()
+    rel = [f for fs in va.LEAGUE_RELATIVE.values() for f in fs]
+    x = inp["eb"][rel].to_numpy(float)
+    g.add("league-relative features present and finite", set(rel) <= set(va.FEATURES) and np.isfinite(x).all(),
+          f"{len(rel)} features, {int((~np.isfinite(x)).sum())} NaN/inf", "0")
+    v = audit["session3_variants"]
+    r = t[t["is_strict_oof"].eq(1) & t["is_regular"].eq(1)]
+    y = np.log(r["mv_entry_eur"])
+    m = va.metrics(y, r["fair_value_log_p50"], r["fair_value_log_p20"], r["fair_value_log_p80"])
+    now = lc.valuation_by_league(y, r["fair_value_log_p50"], r["fair_value_log_p20"], r["fair_value_log_p80"],
+                                 r["primary_league"], r["moneyball_tier"])
+    s = v[v["adopted"]]
+    diff = max(abs(m[k] - s["overall"][k]) for k in ("rmse_log", "spearman", "mdape", "coverage"))
+    diff = max(diff, max(abs(a[k] - s["by_league"][l][k]) for l, a in now["by_league"].items() for k in a))
+    g.add("stored fair values are the adopted variant of the ablation", diff < 1e-6, f"{v['adopted'][:1]}, max diff {diff:.1e}", "< 1e-6")
+    rep = v["seed_replicates"]["mean"]
+    a, b = rep[lc.A], rep[v["adopted"]]
+    g.add("adopted variant no worse than the season-centred model (seed-averaged)",
+          b["rmse"] <= a["rmse"] + 1e-4 and b["max_abs_bias"] <= a["max_abs_bias"] + 1e-4,
+          f"RMSE {a['rmse']:.4f} -> {b['rmse']:.4f}, worst league bias {a['max_abs_bias']:.3f} -> {b['max_abs_bias']:.3f}", "not worse")
+    g.add("mean log residual within every league", now["max_abs_bias"] < 0.10,
+          ", ".join(f"{l} {x['mean_log_residual']:+.3f}" for l, x in now["by_league"].items()), "|bias| < 0.10")
+    show("Valuation variants, forward 2020-21 to 2024-25", pd.DataFrame(
+        [{"variant": n, **{k: round(v[n]["overall"][k], 4) for k in ("rmse_log", "mae_log", "r2_log", "spearman", "mdape", "coverage")},
+          **{f"bias {l}": round(d["mean_log_residual"], 3) for l, d in v[n]["by_league"].items()}} for n in lc.VARIANTS]))
+
+
 def check_curves(g: Gates, c: pd.DataFrame) -> None:
     lon = c[(c["method"] == "longitudinal") & c["window"].eq("2017-2024")]
     core = c[c["age"].between(18, 35) & c["window"].eq("2017-2024")]
@@ -235,7 +266,7 @@ def summary(audit: dict, t: pd.DataFrame, c: pd.DataFrame) -> None:
                                              audit["model_comparison_by_season"].items()}).T.round(3).reset_index())
     f = audit["fair_value_metrics"]
     full = cols + ["coverage", "below_p20", "above_p80", "mean_width"]
-    for k in ("by_season", "by_actual_value_bracket", "by_predicted_value_bracket", "by_macro_pos", "by_age"):
+    for k in ("by_season", "by_actual_value_bracket", "by_predicted_value_bracket", "by_macro_pos", "by_league", "by_age"):
         show(f"Stored fair value, {k}", tab(f[k] if k != "by_season" else f[k] | {"all": f["overall"]}, full))
     raw = f["raw_quantiles_before_calibration"]
     show("Coverage before calibration", tab(raw["by_season"] | {"all": raw["overall"]},
@@ -290,6 +321,7 @@ def main() -> int:
     base = check_causality(g, t, c, audit)
     check_integrity(g, t, c, n)
     check_accuracy(g, t, base, audit)
+    check_league_calibration(g, t, json.loads(lc.AUDIT_JSON.read_text(encoding="utf-8")))
     check_curves(g, c)
     summary(audit, t, c)
     for name, p in others.items():

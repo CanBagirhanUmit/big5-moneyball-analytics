@@ -11394,72 +11394,72 @@
   "pooled_groupkfold": {
    "logistic": {
     "n": 11962,
-    "log_loss": 0.27306504864364367,
+    "log_loss": 0.2698429576009743,
     "log_loss_base_rate": 1.5918531927776616,
-    "macro_f1": 0.8979176568371271,
-    "accuracy": 0.8992643370673801,
-    "brier": 0.14995897749481354,
-    "ece_top_label": 0.005103916498902131,
+    "macro_f1": 0.8989100267523223,
+    "accuracy": 0.900518307975255,
+    "brier": 0.1489506937357999,
+    "ece_top_label": 0.002910984762306409,
     "f1_by_class": {
-     "CB": 0.958,
-     "FB": 0.915,
-     "DM_CM": 0.897,
-     "AM_W": 0.83,
-     "CF": 0.889
+     "CB": 0.96,
+     "FB": 0.917,
+     "DM_CM": 0.901,
+     "AM_W": 0.829,
+     "CF": 0.888
     },
-    "mean_temperature": 0.9848402779262457
+    "mean_temperature": 0.9867966798819048
    },
    "lightgbm": {
     "n": 11962,
-    "log_loss": 0.2828810389903041,
+    "log_loss": 0.2816882791092506,
     "log_loss_base_rate": 1.5918531927776616,
-    "macro_f1": 0.894919810795819,
-    "accuracy": 0.8965891991305802,
-    "brier": 0.1542188747409039,
-    "ece_top_label": 0.004507789838317231,
+    "macro_f1": 0.896469152348268,
+    "accuracy": 0.8980103661595051,
+    "brier": 0.15263247918608686,
+    "ece_top_label": 0.0032281129142273865,
     "f1_by_class": {
-     "CB": 0.959,
-     "FB": 0.912,
+     "CB": 0.96,
+     "FB": 0.916,
      "DM_CM": 0.895,
      "AM_W": 0.827,
-     "CF": 0.882
+     "CF": 0.884
     },
-    "mean_temperature": 1.184694844671063
+    "mean_temperature": 1.192888560992753
    }
   },
   "stored_probabilities": {
    "scheme": "player-grouped out-of-fold AND trained only on seasons <= t",
    "n": 11962,
-   "log_loss": 0.2806449163217041,
+   "log_loss": 0.27795653560546485,
    "log_loss_base_rate": 1.5918531927776616,
-   "macro_f1": 0.8960556136870175,
-   "accuracy": 0.8974251797358301,
-   "brier": 0.1541403843426575,
-   "ece_top_label": 0.004832538176029102,
+   "macro_f1": 0.896659725133142,
+   "accuracy": 0.8980939642200301,
+   "brier": 0.15305847407470943,
+   "ece_top_label": 0.0058224144974328325,
    "f1_by_class": {
-    "CB": 0.958,
-    "FB": 0.913,
-    "DM_CM": 0.895,
-    "AM_W": 0.829,
-    "CF": 0.885
+    "CB": 0.959,
+    "FB": 0.916,
+    "DM_CM": 0.897,
+    "AM_W": 0.827,
+    "CF": 0.884
    },
-   "mean_temperature": 0.9679132223739408
+   "mean_temperature": 0.9678646461304936
   },
   "rejected_group_prior_variant": {
    "why": "position-group EB priors leak the listed position",
    "n": 11962,
-   "log_loss": 0.2086258932974476,
+   "log_loss": 0.20801607441987882,
    "log_loss_base_rate": 1.5918531927776616,
-   "macro_f1": 0.9184034064321226,
-   "accuracy": 0.920665440561779,
-   "brier": 0.11723113670971906,
-   "ece_top_label": 0.002390952807111583,
+   "macro_f1": 0.9192579905154779,
+   "accuracy": 0.9215850192275539,
+   "brier": 0.11738002797344389,
+   "ece_top_label": 0.0027602178794753733,
    "f1_by_class": {
-    "CB": 0.965,
-    "FB": 0.953,
-    "DM_CM": 0.924,
-    "AM_W": 0.854,
-    "CF": 0.896
+    "CB": 0.966,
+    "FB": 0.955,
+    "DM_CM": 0.925,
+    "AM_W": 0.855,
+    "CF": 0.895
    }
   },
   "switch_validation": {
@@ -11471,117 +11471,117 @@
     "switches": 583,
     "players": 424,
     "stayers": 6270,
-    "median_p_future_switchers": 0.19105808306748473,
-    "median_p_same_position_stayers": 0.007454779057322997,
-    "auroc_stratified": 0.8320594178276827,
+    "median_p_future_switchers": 0.19492609540713884,
+    "median_p_same_position_stayers": 0.007829752472001296,
+    "auroc_stratified": 0.8325489478237694,
     "auroc_ci95_player_bootstrap": [
-     0.8166392737834001,
-     0.8466582487357897
+     0.8169265117848442,
+     0.8472332775900838
     ],
     "p_value_permutation": 0.0004997501249375312,
-    "top2_hit_rate_switchers": 0.8078902229845626,
-    "top2_hit_rate_stayers_same_moves": 0.4780638067933167,
-    "best_alternative_correct": 0.7993138936535163,
+    "top2_hit_rate_switchers": 0.8250428816466552,
+    "top2_hit_rate_stayers_same_moves": 0.4843981212342662,
+    "best_alternative_correct": 0.8147512864493996,
     "baseline_always_most_common_destination": 0.62778730703259,
-    "share_with_p_ge_25": 0.4648370497427101,
+    "share_with_p_ge_25": 0.4614065180102916,
     "by_move": [
      {
       "move": "AM_W->DM_CM",
       "n": 91,
-      "auroc": 0.8747559061147911,
-      "median_switchers": 0.4576997671103945,
-      "median_stayers": 0.005261784193282776
+      "auroc": 0.8757131370371789,
+      "median_switchers": 0.44009084706249896,
+      "median_stayers": 0.006049425258622148
      },
      {
       "move": "AM_W->CF",
       "n": 84,
-      "auroc": 0.7941865770698523,
-      "median_switchers": 0.23358369818208455,
-      "median_stayers": 0.01867192743449403
+      "auroc": 0.7960946573751452,
+      "median_switchers": 0.24280892355439107,
+      "median_stayers": 0.01944599606638006
      },
      {
       "move": "CF->AM_W",
       "n": 81,
-      "auroc": 0.8454418896385026,
-      "median_switchers": 0.40457089016746456,
-      "median_stayers": 0.01813331095690346
+      "auroc": 0.8420915752596876,
+      "median_switchers": 0.41793911991265204,
+      "median_stayers": 0.019161085693141545
      },
      {
       "move": "DM_CM->AM_W",
       "n": 81,
-      "auroc": 0.8739344025429852,
-      "median_switchers": 0.34515921503925356,
-      "median_stayers": 0.004915555701859104
+      "auroc": 0.8724012265408018,
+      "median_switchers": 0.3493521970810679,
+      "median_stayers": 0.005037131830840008
      },
      {
       "move": "FB->CB",
       "n": 64,
-      "auroc": 0.855535064672595,
-      "median_switchers": 0.13886513847446985,
-      "median_stayers": 0.0024083569787056803
+      "auroc": 0.8522256467259499,
+      "median_switchers": 0.1457065936582702,
+      "median_stayers": 0.002395668311746361
      },
      {
       "move": "CB->FB",
       "n": 49,
-      "auroc": 0.793002915451895,
-      "median_switchers": 0.08426238415803669,
-      "median_stayers": 0.001875341780047903
+      "auroc": 0.7838059899284389,
+      "median_switchers": 0.0807740706606705,
+      "median_stayers": 0.001913641557534743
      },
      {
       "move": "AM_W->FB",
       "n": 45,
-      "auroc": 0.7691056910569106,
-      "median_switchers": 0.03871344126429639,
-      "median_stayers": 0.0008602266915045823
+      "auroc": 0.7755516840882695,
+      "median_switchers": 0.050774281386836664,
+      "median_stayers": 0.0008629144393851761
      },
      {
       "move": "DM_CM->CB",
       "n": 33,
-      "auroc": 0.8311266107104859,
-      "median_switchers": 0.04041390117541965,
-      "median_stayers": 0.0002562439213833511
+      "auroc": 0.8378255901012728,
+      "median_switchers": 0.036083447047443144,
+      "median_stayers": 0.00023819221831831473
      },
      {
       "move": "CB->DM_CM",
       "n": 26,
-      "auroc": 0.8399100899100899,
-      "median_switchers": 0.03394051994865516,
-      "median_stayers": 0.0008054440807031937
+      "auroc": 0.8498751248751248,
+      "median_switchers": 0.03298898178512702,
+      "median_stayers": 0.0006525276573563366
      },
      {
       "move": "FB->AM_W",
       "n": 17,
-      "auroc": 0.8066004089590565,
-      "median_switchers": 0.08356366835089662,
-      "median_stayers": 0.0034448267590527935
+      "auroc": 0.8024632650149793,
+      "median_switchers": 0.07250237373525982,
+      "median_stayers": 0.0034938305076805706
      },
      {
       "move": "DM_CM->FB",
       "n": 6,
-      "auroc": 0.6775032509752926,
-      "median_switchers": 0.058185804902729066,
-      "median_stayers": 0.004593751126469983
+      "auroc": 0.7002600780234071,
+      "median_switchers": 0.05091023845578864,
+      "median_stayers": 0.0037388348692840006
      },
      {
       "move": "FB->DM_CM",
       "n": 4,
-      "auroc": 0.7390864995957963,
-      "median_switchers": 0.058519154171769804,
-      "median_stayers": 0.00791202190245691
+      "auroc": 0.7841552142279709,
+      "median_switchers": 0.07309417538656289,
+      "median_stayers": 0.007036334069102786
      },
      {
       "move": "DM_CM->CF",
       "n": 1,
-      "auroc": 0.9694408322496749,
-      "median_switchers": 0.012981918181883262,
-      "median_stayers": 4.913525310025082e-06
+      "auroc": 0.9557867360208062,
+      "median_switchers": 0.006516914823086275,
+      "median_stayers": 5.075348557826791e-06
      },
      {
       "move": "FB->CF",
       "n": 1,
-      "auroc": 0.3177041228779305,
-      "median_switchers": 3.544114542063368e-07,
-      "median_stayers": 1.7716943022688413e-06
+      "auroc": 0.4106709781729992,
+      "median_switchers": 8.255479383910849e-07,
+      "median_stayers": 1.7438133959955152e-06
      }
     ]
    },
@@ -11589,117 +11589,117 @@
     "switches": 262,
     "players": 238,
     "stayers": 6270,
-    "median_p_future_switchers": 0.06670814540145639,
-    "median_p_same_position_stayers": 0.00593071458537722,
-    "auroc_stratified": 0.7539542480880471,
+    "median_p_future_switchers": 0.07058208844554785,
+    "median_p_same_position_stayers": 0.006222278734925937,
+    "auroc_stratified": 0.7546230609445357,
     "auroc_ci95_player_bootstrap": [
-     0.7233113679223517,
-     0.7830455593511965
+     0.7245903271495054,
+     0.7838387676432814
     ],
     "p_value_permutation": 0.0004997501249375312,
     "top2_hit_rate_switchers": 0.7099236641221374,
-    "top2_hit_rate_stayers_same_moves": 0.4053735752531384,
+    "top2_hit_rate_stayers_same_moves": 0.4103539318791653,
     "best_alternative_correct": 0.6946564885496184,
     "baseline_always_most_common_destination": 0.5343511450381679,
-    "share_with_p_ge_25": 0.2786259541984733,
+    "share_with_p_ge_25": 0.26717557251908397,
     "by_move": [
      {
       "move": "AM_W->DM_CM",
       "n": 44,
-      "auroc": 0.8624683243585682,
-      "median_switchers": 0.296269636658419,
-      "median_stayers": 0.005261784193282776
+      "auroc": 0.8616566360468799,
+      "median_switchers": 0.2766502764718486,
+      "median_stayers": 0.006049425258622148
      },
      {
       "move": "AM_W->FB",
       "n": 35,
-      "auroc": 0.7136884021901444,
-      "median_switchers": 0.009106388374260215,
-      "median_stayers": 0.0008602266915045823
+      "auroc": 0.7206570433051269,
+      "median_switchers": 0.006695385428830298,
+      "median_stayers": 0.0008629144393851761
      },
      {
       "move": "AM_W->CF",
       "n": 33,
-      "auroc": 0.6866223207686623,
-      "median_switchers": 0.11376142629246155,
-      "median_stayers": 0.01867192743449403
+      "auroc": 0.6873350227008763,
+      "median_switchers": 0.0939781602545925,
+      "median_stayers": 0.01944599606638006
      },
      {
       "move": "FB->CB",
       "n": 31,
-      "auroc": 0.7656922314653036,
-      "median_switchers": 0.028042356413431745,
-      "median_stayers": 0.0024083569787056803
+      "auroc": 0.7578428560252432,
+      "median_switchers": 0.019553551368280454,
+      "median_stayers": 0.002395668311746361
      },
      {
       "move": "DM_CM->AM_W",
       "n": 25,
-      "auroc": 0.8256957087126138,
-      "median_switchers": 0.13682420346922133,
-      "median_stayers": 0.004915555701859104
+      "auroc": 0.8320936280884266,
+      "median_switchers": 0.11514349226441119,
+      "median_stayers": 0.005037131830840008
      },
      {
       "move": "CB->FB",
       "n": 21,
-      "auroc": 0.616295609152752,
-      "median_switchers": 0.004092887814941856,
-      "median_stayers": 0.001875341780047903
+      "auroc": 0.5961038961038961,
+      "median_switchers": 0.003108271583644583,
+      "median_stayers": 0.001913641557534743
      },
      {
       "move": "DM_CM->CB",
       "n": 20,
-      "auroc": 0.7772431729518856,
-      "median_switchers": 0.03295328293757497,
-      "median_stayers": 0.0002562439213833511
+      "auroc": 0.7830949284785436,
+      "median_switchers": 0.027432720242707275,
+      "median_stayers": 0.00023819221831831473
      },
      {
       "move": "CF->AM_W",
       "n": 19,
-      "auroc": 0.7338420400443488,
-      "median_switchers": 0.1547222902385331,
-      "median_stayers": 0.01813331095690346
+      "auroc": 0.7282984412704624,
+      "median_switchers": 0.16811359995115746,
+      "median_stayers": 0.019161085693141545
      },
      {
       "move": "CB->DM_CM",
       "n": 13,
-      "auroc": 0.7685814185814186,
-      "median_switchers": 0.0140691490583487,
-      "median_stayers": 0.0008054440807031937
+      "auroc": 0.7852647352647353,
+      "median_switchers": 0.016633750590582915,
+      "median_stayers": 0.0006525276573563366
      },
      {
       "move": "FB->AM_W",
       "n": 13,
-      "auroc": 0.7788072881039736,
-      "median_switchers": 0.08356366835089662,
-      "median_stayers": 0.0034448267590527935
+      "auroc": 0.7760089546669984,
+      "median_switchers": 0.07084321889714877,
+      "median_stayers": 0.0034938305076805706
      },
      {
       "move": "DM_CM->FB",
       "n": 4,
-      "auroc": 0.5560793237971391,
-      "median_switchers": 0.023041188576880797,
-      "median_stayers": 0.004593751126469983
+      "auroc": 0.5835500650195059,
+      "median_switchers": 0.009730156894764527,
+      "median_stayers": 0.0037388348692840006
      },
      {
       "move": "FB->DM_CM",
       "n": 2,
-      "auroc": 0.7566693613581245,
-      "median_switchers": 0.13886356485790274,
-      "median_stayers": 0.00791202190245691
+      "auroc": 0.7914308811641068,
+      "median_switchers": 0.1275571791238597,
+      "median_stayers": 0.007036334069102786
      },
      {
       "move": "DM_CM->CF",
       "n": 1,
-      "auroc": 0.9694408322496749,
-      "median_switchers": 0.012981918181883262,
-      "median_stayers": 4.913525310025082e-06
+      "auroc": 0.9557867360208062,
+      "median_switchers": 0.006516914823086275,
+      "median_stayers": 5.075348557826791e-06
      },
      {
       "move": "FB->CF",
       "n": 1,
-      "auroc": 0.3177041228779305,
-      "median_switchers": 3.544114542063368e-07,
-      "median_stayers": 1.7716943022688413e-06
+      "auroc": 0.4106709781729992,
+      "median_switchers": 8.255479383910849e-07,
+      "median_stayers": 1.7438133959955152e-06
      }
     ]
    },
@@ -11707,121 +11707,121 @@
     "switches": 81,
     "players": 81,
     "stayers": 6270,
-    "median_p_future_switchers": 0.027323124973212067,
-    "median_p_same_position_stayers": 0.003828034986990147,
-    "auroc_stratified": 0.6854870974221463,
+    "median_p_future_switchers": 0.019675817640000003,
+    "median_p_same_position_stayers": 0.004008498159873619,
+    "auroc_stratified": 0.6920446305217707,
     "auroc_ci95_player_bootstrap": [
-     0.6193490703291339,
-     0.7466580270149681
+     0.6277397535379955,
+     0.7496408659078266
     ],
     "p_value_permutation": 0.0004997501249375312,
-    "top2_hit_rate_switchers": 0.5925925925925926,
-    "top2_hit_rate_stayers_same_moves": 0.3125723420096112,
-    "best_alternative_correct": 0.5925925925925926,
+    "top2_hit_rate_switchers": 0.5679012345679012,
+    "top2_hit_rate_stayers_same_moves": 0.3172484844448514,
+    "best_alternative_correct": 0.5679012345679012,
     "baseline_always_most_common_destination": 0.6296296296296297,
-    "share_with_p_ge_25": 0.24691358024691357,
+    "share_with_p_ge_25": 0.2222222222222222,
     "by_move": [
      {
       "move": "AM_W->FB",
       "n": 27,
-      "auroc": 0.6708607562266099,
-      "median_switchers": 0.005556541513597542,
-      "median_stayers": 0.0008602266915045823
+      "auroc": 0.6783133307523551,
+      "median_switchers": 0.005560480121347992,
+      "median_stayers": 0.0008629144393851761
      },
      {
       "move": "FB->CB",
       "n": 12,
-      "auroc": 0.7363244408515225,
-      "median_switchers": 0.010366914867710587,
-      "median_stayers": 0.0024083569787056803
+      "auroc": 0.7343034222581515,
+      "median_switchers": 0.00892383346745886,
+      "median_stayers": 0.002395668311746361
      },
      {
       "move": "AM_W->DM_CM",
       "n": 11,
-      "auroc": 0.7888818498574596,
-      "median_switchers": 0.2609551464169938,
-      "median_stayers": 0.005261784193282776
+      "auroc": 0.7891194171681977,
+      "median_switchers": 0.19403845312457735,
+      "median_stayers": 0.006049425258622148
      },
      {
       "move": "AM_W->CF",
       "n": 6,
-      "auroc": 0.5904471544715447,
-      "median_switchers": 0.055685762378112826,
-      "median_stayers": 0.01867192743449403
+      "auroc": 0.5926248548199767,
+      "median_switchers": 0.05800937586439798,
+      "median_stayers": 0.01944599606638006
      },
      {
       "move": "DM_CM->CB",
       "n": 6,
-      "auroc": 0.5262245340268747,
-      "median_switchers": 0.001115023632799691,
-      "median_stayers": 0.0002562439213833511
+      "auroc": 0.5345687039445167,
+      "median_switchers": 0.0005911650468776202,
+      "median_stayers": 0.00023819221831831473
      },
      {
       "move": "DM_CM->AM_W",
       "n": 5,
-      "auroc": 0.8642392717815345,
-      "median_switchers": 0.09155869435813214,
-      "median_stayers": 0.004915555701859104
+      "auroc": 0.8838751625487646,
+      "median_switchers": 0.13620798470505024,
+      "median_stayers": 0.005037131830840008
      },
      {
       "move": "CB->DM_CM",
       "n": 4,
-      "auroc": 0.824025974025974,
-      "median_switchers": 0.25384232080831015,
-      "median_stayers": 0.0008054440807031937
+      "auroc": 0.8310064935064935,
+      "median_switchers": 0.13811167512463615,
+      "median_stayers": 0.0006525276573563366
      },
      {
       "move": "CB->FB",
       "n": 4,
-      "auroc": 0.5293831168831169,
-      "median_switchers": 0.0025069962079111888,
-      "median_stayers": 0.001875341780047903
+      "auroc": 0.5076298701298702,
+      "median_switchers": 0.001835331475934252,
+      "median_stayers": 0.001913641557534743
      },
      {
       "move": "FB->AM_W",
       "n": 3,
-      "auroc": 0.6911883589329022,
-      "median_switchers": 0.02902496310294776,
-      "median_stayers": 0.0034448267590527935
+      "auroc": 0.6860684451630288,
+      "median_switchers": 0.017142088086192647,
+      "median_stayers": 0.0034938305076805706
      },
      {
       "move": "CF->AM_W",
       "n": 2,
-      "auroc": 0.476456009913259,
-      "median_switchers": 0.1311989254694935,
-      "median_stayers": 0.01813331095690346
+      "auroc": 0.5018587360594795,
+      "median_switchers": 0.155157214120365,
+      "median_stayers": 0.019161085693141545
      },
      {
       "move": "DM_CM->FB",
       "n": 1,
-      "auroc": 0.4362808842652796,
-      "median_switchers": 0.0029865257154420097,
-      "median_stayers": 0.004593751126469983
+      "auroc": 0.6501950585175552,
+      "median_switchers": 0.009841802386592206,
+      "median_stayers": 0.0037388348692840006
      }
     ]
    },
    "untapped_flag_outcome": {
-    "flagged": 255,
-    "came_true": 18,
-    "rate_flagged": 0.07058823529411765,
-    "rate_unflagged_same_moves": 0.017310931072156817,
-    "lift": 4.077668324129192
+    "flagged": 245,
+    "came_true": 16,
+    "rate_flagged": 0.0653061224489796,
+    "rate_unflagged_same_moves": 0.017620961510540267,
+    "lift": 3.7061611200907323
    }
   },
   "sensitivity_literal_mapping": {
    "n": 11962,
-   "log_loss": 0.33477876033306986,
+   "log_loss": 0.33445085244729933,
    "log_loss_base_rate": 1.578844239946048,
-   "macro_f1": 0.8728986736781204,
-   "accuracy": 0.8724293596388564,
-   "brier": 0.18748770602078288,
-   "ece_top_label": 0.008374647639208626,
+   "macro_f1": 0.8703341349120068,
+   "accuracy": 0.8702558100652065,
+   "brier": 0.18763848079104442,
+   "ece_top_label": 0.00789234969096342,
    "f1_by_class": {
     "CB": 0.958,
-    "FB": 0.835,
-    "DM_CM": 0.883,
-    "AM_W": 0.801,
-    "CF": 0.887
+    "FB": 0.829,
+    "DM_CM": 0.882,
+    "AM_W": 0.799,
+    "CF": 0.884
    },
    "switch_validation": {
     "season_pairs": 7029,
@@ -11832,131 +11832,131 @@
      "switches": 541,
      "players": 391,
      "stayers": 6139,
-     "median_p_future_switchers": 0.21359785152457642,
-     "median_p_same_position_stayers": 0.009008885242122825,
-     "auroc_stratified": 0.8423614594254746,
+     "median_p_future_switchers": 0.21638843152896778,
+     "median_p_same_position_stayers": 0.009017870026807024,
+     "auroc_stratified": 0.8426924986901715,
      "auroc_ci95_player_bootstrap": [
-      0.8263130237610185,
-      0.855933800639578
+      0.8269601934653865,
+      0.8561369438337342
      ],
      "p_value_permutation": 0.0004997501249375312,
-     "top2_hit_rate_switchers": 0.8280961182994455,
-     "top2_hit_rate_stayers_same_moves": 0.4812092502507246,
-     "best_alternative_correct": 0.8114602587800369,
+     "top2_hit_rate_switchers": 0.833641404805915,
+     "top2_hit_rate_stayers_same_moves": 0.48073451355517816,
+     "best_alternative_correct": 0.8188539741219963,
      "baseline_always_most_common_destination": 0.6543438077634011,
-     "share_with_p_ge_25": 0.47504621072088726,
+     "share_with_p_ge_25": 0.4731977818853974,
      "by_move": [
       {
        "move": "AM_W->DM_CM",
        "n": 91,
-       "auroc": 0.8715186191618389,
-       "median_switchers": 0.4517856584326208,
-       "median_stayers": 0.006849385392972575
+       "auroc": 0.8741722382041454,
+       "median_switchers": 0.4498626606203929,
+       "median_stayers": 0.006594134645549029
       },
       {
        "move": "AM_W->CF",
        "n": 84,
-       "auroc": 0.8238803135467385,
-       "median_switchers": 0.22571889927345878,
-       "median_stayers": 0.013750393332035487
+       "auroc": 0.8254601332918955,
+       "median_switchers": 0.22959951510410476,
+       "median_stayers": 0.013717609411825324
       },
       {
        "move": "DM_CM->AM_W",
        "n": 82,
-       "auroc": 0.8614767357036379,
-       "median_switchers": 0.4189769218409456,
-       "median_stayers": 0.010409013992703282
+       "auroc": 0.8609534079736116,
+       "median_switchers": 0.43006735560746123,
+       "median_stayers": 0.009454844898825764
       },
       {
        "move": "CF->AM_W",
        "n": 81,
-       "auroc": 0.8446004864840057,
-       "median_switchers": 0.3858271013618257,
-       "median_stayers": 0.018872875338361916
+       "auroc": 0.8413419615402267,
+       "median_switchers": 0.3877941513455809,
+       "median_stayers": 0.01987124044445644
       },
       {
        "move": "FB->CB",
        "n": 55,
-       "auroc": 0.866348051948052,
-       "median_switchers": 0.1891965143503567,
-       "median_stayers": 0.004172227000126764
+       "auroc": 0.8633142857142857,
+       "median_switchers": 0.1992426993149289,
+       "median_stayers": 0.004244866051088526
       },
       {
        "move": "CB->FB",
        "n": 45,
-       "auroc": 0.7872294372294373,
-       "median_switchers": 0.07763522763118533,
-       "median_stayers": 0.002107077355729749
+       "auroc": 0.7772005772005772,
+       "median_switchers": 0.06574386374063078,
+       "median_stayers": 0.0021457515787746176
       },
       {
        "move": "DM_CM->CB",
        "n": 33,
-       "auroc": 0.832289080663593,
-       "median_switchers": 0.05778667618105127,
-       "median_stayers": 0.00031697773503399404
+       "auroc": 0.8391259802183079,
+       "median_switchers": 0.06717038911789545,
+       "median_stayers": 0.00032857838846434755
       },
       {
        "move": "CB->DM_CM",
        "n": 26,
-       "auroc": 0.8353896103896103,
-       "median_switchers": 0.05314279670827252,
-       "median_stayers": 0.0011240232320574046
+       "auroc": 0.8437562437562438,
+       "median_switchers": 0.04616718944843789,
+       "median_stayers": 0.0010617824779733161
       },
       {
        "move": "AM_W->FB",
        "n": 19,
-       "auroc": 0.7995114690278997,
-       "median_switchers": 0.04617694686897543,
-       "median_stayers": 0.0009614700914737868
+       "auroc": 0.7915728407312698,
+       "median_switchers": 0.03755522053910596,
+       "median_stayers": 0.0009971413665220835
       },
       {
        "move": "AM_W->CB",
        "n": 7,
-       "auroc": 0.972961773541904,
-       "median_switchers": 0.00462037116393292,
-       "median_stayers": 2.603155440550474e-08
+       "auroc": 0.9722366103801927,
+       "median_switchers": 0.005676608642210092,
+       "median_stayers": 2.9897745633086284e-08
       },
       {
        "move": "FB->AM_W",
        "n": 6,
-       "auroc": 0.7834285714285715,
-       "median_switchers": 0.34132214401415273,
-       "median_stayers": 0.042769228472126976
+       "auroc": 0.8,
+       "median_switchers": 0.3323392290031041,
+       "median_stayers": 0.046719173930617586
       },
       {
        "move": "DM_CM->FB",
        "n": 5,
-       "auroc": 0.7088426527958388,
-       "median_switchers": 0.07542834856644326,
-       "median_stayers": 0.005874460960101925
+       "auroc": 0.7179453836150845,
+       "median_switchers": 0.032511360425340696,
+       "median_stayers": 0.0056788930129861356
       },
       {
        "move": "FB->DM_CM",
        "n": 3,
-       "auroc": 0.729904761904762,
-       "median_switchers": 0.04071235480964431,
-       "median_stayers": 0.014991791755931318
+       "auroc": 0.7878095238095238,
+       "median_switchers": 0.06721629556578301,
+       "median_stayers": 0.015097038998662327
       },
       {
        "move": "CB->AM_W",
        "n": 2,
-       "auroc": 0.9957792207792208,
-       "median_switchers": 0.11445846692667597,
-       "median_stayers": 4.514488788953732e-06
+       "auroc": 0.9961038961038962,
+       "median_switchers": 0.09914236068258135,
+       "median_stayers": 4.5006622804805586e-06
       },
       {
        "move": "DM_CM->CF",
        "n": 1,
-       "auroc": 0.9648894668400521,
-       "median_switchers": 0.010819990554670419,
-       "median_stayers": 9.035473571227484e-06
+       "auroc": 0.9408322496749024,
+       "median_switchers": 0.004938339752981808,
+       "median_stayers": 9.225061724958512e-06
       },
       {
        "move": "FB->CF",
        "n": 1,
-       "auroc": 0.49714285714285716,
-       "median_switchers": 1.2583700249370185e-05,
-       "median_stayers": 1.2690912455660177e-05
+       "auroc": 0.6445714285714286,
+       "median_switchers": 3.454399484232052e-05,
+       "median_stayers": 1.385107922288861e-05
       }
      ]
     },
@@ -11964,124 +11964,124 @@
      "switches": 231,
      "players": 210,
      "stayers": 6139,
-     "median_p_future_switchers": 0.08801454453816639,
-     "median_p_same_position_stayers": 0.0075155925323370735,
-     "auroc_stratified": 0.7731968570710878,
+     "median_p_future_switchers": 0.09433781454787332,
+     "median_p_same_position_stayers": 0.00750203798961915,
+     "auroc_stratified": 0.7732301826287824,
      "auroc_ci95_player_bootstrap": [
-      0.7459945227085613,
-      0.8019229571544749
+      0.7454628798458943,
+      0.802241726096507
      ],
      "p_value_permutation": 0.0004997501249375312,
      "top2_hit_rate_switchers": 0.70995670995671,
-     "top2_hit_rate_stayers_same_moves": 0.4159027836317563,
+     "top2_hit_rate_stayers_same_moves": 0.41572688944404107,
      "best_alternative_correct": 0.6926406926406926,
      "baseline_always_most_common_destination": 0.5887445887445888,
-     "share_with_p_ge_25": 0.29004329004329005,
+     "share_with_p_ge_25": 0.2857142857142857,
      "by_move": [
       {
        "move": "AM_W->DM_CM",
        "n": 44,
-       "auroc": 0.8603731294086624,
-       "median_switchers": 0.3975907901934801,
-       "median_stayers": 0.006849385392972575
+       "auroc": 0.8633561869602479,
+       "median_switchers": 0.3701429827177257,
+       "median_stayers": 0.006594134645549029
       },
       {
        "move": "AM_W->CF",
        "n": 33,
-       "auroc": 0.7333597029028501,
-       "median_switchers": 0.1036321516569662,
-       "median_stayers": 0.013750393332035487
+       "auroc": 0.733513525391698,
+       "median_switchers": 0.09952616542961076,
+       "median_stayers": 0.013717609411825324
       },
       {
        "move": "DM_CM->AM_W",
        "n": 25,
-       "auroc": 0.8151625487646293,
-       "median_switchers": 0.21543324152645763,
-       "median_stayers": 0.010409013992703282
+       "auroc": 0.8223927178153446,
+       "median_switchers": 0.20704816252584926,
+       "median_stayers": 0.009454844898825764
       },
       {
        "move": "FB->CB",
        "n": 25,
-       "auroc": 0.7657142857142857,
-       "median_switchers": 0.04156888664482306,
-       "median_stayers": 0.004172227000126764
+       "auroc": 0.7582628571428571,
+       "median_switchers": 0.06444770398175168,
+       "median_stayers": 0.004244866051088526
       },
       {
        "move": "CB->FB",
        "n": 23,
-       "auroc": 0.6533879164313947,
-       "median_switchers": 0.006890887394319414,
-       "median_stayers": 0.002107077355729749
+       "auroc": 0.6359119141727837,
+       "median_switchers": 0.008164667872633079,
+       "median_stayers": 0.0021457515787746176
       },
       {
        "move": "DM_CM->CB",
        "n": 20,
-       "auroc": 0.7761378413524057,
-       "median_switchers": 0.03972226625716363,
-       "median_stayers": 0.00031697773503399404
+       "auroc": 0.7814369310793238,
+       "median_switchers": 0.037815320468823486,
+       "median_stayers": 0.00032857838846434755
       },
       {
        "move": "CF->AM_W",
        "n": 19,
-       "auroc": 0.7298636926889716,
-       "median_switchers": 0.17273762442421817,
-       "median_stayers": 0.018872875338361916
+       "auroc": 0.7258201265244897,
+       "median_switchers": 0.18965170857056096,
+       "median_stayers": 0.01987124044445644
       },
       {
        "move": "AM_W->FB",
        "n": 13,
-       "auroc": 0.7609192837619233,
-       "median_switchers": 0.01633588555655964,
-       "median_stayers": 0.0009614700914737868
+       "auroc": 0.7519941986947063,
+       "median_switchers": 0.021239993537701375,
+       "median_stayers": 0.0009971413665220835
       },
       {
        "move": "CB->DM_CM",
        "n": 13,
-       "auroc": 0.7626373626373626,
-       "median_switchers": 0.01395551286498325,
-       "median_stayers": 0.0011240232320574046
+       "auroc": 0.7741258741258741,
+       "median_switchers": 0.012418496204452237,
+       "median_stayers": 0.0010617824779733161
       },
       {
        "move": "AM_W->CB",
        "n": 6,
-       "auroc": 0.9722020788010636,
-       "median_switchers": 0.00791041361144227,
-       "median_stayers": 2.603155440550474e-08
+       "auroc": 0.9712351945854484,
+       "median_switchers": 0.006648345625466522,
+       "median_stayers": 2.9897745633086284e-08
       },
       {
        "move": "DM_CM->FB",
        "n": 3,
-       "auroc": 0.5817078456870395,
-       "median_switchers": 0.017134197001886828,
-       "median_stayers": 0.005874460960101925
+       "auroc": 0.5799739921976593,
+       "median_switchers": 0.027059790703351995,
+       "median_stayers": 0.0056788930129861356
       },
       {
        "move": "FB->AM_W",
        "n": 3,
-       "auroc": 0.7363809523809524,
-       "median_switchers": 0.34921651554309135,
-       "median_stayers": 0.042769228472126976
+       "auroc": 0.744,
+       "median_switchers": 0.34575361761770335,
+       "median_stayers": 0.046719173930617586
       },
       {
        "move": "FB->DM_CM",
        "n": 2,
-       "auroc": 0.7777142857142857,
-       "median_switchers": 0.12715510316711037,
-       "median_stayers": 0.014991791755931318
+       "auroc": 0.8182857142857143,
+       "median_switchers": 0.11883316638272053,
+       "median_stayers": 0.015097038998662327
       },
       {
        "move": "DM_CM->CF",
        "n": 1,
-       "auroc": 0.9648894668400521,
-       "median_switchers": 0.010819990554670419,
-       "median_stayers": 9.035473571227484e-06
+       "auroc": 0.9408322496749024,
+       "median_switchers": 0.004938339752981808,
+       "median_stayers": 9.225061724958512e-06
       },
       {
        "move": "FB->CF",
        "n": 1,
-       "auroc": 0.49714285714285716,
-       "median_switchers": 1.2583700249370185e-05,
-       "median_stayers": 1.2690912455660177e-05
+       "auroc": 0.6445714285714286,
+       "median_switchers": 3.454399484232052e-05,
+       "median_stayers": 1.385107922288861e-05
       }
      ]
     },
@@ -12089,124 +12089,124 @@
      "switches": 61,
      "players": 61,
      "stayers": 6139,
-     "median_p_future_switchers": 0.049308813565908875,
-     "median_p_same_position_stayers": 0.005814556618486638,
-     "auroc_stratified": 0.7280876250092876,
+     "median_p_future_switchers": 0.0623100050924002,
+     "median_p_same_position_stayers": 0.005800838388298163,
+     "auroc_stratified": 0.7266876922383565,
      "auroc_ci95_player_bootstrap": [
-      0.6566927390677618,
-      0.7937223141523475
+      0.6575773173443074,
+      0.7923771434452009
      ],
      "p_value_permutation": 0.0004997501249375312,
-     "top2_hit_rate_switchers": 0.6065573770491803,
-     "top2_hit_rate_stayers_same_moves": 0.3510144832162074,
-     "best_alternative_correct": 0.6065573770491803,
+     "top2_hit_rate_switchers": 0.5573770491803278,
+     "top2_hit_rate_stayers_same_moves": 0.3508617196831156,
+     "best_alternative_correct": 0.5573770491803278,
      "baseline_always_most_common_destination": 0.5573770491803278,
      "share_with_p_ge_25": 0.22950819672131148,
      "by_move": [
       {
        "move": "AM_W->DM_CM",
        "n": 11,
-       "auroc": 0.7812644208583295,
-       "median_switchers": 0.20548355294644075,
-       "median_stayers": 0.006849385392972575
+       "auroc": 0.7844287692003428,
+       "median_switchers": 0.14813953428750015,
+       "median_stayers": 0.006594134645549029
       },
       {
        "move": "FB->CB",
        "n": 9,
-       "auroc": 0.728,
-       "median_switchers": 0.018271386101238032,
-       "median_stayers": 0.004172227000126764
+       "auroc": 0.7126349206349206,
+       "median_switchers": 0.01400354496931691,
+       "median_stayers": 0.004244866051088526
       },
       {
        "move": "AM_W->FB",
        "n": 8,
-       "auroc": 0.7819071791153009,
-       "median_switchers": 0.04797619639964232,
-       "median_stayers": 0.0009614700914737868
+       "auroc": 0.7658629441624365,
+       "median_switchers": 0.028576066207780543,
+       "median_stayers": 0.0009971413665220835
       },
       {
        "move": "AM_W->CF",
        "n": 6,
-       "auroc": 0.6496253323664491,
-       "median_switchers": 0.05827910348467118,
-       "median_stayers": 0.013750393332035487
+       "auroc": 0.653372008701958,
+       "median_switchers": 0.060629189392286995,
+       "median_stayers": 0.013717609411825324
       },
       {
        "move": "CB->FB",
        "n": 6,
-       "auroc": 0.6164502164502165,
-       "median_switchers": 0.003886631391747834,
-       "median_stayers": 0.002107077355729749
+       "auroc": 0.5887445887445888,
+       "median_switchers": 0.003157676895789647,
+       "median_stayers": 0.0021457515787746176
       },
       {
        "move": "DM_CM->CB",
        "n": 6,
-       "auroc": 0.5251408755960122,
-       "median_switchers": 0.0012032615820293205,
-       "median_stayers": 0.00031697773503399404
+       "auroc": 0.5373862158647594,
+       "median_switchers": 0.0008415869507746336,
+       "median_stayers": 0.00032857838846434755
       },
       {
        "move": "DM_CM->AM_W",
        "n": 5,
-       "auroc": 0.8396618985695709,
-       "median_switchers": 0.20507698916837622,
-       "median_stayers": 0.010409013992703282
+       "auroc": 0.8725617685305592,
+       "median_switchers": 0.20704816252584926,
+       "median_stayers": 0.009454844898825764
       },
       {
        "move": "CB->DM_CM",
        "n": 4,
-       "auroc": 0.811038961038961,
-       "median_switchers": 0.2165263064114786,
-       "median_stayers": 0.0011240232320574046
+       "auroc": 0.8126623376623376,
+       "median_switchers": 0.13240116784825146,
+       "median_stayers": 0.0010617824779733161
       },
       {
        "move": "AM_W->CB",
        "n": 3,
-       "auroc": 0.9780033840947546,
-       "median_switchers": 0.014169808612377191,
-       "median_stayers": 2.603155440550474e-08
+       "auroc": 0.9794537104181774,
+       "median_switchers": 0.011241722595544151,
+       "median_stayers": 2.9897745633086284e-08
       },
       {
        "move": "CF->AM_W",
        "n": 2,
-       "auroc": 0.45848822800495664,
-       "median_switchers": 0.11173193177214061,
-       "median_stayers": 0.018872875338361916
+       "auroc": 0.48203221809169766,
+       "median_switchers": 0.13093437667240024,
+       "median_stayers": 0.01987124044445644
       },
       {
        "move": "FB->AM_W",
        "n": 1,
-       "auroc": 0.9714285714285714,
-       "median_switchers": 0.5783546372950822,
-       "median_stayers": 0.042769228472126976
+       "auroc": 0.9657142857142857,
+       "median_switchers": 0.5419679732402974,
+       "median_stayers": 0.046719173930617586
       }
      ]
     },
     "untapped_flag_outcome": {
-     "flagged": 250,
-     "came_true": 22,
-     "rate_flagged": 0.088,
-     "rate_unflagged_same_moves": 0.025374241057530923,
-     "lift": 3.468084022709405
+     "flagged": 245,
+     "came_true": 21,
+     "rate_flagged": 0.08571428571428572,
+     "rate_unflagged_same_moves": 0.022956582868385325,
+     "lift": 3.7337562914177096
     }
    }
   },
   "first_time_auroc_decomposition": {
    "same_switches_literal_mapping": {
     "n": 56,
-    "auroc": 0.7134644696063858
+    "auroc": 0.712731512833247
    },
    "same_switches_wingback_label": {
     "n": 56,
-    "auroc": 0.7299048832479879
+    "auroc": 0.7314653812220536
    },
    "switches_only_visible_with_wingback_label": {
     "n": 25,
-    "auroc": 0.5859912571722612
+    "auroc": 0.6037421489531372
    },
    "switches_only_under_literal_mapping": {
     "n": 5,
-    "auroc": 0.8918669655217879
+    "auroc": 0.8829969015755819
    },
    "added_moves": {
     "AM_W->FB": 19,
@@ -12226,20 +12226,20 @@
    ]
   },
   "status_counts_regulars": {
-   "not_flagged": 9781,
-   "already_played_secondary": 1548,
-   "untapped_candidate": 405,
-   "limited_exposure": 185,
+   "not_flagged": 9813,
+   "already_played_secondary": 1542,
+   "untapped_candidate": 390,
+   "limited_exposure": 174,
    "wingback_label_artifact": 43,
    "macro_pos_unresolved": 1
   },
   "status_counts_all": {
-   "not_flagged": 13769,
+   "not_flagged": 13792,
    "already_played_secondary": 2241,
-   "untapped_candidate": 2099,
+   "untapped_candidate": 2086,
    "macro_pos_unresolved": 1035,
-   "limited_exposure": 504,
-   "wingback_label_artifact": 91,
+   "limited_exposure": 497,
+   "wingback_label_artifact": 88,
    "history_unknown": 2
   }
  },
@@ -13469,7 +13469,18 @@
   "targets": 4472,
   "score_definition": "0-100: % of players whose own next season is at least this far from their current one.\n        50 = as alike as a typical player is to himself a year later; 0 = further than anyone drifts.",
   "median_top1_score": 77.71375729122208,
-  "median_top10_score": 54.03329065300897
+  "median_top10_score": 54.03329065300897,
+  "same_league_share_of_top10": 0.2463103756708408
+ },
+ "league_season_layer": {
+  "baseline_rows": 240,
+  "metrics": 52,
+  "smallest_cell_players": 30,
+  "vs_lg": "'season': minus the season's regular mean. 'league_season': minus the player's own league-season mean.",
+  "lg_pos_pct": "`*_vs_lg` = metric minus the player's league-season mean (same unit as the metric; signed).\n    `*_lg_pos_pct` = percentile (0-100, ties at mid-rank) among the regulars of his league, season and macro-position.\n\n    Players under 900 minutes are placed on the regulars' scale. Without a macro-position the whole league is the\n    reference (`lg_pos_pct_scope` = ALL). Two leagues in one season: both values are mixed by minutes.\n    ",
+  "style_centre": "season",
+  "conversion_centre": "league_season",
+  "player_seasons_in_two_or_more_leagues": 449
  },
  "inputs": {
   "master_columns": [

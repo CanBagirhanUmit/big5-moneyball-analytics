@@ -4,6 +4,7 @@ Run:  python -m src.roles_and_conversion      (needs data/processed/football.db 
 
 Stages
   1. EB shrinkage + team-context adjustment -> player_season_features_eb
+     + league-season baselines and `*_vs_lg` / `*_lg_pos_pct` columns -> league_season_baselines
   2. PCA + GMM tactical roles               -> player_tactical_roles
   3. Tactical twins                         -> player_tactical_twins
   4. Zone-agnostic conversion model         -> player_conversion_probs
@@ -40,6 +41,8 @@ SEED = 42
 REGULAR_MIN = 900
 KEY = ["fbref_player_uid", "season_start"]
 GROUPS = ["DF", "MF", "FW"]
+LEAGUES = ["ENG-Premier League", "ESP-La Liga", "FRA-Ligue 1", "GER-Bundesliga", "ITA-Serie A"]
+SHARE_COLS = [f"lg_share_{x}" for x in LEAGUES]     # share of the player's season minutes played in each league
 
 # ---------------------------------------------------------------------------
 # Column whitelists. Nothing outside these lists is ever read from the master table.
@@ -335,8 +338,9 @@ def eb_predictive_check(df: pd.DataFrame, feats: pd.DataFrame) -> list[dict]:
 def build_features(df: pd.DataFrame, stints: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Returns (df with team context, feature frame aligned on df.index)."""
     df = df.merge(player_context(stints, team_context(stints)), on=KEY, how="left", validate="one_to_one")
-    if df[CTX_COLS].isna().any().any():
-        raise ValueError("player-season without team context")
+    df = df.merge(league_shares(stints), on=KEY, how="left", validate="one_to_one")
+    if df[CTX_COLS + SHARE_COLS].isna().any().any():
+        raise ValueError("player-season without team or league context")
     eb, priors = eb_layer(df)
     adj, slopes = context_adjust(df, eb)
     feats = pd.concat([eb, adj], axis=1)
@@ -356,6 +360,106 @@ def build_features(df: pd.DataFrame, stints: pd.DataFrame) -> tuple[pd.DataFrame
     AUDIT["eb_next_season_rmse"] = eb_predictive_check(df, feats)
     say(f"EB: {len(priors)} priors, {len(AUDIT['eb_priors']['bounds_hit'])} hit a numeric bound")
     return df, feats
+
+
+# ---------------------------------------------------------------------------
+# 3b. League-season baselines
+# ---------------------------------------------------------------------------
+ALL_POSITIONS = "ALL"
+PCT_METRICS = [f"eb_{m}_p90" for m in ("npg", "npxg", "xag", "sh", "kp", "sca", "prgp", "prgc", "prgr", "touches",
+                                       "passes_att", "crosses", "take_ons_att", "tkl_plus_int", "clr", "blocks", "recov",
+                                       "aerial_duels", "fld")]
+PCT_METRICS += ["eb_npxg_per_sh", "eb_pass_cmp_pct", "eb_take_ons_succ_pct", "eb_aerial_won_pct",
+                "eb_challenges_tkl_pct"] + [f"adj_{m}_p90" for m in ADJUSTED]
+
+
+def league_shares(stints: pd.DataFrame) -> pd.DataFrame:
+    """Share of each player-season's minutes per league: 1 and 0 for almost everyone, split for winter movers."""
+    m = stints.assign(w=stints["min"].clip(lower=1).astype(float)).pivot_table(index=KEY, columns="league", values="w", aggfunc="sum",
+                                                                 fill_value=0.0)
+    unknown = set(m.columns) - set(LEAGUES)
+    if unknown:
+        raise ValueError(f"unknown leagues: {unknown}")
+    m = m.reindex(columns=LEAGUES, fill_value=0.0)
+    return m.div(m.sum(axis=1), axis=0).set_axis(SHARE_COLS, axis=1).reset_index()
+
+
+def league_season_mean(X: pd.DataFrame, df: pd.DataFrame) -> pd.DataFrame:
+    """Every row's own baseline: the mean of that season's regulars in his league, weighted by minutes played there.
+
+    A player who used two leagues gets the two baselines mixed by his minutes. Only rows of the same season
+    enter a baseline, so no other season, past or future, can move it.
+    """
+    V, W = X.to_numpy(float), df[SHARE_COLS].to_numpy(float)
+    minutes = W * df["min"].where(df["min"].ge(REGULAR_MIN), 0).to_numpy(float)[:, None]
+    out = np.empty_like(V)
+    for t in df["season_start"].unique():
+        q = df["season_start"].eq(t).to_numpy()
+        w = minutes[q]
+        out[q] = W[q] @ ((w.T @ V[q]) / w.sum(0)[:, None])
+    return pd.DataFrame(out, index=X.index, columns=X.columns)
+
+
+def centre(X: pd.DataFrame, df: pd.DataFrame, how: str) -> pd.DataFrame:
+    """'season': minus the season's regular mean. 'league_season': minus the player's own league-season mean."""
+    if how == "none":
+        return X
+    if how == "season":
+        mean = X[df["min"] >= REGULAR_MIN].groupby(df["season_start"]).mean()
+        return X - mean.loc[df["season_start"]].values
+    if how == "league_season":
+        return X - league_season_mean(X, df)
+    raise ValueError(how)
+
+
+def tracked_metrics(table: pd.DataFrame) -> list[str]:
+    return [c for c in table if c.startswith(("eb_", "adj_")) and not c.endswith(("_vs_lg", "_lg_pos_pct"))]
+
+
+def league_season_baselines(table: pd.DataFrame, df: pd.DataFrame) -> pd.DataFrame:
+    """One row per season x league x (ALL or macro-position): minute-weighted mean and SD over regulars.
+
+    Weights are minutes played in that league, so a winter mover counts in both leagues, in proportion.
+    """
+    cols, reg = tracked_metrics(table), df["min"].ge(REGULAR_MIN).to_numpy()
+    V, macro, season = table[cols].to_numpy(float), df["macro_pos"].to_numpy(object), df["season_start"].to_numpy()
+    minutes, rows = df[SHARE_COLS].to_numpy(float) * df["min"].to_numpy(float)[:, None], []
+    for t, (j, league), scope in itertools.product(sorted(set(season)), enumerate(LEAGUES), [ALL_POSITIONS] + MACRO):
+        w = np.where(reg & (season == t) & ((scope == ALL_POSITIONS) | (macro == scope)), minutes[:, j], 0.0)
+        q = w > 0
+        mean = w[q] @ V[q] / w.sum()
+        sd = np.sqrt(w[q] @ (V[q] - mean) ** 2 / w.sum())
+        rows.append({"season_start": int(t), "primary_league": league, "macro_pos_or_all": scope, "n_players": int(q.sum()),
+                     "minutes": float(w.sum()), **{f"{c}_mean": x for c, x in zip(cols, mean)},
+                     **{f"{c}_sd": x for c, x in zip(cols, sd)}})
+    return pd.DataFrame(rows)
+
+
+def league_relative(table: pd.DataFrame, df: pd.DataFrame) -> pd.DataFrame:
+    """`*_vs_lg` = metric minus the player's league-season mean (same unit as the metric; signed).
+    `*_lg_pos_pct` = percentile (0-100, ties at mid-rank) among the regulars of his league, season and macro-position.
+
+    Players under 900 minutes are placed on the regulars' scale. Without a macro-position the whole league is the
+    reference (`lg_pos_pct_scope` = ALL). Two leagues in one season: both values are mixed by minutes.
+    """
+    cols = tracked_metrics(table)
+    vs = centre(table[cols], df, "league_season").add_suffix("_vs_lg")
+    V, share = table[PCT_METRICS].to_numpy(float), df[SHARE_COLS].to_numpy(float)
+    scope = df["macro_pos"].fillna(ALL_POSITIONS).to_numpy(object)
+    reg, season = df["min"].ge(REGULAR_MIN).to_numpy(), df["season_start"].to_numpy()
+    home = df["primary_league"].to_numpy(object)
+    pct = np.zeros_like(V)
+    for t, (j, league), s in itertools.product(sorted(set(season)), enumerate(LEAGUES), [ALL_POSITIONS] + MACRO):
+        rows = np.flatnonzero((season == t) & (scope == s) & (share[:, j] > 0))
+        ref = reg & (season == t) & (home == league) & ((s == ALL_POSITIONS) | (scope == s))
+        if len(rows):
+            for k in range(V.shape[1]):
+                r = np.sort(V[ref, k])
+                rank = (np.searchsorted(r, V[rows, k], "left") + np.searchsorted(r, V[rows, k], "right")) / 2
+                pct[rows, k] += share[rows, j] * 100 * rank / len(r)
+    pct = pd.DataFrame(pct, index=table.index, columns=[f"{c}_lg_pos_pct" for c in PCT_METRICS])
+    return pd.concat([vs, pct], axis=1).assign(
+        lg_pos_pct_scope=scope, multi_league_season=(share > 0).sum(axis=1) // 2)
 
 
 # ---------------------------------------------------------------------------
@@ -392,15 +496,19 @@ STYLE_FEATURES = list(STYLE)
 STYLE_LABELS = {f: s[2] for f, s in STYLE.items()}
 
 
-def style_matrix(df: pd.DataFrame, feats: pd.DataFrame) -> pd.DataFrame:
-    """Season-centred style features.
+# Chosen in src/league_calibration.py. League-season centring made the roles much less reproducible (mean seed ARI
+# 0.93 -> 0.77) and twins slightly worse, but lowered the conversion log-loss.
+STYLE_CENTRE = "season"
+CONV_CENTRE = "league_season"
 
-    Opta definitions drift (recoveries per 90 fall from 5.2 to 4.0 by 2024-25). Subtracting the same
-    season's regular-player mean removes that without looking at any other season.
+
+def style_matrix(df: pd.DataFrame, feats: pd.DataFrame, how: str | None = None) -> pd.DataFrame:
+    """Style features centred without looking at any other season.
+
+    Opta definitions drift (recoveries per 90 fall from 5.2 to 4.0 by 2024-25); every option removes that.
     """
     X = pd.DataFrame({f: np.sqrt(feats[c]) if t == "sqrt" else feats[c] for f, (c, t, _) in STYLE.items()})
-    season_mean = X[df["min"] >= REGULAR_MIN].groupby(df["season_start"]).mean()
-    return X - season_mean.loc[df["season_start"]].values
+    return centre(X, df, how or STYLE_CENTRE)
 
 
 # ---------------------------------------------------------------------------
@@ -499,7 +607,7 @@ CONV_BIO = ["height_in_cm", "height_missing", "foot_left", "foot_right", "foot_b
 CONV_FEATURES = CONV_EB + CONV_BIO
 
 
-def conversion_features(df: pd.DataFrame, by_group: bool = False) -> pd.DataFrame:
+def conversion_features(df: pd.DataFrame, by_group: bool = False, how: str | None = None) -> pd.DataFrame:
     """Skill / execution / intensity / physique only.
 
     Priors here are POOLED over positions. A position-group prior would leak the label: a centre-back with
@@ -544,7 +652,7 @@ def conversion_features(df: pd.DataFrame, by_group: bool = False) -> pd.DataFram
               "tkl_int_per_opp_touch", "dispossessed_per_touch", "miscontrol_per_touch"]:
         X[c] = np.sqrt(X[c])
     regular = d["min"] >= REGULAR_MIN
-    X -= X[regular].groupby(d["season_start"]).mean().loc[d["season_start"]].values   # definition drift
+    X = centre(X, d, how or CONV_CENTRE)               # definition drift (and league style, if adopted)
     X["height_missing"] = d["height_in_cm"].isna().astype(float)
     X["height_in_cm"] = d["height_in_cm"].fillna(d.loc[regular, "height_in_cm"].median())
     for f in ("left", "right", "both"):
@@ -876,8 +984,8 @@ def cached(tag: str, S: np.ndarray, params: tuple, fn):
     return store[key][1]
 
 
-def build_roles(df: pd.DataFrame, X: pd.DataFrame) -> tuple[pd.DataFrame, np.ndarray]:
-    """Returns (role table, standardized style matrix for every row)."""
+def build_roles(df: pd.DataFrame, X: pd.DataFrame, tag: str = "") -> tuple[pd.DataFrame, np.ndarray]:
+    """Returns (role table, standardized style matrix for every row). `tag` keeps cache entries of variants apart."""
     from sklearn.metrics import adjusted_rand_score
     reg, season = df["min"].ge(REGULAR_MIN).values, df["season_start"].values
     macro = df["macro_pos"].fillna("unresolved")
@@ -885,7 +993,7 @@ def build_roles(df: pd.DataFrame, X: pd.DataFrame) -> tuple[pd.DataFrame, np.nda
     Z = scaler.transform(X.values)
     S = pca.transform(Z)
     params = (K_GRID, N_SEEDS, SELECT_INITS, FINAL_INITS, MIN_CLUSTER_SHARE, ARI_GATE)
-    gmm, table, aris = cached("select", S[reg], params, lambda: select_gmm(S[reg]))
+    gmm, table, aris = cached(f"select{tag}", S[reg], params, lambda: select_gmm(S[reg]))
     say(f"GMM: K={gmm.n_components} {gmm.covariance_type}, seed ARI min {min(aris):.3f}")
 
     Zdf = pd.DataFrame(Z, columns=STYLE_FEATURES, index=df.index)
@@ -903,7 +1011,7 @@ def build_roles(df: pd.DataFrame, X: pd.DataFrame) -> tuple[pd.DataFrame, np.nda
     sc2, pca2 = fit_space(X[old].values)
     S2 = pca2.transform(sc2.transform(X.values))
     k = len(order)
-    fits = cached("temporal", S2[old], (k, gmm.covariance_type, FINAL_INITS, N_SEEDS), lambda: best_gmms(
+    fits = cached(f"temporal{tag}", S2[old], (k, gmm.covariance_type, FINAL_INITS, N_SEEDS), lambda: best_gmms(
         [(S2[old], k, gmm.covariance_type, SEED + s, FINAL_INITS) for s in range(N_SEEDS)]))
     new = reg & (season >= 2022)
 
@@ -1009,7 +1117,7 @@ class TwinIndex:
     def __init__(self, df: pd.DataFrame, Z: np.ndarray, roles: pd.DataFrame):
         reg = df["min"].ge(REGULAR_MIN).values
         self.ref = df.loc[reg, ["fbref_player_uid", "season_start", "season_label", "player", "primary_club", "min",
-                                "primary_lineup_position"]].reset_index(drop=True)
+                                "primary_lineup_position", "primary_league"]].reset_index(drop=True)
         self.ref["role_name"] = roles.loc[reg, "role_name"].values
         self.Z = Z[reg]
         nxt = self.ref[KEY].assign(j=self.ref.index, season_start=self.ref["season_start"] - 1)
@@ -1021,8 +1129,11 @@ class TwinIndex:
         50 = as alike as a typical player is to himself a year later; 0 = further than anyone drifts."""
         return 100 * (1 - np.searchsorted(self.self_dist, d) / len(self.self_dist))
 
-    def query(self, targets: np.ndarray, pool: str = "season", k: int = 10) -> pd.DataFrame:
-        """targets = row positions in self.ref. pool: 'season' (same season), 'to_date' (<= season), 'all'."""
+    def query(self, targets: np.ndarray, pool: str = "season", k: int = 10, league: str = "any") -> pd.DataFrame:
+        """targets = row positions in self.ref. pool: 'season' (same season), 'to_date' (<= season), 'all'.
+        league: 'any', 'same' (twins from the target's own primary league) or 'other'."""
+        if league not in ("any", "same", "other"):
+            raise ValueError(league)
         uid, season = self.ref["fbref_player_uid"].to_numpy(object), self.ref["season_start"].values
         D = _dist(self.Z[targets], self.Z)
         D[uid[targets][:, None] == uid[None]] = np.inf        # never the player's own seasons
@@ -1032,6 +1143,9 @@ class TwinIndex:
             D[season[targets][:, None] < season[None]] = np.inf
         elif pool != "all":
             raise ValueError(pool)
+        if league != "any":
+            lg = self.ref["primary_league"].to_numpy(object)
+            D[(lg[targets][:, None] == lg[None]) != (league == "same")] = np.inf
         rows = []
         for r, i in enumerate(targets):
             seen: set[str] = set()
@@ -1056,14 +1170,40 @@ class TwinIndex:
             "primary_club": A["primary_club"], "role_name": A["role_name"], "twin_rank": rank,
             "twin_uid": B["fbref_player_uid"], "twin_season_start": B["season_start"], "twin_player": B["player"],
             "twin_club": B["primary_club"], "twin_role_name": B["role_name"],
-            "twin_lineup_position": B["primary_lineup_position"], "distance": d, "similarity_score": self.score(d),
+            "twin_lineup_position": B["primary_lineup_position"], "primary_league": A["primary_league"],
+            "twin_league": B["primary_league"],
+            "same_league_flag": A["primary_league"].eq(B["primary_league"]).astype(int), "distance": d, "similarity_score": self.score(d),
             "top_3_shared_traits": ["; ".join(f"{lab[t]} {a[n, t]:+.1f}/{b[n, t]:+.1f}" for t in top[n])
                                     for n in range(len(d))],
             "top_2_differences": ["; ".join(f"{lab[t]} {gap[n, t]:+.1f}" for t in dif[n]) for n in range(len(d))]})
 
-    def find(self, player: str, season_start: int, pool: str = "season", k: int = 10) -> pd.DataFrame:
+    def find(self, player: str, season_start: int, pool: str = "season", k: int = 10, league: str = "any") -> pd.DataFrame:
         hit = self.ref.index[(self.ref["player"] == player) & (self.ref["season_start"] == season_start)]
-        return self.query(hit.values, pool, k) if len(hit) else pd.DataFrame()
+        return self.query(hit.values, pool, k, league) if len(hit) else pd.DataFrame()
+
+
+NOTE_METRICS = {"eb_npxg_p90": "npxG/90", "eb_xag_p90": "xAG/90", "eb_sca_p90": "SCA/90", "eb_prgp_p90": "progressive passes/90",
+                "eb_prgc_p90": "progressive carries/90", "eb_tkl_plus_int_p90": "tackles+int/90", "eb_blocks_p90": "blocks/90",
+                "eb_recov_p90": "recoveries/90", "eb_fls_p90": "fouls/90", "eb_pass_cmp_pct": "pass completion"}
+
+
+def league_context_notes(twins: pd.DataFrame, base: pd.DataFrame) -> pd.Series:
+    """Names both leagues and the two league averages of that same season that differ most (in player SDs)."""
+    b = base[base["macro_pos_or_all"].eq(ALL_POSITIONS)].set_index(["season_start", "primary_league"])
+    nice = lambda x: x.split("-", 1)[1]
+    fmt = lambda m, v: f"{v:.1%}" if m.endswith("_pct") else f"{v:.2f}"
+
+    def note(t: int, own: str, other: str) -> str:
+        if own == other:
+            return f"Same league ({nice(own)})"
+        x, y = b.loc[(t, own)], b.loc[(t, other)]
+        gap = {m: abs(x[f"{m}_mean"] - y[f"{m}_mean"]) / ((x[f"{m}_sd"] + y[f"{m}_sd"]) / 2) for m in NOTE_METRICS}
+        top = sorted(gap, key=gap.get, reverse=True)[:2]
+        return (f"Cross-league: {nice(own)} vs {nice(other)}. League averages {t}-{(t + 1) % 100}: "
+                + "; ".join(f"{NOTE_METRICS[m]} {fmt(m, x[f'{m}_mean'])} vs {fmt(m, y[f'{m}_mean'])}" for m in top))
+
+    text = {k: note(*k) for k in set(zip(twins["season_start"], twins["primary_league"], twins["twin_league"]))}
+    return pd.Series([text[k] for k in zip(twins["season_start"], twins["primary_league"], twins["twin_league"])], index=twins.index)
 
 
 # ---------------------------------------------------------------------------
@@ -1253,13 +1393,15 @@ def feature_table(df: pd.DataFrame, feats: pd.DataFrame) -> pd.DataFrame:
     ids = ["fbref_player_uid", "season_start", "season_label", "player", "primary_club", "primary_league",
            "primary_pos", "pos_group", "min", "exposure_90s", "stats_missing"]
     per90 = {f"{p}_{m}": f"{p}_{m}_p90" for p in ("eb", "adj") for m in COUNT_METRICS}
-    return pd.concat([df[ids + CTX_COLS], feats.rename(columns=per90)], axis=1)
+    t = pd.concat([df[ids + CTX_COLS], feats.rename(columns=per90)], axis=1)
+    return pd.concat([t, league_relative(t, df)], axis=1)
 
 
 def write_tables(con: sqlite3.Connection, tables: dict[str, pd.DataFrame]) -> None:
     for name, t in tables.items():
         t.to_sql(name, con, if_exists="replace", index=False)
-        key = "fbref_player_uid, season_start" + (", twin_rank" if name == "player_tactical_twins" else "")
+        key = {"player_tactical_twins": "fbref_player_uid, season_start, twin_rank",
+               "league_season_baselines": "season_start, primary_league, macro_pos_or_all"}.get(name, "fbref_player_uid, season_start")
         con.execute(f"CREATE UNIQUE INDEX ux_{name} ON {name}({key})")
     con.commit()
 
@@ -1291,16 +1433,24 @@ def main() -> None:
         S = roles.loc[df["min"].ge(REGULAR_MIN), [c for c in roles if c.startswith("pc")]].values
         targets = np.flatnonzero(index.ref["season_start"].isin(TWIN_SEASONS))
         twins = pd.concat([index.query(c) for c in np.array_split(targets, 10)], ignore_index=True)
+        table = feature_table(df, feats)
+        base = league_season_baselines(table, df)
+        twins["league_context_note"] = league_context_notes(twins, base)
         AUDIT["twins"] = {
             "metric_comparison": compare_metrics(index.ref, index.Z, S), "chosen": "euclidean_standardized",
             "pool": "same season as the target", "targets": int(len(targets)),
             "score_definition": TwinIndex.score.__doc__, "median_top1_score": float(
                 twins.loc[twins["twin_rank"] == 1, "similarity_score"].median()),
-            "median_top10_score": float(twins["similarity_score"].median())}
+            "median_top10_score": float(twins["similarity_score"].median()),
+            "same_league_share_of_top10": float(twins["same_league_flag"].mean())}
+        AUDIT["league_season_layer"] = {
+            "baseline_rows": len(base), "metrics": len(tracked_metrics(table)), "smallest_cell_players": int(base["n_players"].min()),
+            "vs_lg": centre.__doc__, "lg_pos_pct": league_relative.__doc__, "style_centre": STYLE_CENTRE,
+            "conversion_centre": CONV_CENTRE, "player_seasons_in_two_or_more_leagues": int(table["multi_league_season"].sum())}
         AUDIT["inputs"] = {"master_columns": MASTER_COLS, "stint_table": "fbref_stints",
                            "other_tables": ["tm_season_lineups"], "player_seasons": int(len(df)),
                            "regulars": int(df["min"].ge(REGULAR_MIN).sum())}
-        write_tables(con, {"player_season_features_eb": feature_table(df, feats), "player_tactical_roles": roles,
+        write_tables(con, {"player_season_features_eb": table, "league_season_baselines": base, "player_tactical_roles": roles,
                            "player_tactical_twins": twins, "player_conversion_probs": conv})
     finally:
         con.close()

@@ -161,8 +161,15 @@ PERF = {     # EB metric -> pillar; all are centred on the same season's regular
 MOMENTUM = {"attacking_output": ["eb_npxg_p90", "eb_xag_p90", "eb_sca_p90"],
             "progression_carrying": ["eb_prgp_p90", "eb_prgc_p90", "take_ons_succ_p90"],
             "defensive_duels": ["eb_tkl_plus_int_p90", "eb_aerial_won_pct"]}
+# Variant C of src/league_calibration.py: the same metrics against the player's own league and season (`_vs_lg`), and
+# his percentile among that league's regulars in his position (`_lg_pos_pct`). Both come ready-made from Session 2.
+LEAGUE_RELATIVE = {p: [f"{m}{x}" for m in ms for x in ("_vs_lg", "_lg_pos_pct")] for p, ms in {
+    "attacking_output": ["eb_npg_p90", "eb_npxg_p90", "eb_xag_p90", "eb_sca_p90"],
+    "progression_carrying": ["eb_prgp_p90", "eb_prgc_p90", "eb_pass_cmp_pct"],
+    "defensive_duels": ["eb_tkl_plus_int_p90", "eb_recov_p90", "eb_aerial_won_pct"]}.items()}
 RELIABILITY = ["w_npxg", "w_xag", "w_sca", "w_prgc", "w_tkl_plus_int", "w_aerial_won_pct"]
-LEAGUES = ["ENG-Premier League", "ESP-La Liga", "FRA-Ligue 1", "GER-Bundesliga", "ITA-Serie A"]
+LEAGUES = rc.LEAGUES
+PERF_CENTRE = "season"         # reference of the PERF block: "season" or "league_season" (see league_calibration)
 N_ROLES = 10
 ROLE_COLS = [f"role_prob_{i}" for i in range(N_ROLES)]
 PILLARS: dict[str, list[str]] = {
@@ -179,6 +186,7 @@ PILLARS: dict[str, list[str]] = {
                            "prev_other_league_90s", "big5_seasons_to_date", "is_big5_rookie",
                            "has_prev_season_stats"] + RELIABILITY,
 }
+PILLARS = {p: fs + LEAGUE_RELATIVE.get(p, []) for p, fs in PILLARS.items()}
 FEATURES = [f for fs in PILLARS.values() for f in fs]
 ANCHOR = ["log_mv_prev", "mv_prev_missing"]
 assert len(FEATURES) == len(set(FEATURES)) and not any("mv" in f or "fee" in f for f in FEATURES)
@@ -186,6 +194,7 @@ assert len(FEATURES) == len(set(FEATURES)) and not any("mv" in f or "fee" in f f
 
 def load_inputs(con: sqlite3.Connection) -> dict[str, pd.DataFrame]:
     eb_cols = sorted({c for fs in PERF.values() for c in fs if c != "take_ons_succ_p90"} | set(RELIABILITY)
+                     | {c for fs in LEAGUE_RELATIVE.values() for c in fs}
                      | {f"{s[0]}_p90" if s[0][3:] in rc.COUNT_METRICS or s[0].startswith("adj_") else s[0]
                         for s in rc.STYLE.values()} | {"eb_take_ons_att_p90", "team_xg_share", "ctx_touch_log_ratio"})
     q = lambda sql: pd.read_sql(sql, con)
@@ -201,10 +210,11 @@ def load_inputs(con: sqlite3.Connection) -> dict[str, pd.DataFrame]:
     }
 
 
-def assemble(inp: dict[str, pd.DataFrame]) -> pd.DataFrame:
+def assemble(inp: dict[str, pd.DataFrame], how: str | None = None) -> pd.DataFrame:
     """One row per player-season. Uses season t and earlier only; role probabilities are added per fold."""
     d = inp["master"].merge(inp["eb"], on=KEY, validate="one_to_one").merge(inp["roles"], on=KEY, validate="one_to_one")
     d = d.merge(player_club_context(inp["stints"], club_seasons(inp["games"])), on=KEY, validate="one_to_one")
+    d = d.merge(rc.league_shares(inp["stints"]), on=KEY, validate="one_to_one")
     d["nineties"] = d["min"] / 90
     d["starts_share"] = d["starts"] / d["mp"].clip(lower=1)
     d["take_ons_succ_p90"] = d["eb_take_ons_att_p90"] * d["eb_take_ons_succ_pct"]
@@ -230,8 +240,7 @@ def assemble(inp: dict[str, pd.DataFrame]) -> pd.DataFrame:
 
     # Same-season centring, then season-on-season momentum.
     perf = [c for fs in PERF.values() for c in fs]
-    reg = d["min"] >= REGULAR_MIN
-    d[perf] = d[perf] - d.loc[reg, perf].groupby(d["season_start"]).mean().loc[d["season_start"]].values
+    d[perf] = rc.centre(d[perf], d, how or PERF_CENTRE)
     mom = [c for fs in MOMENTUM.values() for c in fs]
     back = d[KEY + mom].assign(season_start=d["season_start"] + 1).rename(columns={c: f"d_{c}" for c in mom})
     d = d.merge(back, on=KEY, how="left", validate="one_to_one")
@@ -464,7 +473,7 @@ class Fold:
         self.y_raw = d.loc[self.tr, "y"].values
         self.y = (d.loc[self.tr, "y"] - off).values
         self.groups = d.loc[self.tr, "fbref_player_uid"].values
-        self.X, self.Xte = M.loc[self.tr, FEATURES], M.loc[self.te, FEATURES]
+        self.X, self.Xte = M.loc[self.tr], M.loc[self.te]
         self.A = d.loc[self.tr, ANCHOR], d.loc[self.te, ANCHOR]
 
     def job(self, id_: tuple, **kw) -> dict:
@@ -475,9 +484,9 @@ class Fold:
         return {**self.job(id_, **kw), "X": self.X.join(self.A[0]), "Xte": self.Xte.join(self.A[1]), "y": self.y_raw}
 
 
-def design(d: pd.DataFrame, roles: np.ndarray) -> pd.DataFrame:
-    return pd.concat([d[[f for f in FEATURES if f not in ROLE_COLS]],
-                      pd.DataFrame(roles, columns=ROLE_COLS, index=d.index)], axis=1)[FEATURES].astype(float)
+def design(d: pd.DataFrame, roles: np.ndarray, features: list[str] = FEATURES) -> pd.DataFrame:
+    return pd.concat([d[[f for f in features if f not in ROLE_COLS]],
+                      pd.DataFrame(roles, columns=ROLE_COLS, index=d.index)], axis=1)[features].astype(float)
 
 
 def inner_split(groups: np.ndarray) -> list[tuple[np.ndarray, np.ndarray]]:
@@ -555,19 +564,20 @@ def apply_offsets(o: pd.DataFrame, lo, hi) -> pd.DataFrame:
     return o
 
 
-def collect(d: pd.DataFrame, idx: pd.Index, level, res: dict, key: tuple, smear) -> pd.DataFrame:
+def collect(d: pd.DataFrame, idx: pd.Index, level, res: dict, key: tuple, smear,
+            pillars: dict[str, list[str]] = PILLARS) -> pd.DataFrame:
     """Predictions of one fold in nominal log EUR. The median is never moved to repair a quantile crossing."""
     get = lambda q: res[(*key, q)]["pred"] + level
     o = pd.DataFrame({"y": d.loc[idx, "y"], "p50": get("p50"), "p50_raw": get("p50"), "l2": get("l2"),
                       "huber": get("huber") if (*key, "huber") in res else np.nan,
-                      "anchored": res[(*key, "anchored")]["pred"]}, index=idx)
+                      "anchored": res[(*key, "anchored")]["pred"] if (*key, "anchored") in res else np.nan}, index=idx)
     lo, hi = get("p20"), get("p80")
     o["crossed"] = ((lo > o["p50"]) | (hi < o["p50"])).astype(int)
     o["raw_p20"], o["raw_p80"] = np.minimum(lo, o["p50"]), np.maximum(hi, o["p50"])
     o["log_mean_eur"] = o["l2"] + np.log(smear)
     C = res[(*key, "p50")]["contrib"]
-    col = {f: i for i, f in enumerate(FEATURES)}
-    for p, fs in PILLARS.items():
+    col = {f: i for i, f in enumerate(f for fs in pillars.values() for f in fs)}
+    for p, fs in pillars.items():
         o[f"shap_{p}"] = C[:, [col[f] for f in fs]].sum(1)
     o["shap_base_value"] = C[:, -1] + level
     o["drift_correction"] = 0.0
@@ -1098,6 +1108,7 @@ def evaluation(d: pd.DataFrame, o: pd.DataFrame, bench: dict[str, pd.Series], ta
         "by_actual_value_bracket": split(full, bracket(np.exp(r["y"]))),
         "by_predicted_value_bracket": split(full, bracket(np.exp(r["p50"]))),
         "by_macro_pos": split(full, d.loc[r.index, "macro_pos"].fillna("unresolved")),
+        "by_league": split(full, d.loc[r.index, "primary_league"]),
         "by_age": split(full, pd.cut(d.loc[r.index, "age_june30"], [0, 20, 23, 26, 29, 32, 35, 50]).astype(str)),
         "raw_quantiles_before_calibration": {"overall": raw(r), "by_season": split(raw, r["season"])},
         "fringe_under_900_min": full(o[o["population"] == "fringe"])}
