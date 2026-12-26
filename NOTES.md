@@ -152,11 +152,11 @@ Rebuild with `python -m src.valuation_and_age_curves` (~2 min; ~20 s when identi
 - Differences between positions are mostly within noise, so position and role curves are shrunk strongly towards the pooled curve. Similar role peaks reflect that shrinkage and are not evidence that roles age alike.
 - The performance index is a price-free composite of same-season z-scores by position. A market-weighted version is steadier from year to year but uses prices, so it could not be compared with the value curve fairly. It peaks at 24.6.
 - Performance transitions need the same position in both seasons. Otherwise wingers relabelled as full-backs appear to improve because the comparison group changes; this first produced a false winger peak at 32 (*exploratory*).
-- Value changes are net of the price index. Removing the COVID transitions leaves the peak at 26.5. The curves for 2017-2021 and 2022-2024 correlate at 0.99, and the largest peak shift is 0.5 years.
+- Value changes are net of the price index. Removing the COVID transitions leaves the peak at 26.5. The value curves for 2017-2021 and 2022-2024 correlate at 0.99, and the largest peak shift is 0.5 years. The performance curve is less stable: 0.90, with the pooled peak moving from 23.5 to 24.4.
 - Requiring 900 minutes in both seasons still hides players who lost their place. Counting anyone with Big 5 minutes the next season moves the value peak to 25.9, so `expected_val_retention_*` is somewhat optimistic.
 
 **Signals**
-- `confidence_score` = 40% EB reliability (touch and pass weights excluded), 40% interval tightness, 20% data completeness. It is cut below 900 minutes and for prices older than 180 days. Median error falls from 0.39 in the lowest band to 0.25 in the highest.
+- `confidence_score` = 40% EB reliability (touch and pass weights excluded), 40% interval tightness, 20% data completeness. It is cut below 900 minutes and for prices older than 180 days. Median error falls from 0.38 in the lowest band to 0.25 in the highest.
 - SHAP values are LightGBM's built-in exact TreeSHAP (`pred_contrib`), the routine `shap.TreeExplainer` calls for LightGBM; the `shap` package is not installed.
 - `gca` has no Empirical Bayes version in Session 2, so shot-creating actions stand in for it.
 
@@ -226,7 +226,7 @@ Run order after any rebuild: `roles_and_conversion`, `player_history`, `understa
 
 - The player bootstrap cannot separate the variants (every RMSE difference CI includes 0). Across refits with other seeds C beat A in all 36 pairings on RMSE and on the largest bias, so it was adopted. The gain is about 0.5%.
 - **The accuracy gain is not a league effect.** The control adds the same percentiles computed over all five leagues together and does at least as well. League information only makes the per-league bias slightly smaller.
-- The Premier League is still undervalued by 6% and La Liga overvalued by 5%. `Sell-High` therefore remains more common in the Premier League (29% vs 14-19% elsewhere): compare within a league, or control for it in Session 4.
+- The Premier League is still undervalued by 6% and La Liga overvalued by 5%. `Sell-High` therefore remains more common in the Premier League (28% vs 14-19% elsewhere): compare within a league, or control for it in Session 4.
 - 14% of regulars changed tier against the previous version (gap correlation 0.99).
 
 ## Injuries, Career Workload & Set Pieces (between Sessions 3 and 4)
@@ -268,7 +268,7 @@ Build with `python -m src.player_history` (~10 s), test the valuation with `pyth
 | < 1,500 | 700 | 26.7 | 11.1% | 1,457 | 33% |
 | 1,500-3,000 | 310 | 36.5 | 15.6% | 1,741 | 23% |
 | 3,000-5,000 | 295 | 38.4 | 14.7% | 1,863 | 21% |
-| 5,000+ | 214 | 42.1 | 17.8% | 2,294 | 12% |
+| 5,000+ | 214 | 42.1 | 17.8% | 2,294 | 13% |
 
 | 5,000+ against < 1,500 (95% CI, clustered by player) | Season, age, position | + price and league at 21 | + injuries and other minutes before 21 |
 |---|---|---|---|
@@ -355,7 +355,7 @@ Build with `python -m src.understat_shots` (~20 s, needs `pyreadr`), test the va
 ## Goalkeepers & Out-of-Possession Layer (between Sessions 3 and 4)
 Run in this order, and again after `build_warehouse`, which replaces the whole database: `python -m src.gk_pipeline` (6 s), `src.gk_valuation` (~1.5 min), `src.team_possession_oop` (~30 s), `src.ip_roles` (~14 s), `src.check_gk_and_oop` (~50 s, 77 gates). Numbers: `outputs/reports/gk_and_oop_audit.json`. New tables only: `gk_season_master`, `gk_season_injuries` (1,634 rows each), `gk_roles` (956), `gk_valuation_oof` (596), `team_season_possession` (780), `player_oop_profile` and `player_ip_roles` (19,741 each). The 27 existing tables are compared by SHA-256 with `outfield_table_hashes.json`, taken before the first write; after a deliberate rebuild run the check with `--rebaseline`.
 
-**Goalkeeper sources.** Season tables from `worldfootballR_data` for 2017-18 to 2023-24, `players_data-2024_2025.csv` for 2024-25 (all league matches played, 120 keepers with 900+ minutes in the file).
+**Goalkeeper sources.** Season tables from `worldfootballR_data` for 2017-18 to 2023-24, `players_data-2024_2025.csv` for 2024-25 (all league matches played; 119 keepers with 900+ minutes, in 120 rows of the file because Brice Samba is listed for two clubs).
 - 1,634 goalkeeper-seasons, 956 with 900+ minutes. Regulars: 100% have keeper stats and a Transfermarkt link, 99.7% a market value. All rows: 99.9% and 99.9%. Not linked: Alejandro Primo (90 min) and Churripi (244 min).
 - The French and Italian match-level *player* files contain defence tables up to 2022-23. Their *team* files are used instead, with the defence rows naming the keeper.
 - Five stints lack stats in the season tables. Four were summed from match files (Robert Sánchez at Brighton, Léo Jardim twice, Luís Maximiano). Tommaso Martinelli (90 min) stays NULL.
@@ -366,7 +366,7 @@ Run in this order, and again after `build_warehouse`, which replaces the whole d
 **2019-20.** 442 team-matches after 30 June 2020 are subtracted, both stats and minutes (40,225 minutes, 93 keepers), so rates are not depressed: shots faced per 90 are 0.998 of the full season. Six rows were named from Transfermarkt and 20 split by minutes between two keepers. **Fallback:** passing by length, progressive distance and touches exist only as season totals. They keep the July-August matches with full-season minutes. The same holds for outfield defending in `player_oop_profile`.
 
 **Goalkeeper roles.** Fits are weighted means of percentiles among the season's Big 5 regulars (`RECIPES` in `gk_pipeline.py`), one label per axis: Ball-Playing / Balanced / No-Nonsense and Sweeper / Line-Holding. Priors use seasons up to t only.
-- Next-season Spearman (554 pairs): passing roles 0.75, sweeping 0.52, **shot-stopping 0.18**. One season of PSxG+/- says little about the next: a raw +0.43 per 90 is stored as +0.14.
+- Next-season Spearman (554 pairs): passing roles 0.75-0.76, sweeping 0.52, **shot-stopping 0.18**. One season of PSxG+/- says little about the next: a raw +0.43 per 90 is stored as +0.14.
 - After a change of club (99 pairs) sweeping falls to 0.18, so it mostly describes the team. Passing roles keep 0.42-0.57.
 
 **Goalkeeper valuation.** Forward only, 593 priced regulars 2020-21 to 2024-25, trained on 360 to 837 rows. Models predict the change from last year's price. 10 seeds; hyper-parameters by player-grouped CV inside the training window.
@@ -391,14 +391,14 @@ Run in this order, and again after `build_warehouse`, which replaces the whole d
 - 60 repeated team rows were removed (matches listed under two URLs and the 2022-23 Spezia - Verona play-off).
 
 **Outfield profile.** `PAdj per 90 = actions / sum over clubs of (minutes / 90 x (opp_poss_pct / 50)^b)`. Priors and percentiles stay inside season and position (percentiles also inside the league), so the fall in recoveries from 5.2 to 4.0 per 90 does not affect them.
-- **The first version used b = 1 (linear) and over-corrected.** `b` is now fitted per action and position (Poisson, regulars of seasons <= t). In 2024-25 it runs from 1.2 for centre-backs' clearances through about 0 for midfielders' recoveries to -1.0 for midfielders' high tackles. Touch shares get the same correction on the logit scale (`padj_touch_share_*`). Raw `*_p90` and share columns are kept.
+- **The first version used b = 1 (linear) and over-corrected.** `b` is now fitted per action and position (Poisson, regulars of seasons <= t). In 2024-25 it is, for example, 1.2 for centre-backs' clearances, -0.1 for midfielders' recoveries and -1.0 for midfielders' high tackles. Touch shares get the same correction on the logit scale (`padj_touch_share_*`). Raw `*_p90` and share columns are kept.
 
 | Spearman with opponent possession | None | Linear (before) | Fitted (now) |
 |---|---|---|---|
 | Recoveries | -0.03 | -0.44 | -0.01 |
 | Tackles, attacking third | -0.13 | -0.27 | -0.01 |
 | Tackles, middle third | -0.01 | -0.22 | -0.02 |
-| Clearances | 0.33 | 0.08 | 0.02 |
+| Clearances | 0.33 | 0.08 | 0.01 |
 | Fit: Pressing FB/WB | -0.25 | -0.52 | -0.02 |
 | Fit: Pressing Midfielder | -0.19 | -0.45 | 0.01 |
 
@@ -446,7 +446,7 @@ Rebuild with `python -m src.backtest_and_audit` (~40 s), verify with `python -m 
 
 **2a. Real fees** (844 paid deals of rated players, 2022-23 to 2024-25; loans carry a fee of 0 and drop out)
 - **No simple difference:** median fee / prior price is 0.91 for undervalued and 0.90 for overvalued players (+1.4%, -10.7 to 16.2). With age, position, league and price held fixed the gap has a small effect (0.142, 0.021 to 0.263, p = 0.02).
-- **Fair value predicts fees worse than the listed price:** log RMSE 0.836 against 0.710 (difference 0.125, 0.092 to 0.159). In one regression with the price it still adds a little (0.127, p just under 0.05).
+- **Fair value predicts fees worse than the listed price:** log RMSE 0.836 against 0.710 (difference 0.125, 0.092 to 0.159). The listed price is the last one before the deal; the one from the same date as the fair value scores 0.743, still better. In one regression with the price it still adds a little (0.127, p just under 0.05).
 
 **2b. Winter premium**, fee / price just before the deal, 2022-23 to 2024-25
 
@@ -477,7 +477,7 @@ Rebuild with `python -m src.backtest_and_audit` (~40 s), verify with `python -m 
 - **Not supported.** The raw links disappear once similar players are compared. Muscle-injury days stay positive (+11.7, p = 0.06, when current minutes and past injuries are also held fixed): undecided, one of 11 outcomes.
 - **Horizon:** the cohorts are 23 to 28 on 30 June 2025. Burnout at 28-30 cannot be seen. National-team minutes are missing.
 
-**4a. What repeats next season** (Spearman inside season and position, 6,270 pairs; goalkeepers 554)
+**4a. What repeats next season** (Spearman inside season and position, 6,270 pairs, 3,541 for the valuation gap; goalkeepers 554)
 
 | Signal | All | After a change of club |
 |---|---|---|
