@@ -403,7 +403,7 @@
       "expected": "joined, valued, minutes within 60, goals within 1"
     }
   ],
-  "database_mb": 284.2,
+  "database_mb": 308.6,
   "table_rows": {
     "fbref_stints": 20760,
     "fbref_player_seasons": 19741,
@@ -435,9 +435,10 @@
     "gk_season_master": 1634,
     "gk_season_injuries": 1634,
     "gk_roles": 956,
+    "gk_valuation_oof": 596,
     "team_season_possession": 780,
     "player_oop_profile": 19741,
-    "gk_valuation_oof": 596
+    "player_ip_roles": 19741
   },
   "kpis": {
     "season_coverage": [

@@ -1,6 +1,6 @@
-"""Acceptance gate for the goalkeeper and out-of-possession tables.
+"""Acceptance gate for the goalkeeper, in-possession and out-of-possession tables.
 
-Run:  python -m src.check_gk_and_oop      (~40 s; exit code 1 if any gate fails)
+Run:  python -m src.check_gk_and_oop      (~45 s; exit code 1 if any gate fails)
 
 Tables are rebuilt from the sources and compared, with every SQL column and every raw file that is opened on record. Existing outfield tables
 are compared with a content hash taken before this layer was first written. After a deliberate rebuild of Sessions 1-4, store a new
@@ -13,20 +13,22 @@ import hashlib
 import json
 import sqlite3
 import sys
+from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
 import pandas as pd
 
 from src import gk_pipeline as gk
 from src import gk_valuation as gv
+from src import ip_roles as ip
 from src import player_history as ph
 from src import team_possession_oop as tp
 from src import valuation_and_age_curves as va
 from src.check_roles import Gates, show
 
 KEY, REG = va.KEY, va.REGULAR_MIN
-NEW = ["gk_season_master", "gk_season_injuries", "gk_roles", "gk_valuation_oof", "team_season_possession", "player_oop_profile"]
-MODULES = ["gk_pipeline", "gk_valuation", "team_possession_oop"]
+NEW = ["gk_season_master", "gk_season_injuries", "gk_roles", "gk_valuation_oof", "team_season_possession", "player_oop_profile", "player_ip_roles"]
+MODULES = ["gk_pipeline", "gk_valuation", "team_possession_oop", "ip_roles"]
 CAUSAL = 2022
 DB = f"file:{va.DB_PATH.as_posix()}?mode=ro"
 REFERENCE = va.REPORT_DIR / "outfield_table_hashes.json"
@@ -251,11 +253,14 @@ def check_possession(g: Gates, t: dict[str, pd.DataFrame], built: tuple, audit: 
         g.add(f"{name} reproduces from the sources", ok, why, "identical")
     g.add("one profile per outfield player-season", len(o) == len(ps) == len(o[KEY].drop_duplicates().merge(ps, on=KEY)), len(o), str(len(ps)))
     j = st.merge(p[["season_start", "team", "opp_poss_pct"]], on=["season_start", "team"])
-    j["e"] = j["min"] / 90 * j["opp_poss_pct"] / 50
-    h = j.groupby(KEY)[["e", "tackles_def_3rd", "tackles_att_3rd", "defense_clr", "performance_recov"]].sum(min_count=1).reset_index().merge(o, on=KEY)
-    h = h[h["min"].ge(REG)]
-    e = max(float((h[a] / h["e"] - h[f"padj_{b}_p90"]).abs().max()) for a, b in (("tackles_def_3rd", "tkl_def_3rd"), ("tackles_att_3rd", "tkl_att_3rd"), ("defense_clr", "clr"), ("performance_recov", "recov")))
-    g.add("PAdj formula recomputed independently", e < 1e-9, f"{e:.0e}", "0")
+    j = j.merge(o[KEY + ["macro_pos"]], on=KEY)
+    e = 0.0
+    for a, b in (("tackles_def_3rd", "tkl_def_3rd"), ("tackles_att_3rd", "tkl_att_3rd"), ("defense_clr", "clr"), ("performance_recov", "recov")):
+        x = audit["padj_exponents"][b]
+        j["e"] = j["min"] / 90 * (j["opp_poss_pct"] / 50) ** np.array([x[q if isinstance(q, str) else "unresolved"][str(t0)] for q, t0 in zip(j["macro_pos"], j["season_start"])])
+        h = j.groupby(KEY)[["e", a]].sum(min_count=1).reset_index().merge(o[o["min"].ge(REG)], on=KEY)
+        e = max(e, float((h[a] / h["e"] - h[f"padj_{b}_p90"]).abs().max()))
+    g.add("PAdj formula recomputed independently from the published exponents", e < 1e-4, f"{e:.0e}", "< 1e-4 (exponents rounded)")
     cols = [c for c in o if c.startswith("eb_") or c.endswith("_lg_pos_pct")]
     bad = int((~np.isfinite(o[cols].to_numpy(float))).sum())
     g.add("NaN/inf in EB metrics and percentiles", bad == 0, f"{bad} in {len(cols)} columns", "0")
@@ -272,6 +277,104 @@ def check_possession(g: Gates, t: dict[str, pd.DataFrame], built: tuple, audit: 
     g.add("recovery drift gone from the percentiles", r.sub(50).abs().max() < 1, f"raw {raw.iloc[0]:.1f} -> {raw.iloc[-1]:.1f}, percentile {r.min():.1f}-{r.max():.1f}", "50 +/- 1")
 
 
+def oop_until(last: int) -> pd.DataFrame:
+    inp = {k: x[x["season_start"].le(last)].reset_index(drop=True) for k, x in tp.load_inputs().items()}
+    d = tp.load_matches()
+    return tp.build(inp, d[d["season_start"].le(last)])[1]
+
+
+def ip_until(last: int) -> pd.DataFrame:
+    d = ip.load()
+    return ip.build(d=d[d["season_start"].le(last)].reset_index(drop=True))
+
+
+def check_oop_roles(g: Gates, o: pd.DataFrame, early: pd.DataFrame) -> None:
+    r = o[o["reliable_sample"].eq(1) & o["macro_pos"].notna()]
+    cb = r[r["macro_pos"].eq("CB")]
+    n = cb["oop_role"].value_counts()
+    g.add("both centre-back out-of-possession roles present, every regular scored", set(n.index) == {"Stepping / Aggressive CB", "Covering / Holding CB"} and n.min() > 0.2 * len(cb)
+          and cb[["fit_stepping_cb", "fit_covering_cb"]].notna().all().all(), n.to_dict(), "2 roles, each > 20%")
+    a = cb.groupby("oop_role")[["tkl_mid_3rd_p90", "int_p90", "duels_p90", "clr_p90", "challenges_tkl_pct"]].mean()
+    s, c = a.loc["Stepping / Aggressive CB"], a.loc["Covering / Holding CB"]
+    g.add("raw rates agree with the centre-back labels", (s[:3] > c[:3]).all() and (c[3:] > s[3:]).all(), a.round(2).T.to_dict(), "stepping: tackles, int, duels")
+    raw = [f"{m}_p90" for m in tp.PADJ]
+    g.add("raw per-90 columns kept beside the adjusted ones", all(x in o and f"padj_{x}" in o for x in raw) and all(x in o and f"padj_{x}_lg_pos_pct" in o for x in tp.SHARES), len(raw) + len(tp.SHARES), "all")
+    rates, fits = tp.residual_correlation(r, [f"padj_{x}" for x in raw] + [f"eb_padj_{x}" for x in tp.SHARES]), tp.residual_correlation(r, tp.FITS)
+    for name, x, limit in (("adjusted metrics", rates, 0.05), ("out-of-possession fits", fits, 0.08)):
+        k = max(x, key=lambda v: abs(x[v]))
+        g.add(f"{name}: rank correlation with opponent possession", abs(x[k]) < limit, f"largest {x[k]:+.3f} ({k})", f"|r| < {limit}")
+    by = {(k, p): v for k, q in tp.residual_correlation(r, [f"padj_{x}" for x in raw] + tp.FITS, by_position=True).items() for p, v in q.items()}
+    k = max(by, key=lambda v: abs(by[v]))
+    g.add("the same inside every position", abs(by[k]) < 0.10, f"largest {by[k]:+.3f} {k}", "|r| < 0.1")
+    top = r[r["opp_poss_pct"].le(42)][["fit_pressing_fb", "fit_pressing_mid", "fit_stepping_cb"]].mean()
+    g.add("dominant clubs (opponents under 42%) not inflated in active roles", top.between(45, 55).all(), top.round(1).to_dict(), "45-55, average is 50")
+    ok, why = same(early, o[o["season_start"].le(CAUSAL)])
+    g.add(f"exponents and profile to {CAUSAL} unchanged when later seasons are deleted", ok, why, "identical")
+
+
+IP_ROLES = {     # the specification, written out here on purpose instead of being imported
+    "CB": ["Ball-Playing CB", "Advanced / Ball-Carrying CB", "Stopper / Aerial CB"], "FB": ["Attacking Wing-Back", "Inverted / Playmaking WB", "Defensive / Inside FB"],
+    "DM_CM": ["Deep-Lying Playmaker (DLP)", "Box-to-Box Midfielder", "Ball-Winning 6 / Destroyer", "Progressive / Channel 8"], "AM": ["Advanced Playmaker (#10)", "Second Striker (#10)"],
+    "W": ["Inside Forward", "Touchline Winger / Creator"], "CF": ["Target Forward", "Channel / Mobile Forward", "Deep-Lying Forward / False 9", "Poacher / Box Finisher"]}
+# role -> raw column in which its players must beat the rest of their group
+IP_CLAIMS = {"Ball-Playing CB": "prgp_p90", "Advanced / Ball-Carrying CB": "prgc_p90", "Stopper / Aerial CB": "aerial_won_p90", "Attacking Wing-Back": "crosses_p90",
+             "Inverted / Playmaking WB": "passes_final_third_p90", "Defensive / Inside FB": "clr_p90", "Deep-Lying Playmaker (DLP)": "switches_p90", "Box-to-Box Midfielder": "touches_att_pen_p90",
+             "Ball-Winning 6 / Destroyer": "tkl_plus_int_p90", "Progressive / Channel 8": "prgc_p90", "Advanced Playmaker (#10)": "through_balls_p90", "Second Striker (#10)": "npxg_p90",
+             "Inside Forward": "npxg_p90", "Touchline Winger / Creator": "crosses_p90", "Target Forward": "aerial_won_p90", "Channel / Mobile Forward": "take_ons_att_p90",
+             "Deep-Lying Forward / False 9": "prgp_p90", "Poacher / Box Finisher": "npxg_p90"}
+
+
+def check_ip(g: Gates, t: pd.DataFrame, built: pd.DataFrame, early: pd.DataFrame) -> None:
+    con = sqlite3.connect(DB, uri=True)
+    ps = pd.read_sql(f"SELECT m.fbref_player_uid, m.season_start, m.min AS minutes, r.macro_pos AS mp, m.primary_lineup_position AS lp, {', '.join(f'm.{c}' for c in sorted(set(IP_CLAIMS.values())))}"
+                     " FROM player_season_master m JOIN player_tactical_roles r USING (fbref_player_uid, season_start)", con)
+    con.close()
+    g.add("player_ip_roles: one row per outfield player-season", len(t) == len(ps) == len(t.merge(ps, on=KEY)) and not t.duplicated(KEY).any(), len(t), str(len(ps)))
+    ok, why = same(built, t)
+    g.add("player_ip_roles reproduces from the sources", ok, why, "identical")
+    ok, why = same(early, t[t["season_start"].le(CAUSAL)])
+    g.add(f"player_ip_roles to {CAUSAL} unchanged when later seasons are deleted", ok, why, "identical")
+    want = {(k, x) for k, v in IP_ROLES.items() for x in v}
+    have = {(v["group"], v["label"]) for v in ip.ROLES.values()}
+    g.add("the 18 specified roles have a recipe", have == want and len(ip.ROLES) == 18, len(have & want), "18")
+    g.add("in-possession weights positive and sum to 1", all(abs(sum(v["weights"].values()) - 1) < 1e-9 and min(v["weights"].values()) > 0 for v in ip.ROLES.values()), "18 recipes", "1.0")
+    r = t[t["min"].ge(REG) & t["ip_role_status"].eq("scored")]
+    n = r.groupby(["season_start", "ip_role"]).size().unstack(fill_value=0)
+    g.add("all 18 roles are somebody's primary role in every season", set(n.columns) == {x for _, x in want} and n.shape == (8, 18) and n.min().min() >= 5, f"smallest cell {n.min().min()} ({n.min().idxmin()})", ">= 5 players")
+    open_ = t[t["min"].ge(REG) & t["ip_role_status"].ne("scored")]
+    g.add("900+ minute rows without a score", len(open_) <= 1 and open_["macro_pos"].isna().all(), open_[["player", "season_label"]].to_dict("records"), "only without a known position")
+    bad, cells = 0, []
+    for k, v in ip.ROLES.items():
+        i = r["ip_group"].eq(v["group"])
+        x = r.loc[i, f"fit_{k}"].to_numpy(float)
+        bad += int((~np.isfinite(x)).sum()) + int(r.loc[~i, f"fit_{k}"].notna().sum())
+        cells.append(x)
+    pct = r[[ip.pct_col(m) for m in ip.METRICS]].to_numpy(float)
+    x = np.concatenate(cells)
+    g.add("NaN/inf in fits and percentiles of 900+ minute rows, or fits outside the own group", bad + int((~np.isfinite(pct)).sum()) == 0, bad + int((~np.isfinite(pct)).sum()), "0")
+    g.add("in-possession fits and percentiles within 0-100", x.min() >= 0 and x.max() <= 100 and pct.min() >= 0 and pct.max() <= 100, f"{x.min():.1f}-{x.max():.1f}", "0-100")
+    inf = int(np.isinf(t.select_dtypes("number").to_numpy(float)).sum())
+    g.add("inf anywhere in player_ip_roles", inf == 0, inf, "0")
+    low = t[t["min"].lt(REG)]
+    g.add("under 900 minutes: no fit, no label, flagged", low[ip.FITS].isna().all().all() and low["ip_role"].isna().all() and low["ip_role_status"].eq("low_sample").all() and low["reliable_sample"].eq(0).all(), len(low), "all NULL")
+    m = r.merge(ps, on=KEY)
+    group = m["mp"].where(m["mp"].ne("AM_W"), np.where(m["lp"].isin(["Attacking Midfield", "Second Striker"]), "AM", "W"))
+    fits = all(b in IP_ROLES[a] and c in IP_ROLES[a] and b != c for a, b, c in zip(group, m["ip_role"], m["ip_role_secondary"]))
+    g.add("primary and secondary label belong to the player's position", fits and group.eq(m["ip_group"]).all(), f"{len(m)} rows", "all")
+    recipes = json.loads(ip.AUDIT_JSON.read_text(encoding="utf-8"))["roles"]
+    e, top = 0.0, pd.Series(-1.0, index=r.index)
+    for k, v in recipes.items():
+        q = r[r["ip_group"].eq(v["group"])]
+        f = sum(w * (100 - q[f"{c[1:]}_lg_pos_pct"] if c[0] == "-" else q[f"{c}_lg_pos_pct"]) for c, w in v["weights"].items())
+        e = max(e, float((f - q[f"fit_{k}"]).abs().max()))
+        top[q.index] = np.maximum(top[q.index], f)
+    g.add("fits recomputed from the published recipes; the label is the highest fit", e < 1e-9 and np.allclose(top, r["ip_role_fit"]), f"{e:.0e}", "0")
+    wrong = [k for k, c in IP_CLAIMS.items() if not m.loc[m["ip_role"].eq(k), c].mean() > m.loc[m["ip_role"].ne(k) & m["ip_group"].eq(next(a for a, v in IP_ROLES.items() if k in v)), c].mean()]
+    g.add("raw statistics agree with each label", not wrong, wrong or "18/18", "above the rest of the position")
+    s = {v["role"]: v["spearman"] for v in ip.stability(t)["by_role"].values()}
+    g.add("fits repeat next season", min(s.values()) > 0.5, f"{min(s.values()):.2f} ({min(s, key=s.get)}) to {max(s.values()):.2f}", "every role > 0.5")
+
+
 def main() -> int:
     now = outfield_hashes()
     if "--rebaseline" in sys.argv:
@@ -286,9 +389,12 @@ def main() -> int:
     t = {x: pd.read_sql(f"SELECT * FROM {x} ORDER BY rowid", con) for x in NEW}
     con.close()
     audit = json.loads(gk.AUDIT_JSON.read_text(encoding="utf-8"))
+    pool = ProcessPoolExecutor(2)
+    early = pool.submit(oop_until, CAUSAL), pool.submit(ip_until, CAUSAL)
     with FileLog() as f:
         m2, r = gk.build_master(reads)
         built = tp.build(tp.load_inputs(reads), tp.load_matches())
+        built_ip = ip.build(reads)
         check_injuries(g, t)
         gv.load(reads)
     check_leakage(g, reads, f.seen)
@@ -296,8 +402,11 @@ def main() -> int:
     check_goalkeepers(g, t, m2)
     check_valuation(g, t, reads, audit)
     check_possession(g, t, built, audit)
+    check_oop_roles(g, t["player_oop_profile"], early[0].result())
+    check_ip(g, t["player_ip_roles"], built_ip, early[1].result())
+    pool.shutdown()
     res = pd.DataFrame(g.rows)
-    show("GOALKEEPER AND OUT-OF-POSSESSION GATES", res.assign(passed=res["passed"].map({True: "PASS", False: "FAIL"})))
+    show("GOALKEEPER, IN-POSSESSION AND OUT-OF-POSSESSION GATES", res.assign(passed=res["passed"].map({True: "PASS", False: "FAIL"})))
     ok = int(res["passed"].sum())
     gk.save_audit({"gates": {"passed": ok, "total": len(res)}})
     print(f"\n{ok}/{len(res)} gates passed")

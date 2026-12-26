@@ -1,0 +1,1434 @@
+{
+ "priors_at_bound": [
+  {
+   "season": 2019,
+   "group": "W",
+   "metric": "us_headed_xg",
+   "k": 200.0,
+   "bound": "cap"
+  },
+  {
+   "season": 2020,
+   "group": "W",
+   "metric": "us_headed_xg",
+   "k": 200.0,
+   "bound": "cap"
+  },
+  {
+   "season": 2021,
+   "group": "W",
+   "metric": "us_headed_xg",
+   "k": 200.0,
+   "bound": "cap"
+  },
+  {
+   "season": 2022,
+   "group": "CB",
+   "metric": "xag",
+   "k": 200.0,
+   "bound": "cap"
+  },
+  {
+   "season": 2023,
+   "group": "W",
+   "metric": "us_headed_xg",
+   "k": 200.0,
+   "bound": "cap"
+  }
+ ],
+ "smallest_reference_group": 10,
+ "roles": {
+  "ball_playing_cb": {
+   "group": "CB",
+   "label": "Ball-Playing CB",
+   "weights": {
+    "prgp": 0.25,
+    "passes_final_third": 0.2,
+    "pass_prg_dist": 0.15,
+    "long_cmp_pct": 0.15,
+    "switches": 0.1,
+    "pass_cmp_pct": 0.15
+   }
+  },
+  "carrying_cb": {
+   "group": "CB",
+   "label": "Advanced / Ball-Carrying CB",
+   "weights": {
+    "prgc": 0.3,
+    "carries_final_third": 0.2,
+    "carries_prg_dist": 0.15,
+    "take_ons_att": 0.1,
+    "prgr": 0.1,
+    "att_3rd_share": 0.15
+   }
+  },
+  "stopper_cb": {
+   "group": "CB",
+   "label": "Stopper / Aerial CB",
+   "weights": {
+    "aerial_won": 0.25,
+    "aerial_won_pct": 0.2,
+    "padj_clr": 0.2,
+    "us_headed_xg": 0.15,
+    "-prgp": 0.1,
+    "-prgc": 0.1
+   }
+  },
+  "attacking_wb": {
+   "group": "FB",
+   "label": "Attacking Wing-Back",
+   "weights": {
+    "att_3rd_share": 0.2,
+    "crosses": 0.15,
+    "crs_pa": 0.1,
+    "prgr": 0.15,
+    "prgc": 0.15,
+    "xag": 0.15,
+    "take_ons_att": 0.1
+   }
+  },
+  "inverted_wb": {
+   "group": "FB",
+   "label": "Inverted / Playmaking WB",
+   "weights": {
+    "prgp": 0.2,
+    "passes_final_third": 0.2,
+    "mid_3rd_share": 0.15,
+    "through_balls": 0.1,
+    "switches": 0.05,
+    "pass_cmp_pct": 0.1,
+    "-cross_share": 0.2
+   }
+  },
+  "defensive_fb": {
+   "group": "FB",
+   "label": "Defensive / Inside FB",
+   "weights": {
+    "def_3rd_share": 0.2,
+    "padj_clr": 0.2,
+    "padj_tkl_def_3rd": 0.15,
+    "padj_blocks": 0.1,
+    "aerial_won_pct": 0.1,
+    "-prgr": 0.15,
+    "-crosses": 0.1
+   }
+  },
+  "deep_lying_playmaker": {
+   "group": "DM_CM",
+   "label": "Deep-Lying Playmaker (DLP)",
+   "weights": {
+    "prgp": 0.2,
+    "passes_att": 0.15,
+    "passes_final_third": 0.15,
+    "pass_prg_dist": 0.1,
+    "switches": 0.1,
+    "long_cmp_pct": 0.1,
+    "-att_3rd_share": 0.2
+   }
+  },
+  "box_to_box": {
+   "group": "DM_CM",
+   "label": "Box-to-Box Midfielder",
+   "weights": {
+    "att_pen_share": 0.2,
+    "us_open_play_xg": 0.15,
+    "prgr": 0.1,
+    "prgc": 0.1,
+    "padj_tkl_int": 0.2,
+    "padj_recov": 0.15,
+    "aerial_won": 0.1
+   }
+  },
+  "ball_winning_6": {
+   "group": "DM_CM",
+   "label": "Ball-Winning 6 / Destroyer",
+   "weights": {
+    "padj_tkl_int": 0.3,
+    "challenges_tkl_pct": 0.1,
+    "padj_blocks": 0.1,
+    "padj_recov": 0.1,
+    "padj_fls": 0.1,
+    "aerial_won": 0.1,
+    "-prgp": 0.1,
+    "-att_3rd_share": 0.1
+   }
+  },
+  "progressive_8": {
+   "group": "DM_CM",
+   "label": "Progressive / Channel 8",
+   "weights": {
+    "prgc": 0.2,
+    "ppa": 0.15,
+    "prgr": 0.15,
+    "through_balls": 0.1,
+    "sca_pass_live": 0.15,
+    "carries_final_third": 0.1,
+    "att_3rd_share": 0.15
+   }
+  },
+  "advanced_playmaker": {
+   "group": "AM",
+   "label": "Advanced Playmaker (#10)",
+   "weights": {
+    "sca_pass_live": 0.2,
+    "xag": 0.15,
+    "ppa": 0.15,
+    "through_balls": 0.15,
+    "prgp": 0.2,
+    "passes_att": 0.15
+   }
+  },
+  "second_striker": {
+   "group": "AM",
+   "label": "Second Striker (#10)",
+   "weights": {
+    "us_open_play_xg": 0.25,
+    "att_pen_share": 0.25,
+    "sh": 0.15,
+    "npxg_per_sh": 0.1,
+    "us_headed_xg": 0.1,
+    "-passes_att": 0.15
+   }
+  },
+  "inside_forward": {
+   "group": "W",
+   "label": "Inside Forward",
+   "weights": {
+    "us_open_play_xg": 0.25,
+    "att_pen_share": 0.2,
+    "sh": 0.2,
+    "carries_pen_area": 0.1,
+    "npxg_per_sh": 0.1,
+    "-cross_share": 0.15
+   }
+  },
+  "touchline_winger": {
+   "group": "W",
+   "label": "Touchline Winger / Creator",
+   "weights": {
+    "crosses": 0.2,
+    "crs_pa": 0.1,
+    "take_ons_att": 0.2,
+    "xag": 0.15,
+    "sca_pass_live": 0.1,
+    "prgc": 0.15,
+    "-att_pen_share": 0.1
+   }
+  },
+  "target_forward": {
+   "group": "CF",
+   "label": "Target Forward",
+   "weights": {
+    "aerial_won": 0.3,
+    "aerial_won_pct": 0.15,
+    "us_headed_xg": 0.2,
+    "us_headed_share": 0.15,
+    "-take_ons_att": 0.1,
+    "-prgc": 0.1
+   }
+  },
+  "channel_forward": {
+   "group": "CF",
+   "label": "Channel / Mobile Forward",
+   "weights": {
+    "prgc": 0.2,
+    "take_ons_att": 0.2,
+    "carries_pen_area": 0.15,
+    "crosses": 0.15,
+    "carries_prg_dist": 0.15,
+    "offsides": 0.05,
+    "-aerial_won": 0.1
+   }
+  },
+  "false_nine": {
+   "group": "CF",
+   "label": "Deep-Lying Forward / False 9",
+   "weights": {
+    "prgp": 0.2,
+    "passes_att": 0.15,
+    "sca_pass_live": 0.15,
+    "through_balls": 0.15,
+    "xag": 0.1,
+    "mid_3rd_share": 0.15,
+    "-att_pen_share": 0.1
+   }
+  },
+  "poacher": {
+   "group": "CF",
+   "label": "Poacher / Box Finisher",
+   "weights": {
+    "us_open_play_xg": 0.3,
+    "att_pen_share": 0.25,
+    "npxg_per_sh": 0.2,
+    "sh": 0.15,
+    "-passes_att": 0.1
+   }
+  }
+ },
+ "groups": {
+  "CB": "Centre-back",
+  "FB": "Full-back / wing-back",
+  "DM_CM": "Defensive / central midfielder",
+  "AM": "Attacking midfielder (#10)",
+  "W": "Winger",
+  "CF": "Centre-forward (#9)"
+ },
+ "metrics": {
+  "prgp": {
+   "label": "Progressive passes",
+   "kind": "count",
+   "source": [
+    "prgp"
+   ]
+  },
+  "prgc": {
+   "label": "Progressive carries",
+   "kind": "count",
+   "source": [
+    "prgc"
+   ]
+  },
+  "prgr": {
+   "label": "Progressive passes received",
+   "kind": "count",
+   "source": [
+    "prgr"
+   ]
+  },
+  "passes_att": {
+   "label": "Passes attempted",
+   "kind": "count",
+   "source": [
+    "passes_att"
+   ]
+  },
+  "passes_final_third": {
+   "label": "Passes into the final third",
+   "kind": "count",
+   "source": [
+    "passes_final_third"
+   ]
+  },
+  "ppa": {
+   "label": "Passes into the box",
+   "kind": "count",
+   "source": [
+    "ppa"
+   ]
+  },
+  "crs_pa": {
+   "label": "Crosses into the box",
+   "kind": "count",
+   "source": [
+    "crs_pa"
+   ]
+  },
+  "crosses": {
+   "label": "Crosses",
+   "kind": "count",
+   "source": [
+    "crosses"
+   ]
+  },
+  "switches": {
+   "label": "Switches of play",
+   "kind": "count",
+   "source": [
+    "switches"
+   ]
+  },
+  "through_balls": {
+   "label": "Through balls",
+   "kind": "count",
+   "source": [
+    "through_balls"
+   ]
+  },
+  "sca_pass_live": {
+   "label": "Shot-creating open-play passes",
+   "kind": "count",
+   "source": [
+    "sca_pass_live"
+   ]
+  },
+  "carries_final_third": {
+   "label": "Carries into the final third",
+   "kind": "count",
+   "source": [
+    "carries_final_third"
+   ]
+  },
+  "carries_pen_area": {
+   "label": "Carries into the box",
+   "kind": "count",
+   "source": [
+    "carries_pen_area"
+   ]
+  },
+  "take_ons_att": {
+   "label": "Take-ons attempted",
+   "kind": "count",
+   "source": [
+    "take_ons_att"
+   ]
+  },
+  "aerial_won": {
+   "label": "Aerial duels won",
+   "kind": "count",
+   "source": [
+    "aerial_won"
+   ]
+  },
+  "sh": {
+   "label": "Shots",
+   "kind": "count",
+   "source": [
+    "sh"
+   ]
+  },
+  "offsides": {
+   "label": "Offsides (runs in behind)",
+   "kind": "count",
+   "source": [
+    "offsides"
+   ]
+  },
+  "xag": {
+   "label": "Expected assisted goals",
+   "kind": "sum",
+   "source": [
+    "xag",
+    "kp"
+   ]
+  },
+  "pass_prg_dist": {
+   "label": "Progressive passing distance",
+   "kind": "sum",
+   "source": [
+    "pass_prg_dist",
+    "passes_cmp"
+   ]
+  },
+  "carries_prg_dist": {
+   "label": "Progressive carrying distance",
+   "kind": "sum",
+   "source": [
+    "carries_prg_dist",
+    "carries"
+   ]
+  },
+  "us_open_play_xg": {
+   "label": "Open-play xG (Understat)",
+   "kind": "sum",
+   "source": [
+    "us_open_play_xg",
+    "us_open_play_shots"
+   ]
+  },
+  "us_headed_xg": {
+   "label": "Headed xG (Understat)",
+   "kind": "sum",
+   "source": [
+    "us_headed_xg",
+    "us_headed_shots"
+   ]
+  },
+  "pass_cmp_pct": {
+   "label": "Pass completion",
+   "kind": "prop",
+   "source": [
+    "passes_cmp",
+    "passes_att"
+   ]
+  },
+  "long_cmp_pct": {
+   "label": "Long-pass completion",
+   "kind": "prop",
+   "source": [
+    "long_cmp",
+    "long_att"
+   ]
+  },
+  "aerial_won_pct": {
+   "label": "Aerial duels won, share",
+   "kind": "prop",
+   "source": [
+    "aerial_won",
+    "aerial_duels"
+   ]
+  },
+  "att_pen_share": {
+   "label": "Share of touches in the box",
+   "kind": "prop",
+   "source": [
+    "touches_att_pen",
+    "touches_zone"
+   ]
+  },
+  "def_3rd_share": {
+   "label": "Share of touches in the own third",
+   "kind": "prop",
+   "source": [
+    "touches_def_3rd",
+    "touches_zone"
+   ]
+  },
+  "mid_3rd_share": {
+   "label": "Share of touches in the middle third",
+   "kind": "prop",
+   "source": [
+    "touches_mid_3rd",
+    "touches_zone"
+   ]
+  },
+  "att_3rd_share": {
+   "label": "Share of touches in the final third",
+   "kind": "prop",
+   "source": [
+    "touches_att_3rd",
+    "touches_zone"
+   ]
+  },
+  "cross_share": {
+   "label": "Crosses as a share of passes",
+   "kind": "prop",
+   "source": [
+    "crosses",
+    "passes_att"
+   ]
+  },
+  "npxg_per_sh": {
+   "label": "npxG per shot",
+   "kind": "own",
+   "source": []
+  },
+  "us_headed_share": {
+   "label": "Headed share of npxG (Understat)",
+   "kind": "own",
+   "source": []
+  },
+  "padj_tkl_int": {
+   "label": "Tackles + interceptions, possession-adjusted",
+   "kind": "own",
+   "source": []
+  },
+  "padj_clr": {
+   "label": "Clearances, possession-adjusted",
+   "kind": "oop",
+   "source": [
+    "padj_clr_p90"
+   ]
+  },
+  "padj_blocks": {
+   "label": "Blocks, possession-adjusted",
+   "kind": "oop",
+   "source": [
+    "padj_blocks_p90"
+   ]
+  },
+  "padj_recov": {
+   "label": "Recoveries, possession-adjusted",
+   "kind": "oop",
+   "source": [
+    "padj_recov_p90"
+   ]
+  },
+  "padj_tkl_def_3rd": {
+   "label": "Tackles in the own third, possession-adjusted",
+   "kind": "oop",
+   "source": [
+    "padj_tkl_def_3rd_p90"
+   ]
+  },
+  "padj_fls": {
+   "label": "Fouls, possession-adjusted",
+   "kind": "oop",
+   "source": [
+    "padj_fls_p90"
+   ]
+  },
+  "challenges_tkl_pct": {
+   "label": "Dribblers tackled, share",
+   "kind": "oop",
+   "source": [
+    "challenges_tkl_pct"
+   ]
+  }
+ },
+ "oop_roles": {
+  "stepping_cb": {
+   "label": "Stepping / Aggressive CB",
+   "macro_pos": [
+    "CB"
+   ],
+   "weights": {
+    "tkl_mid_3rd": 0.25,
+    "tkl_att_3rd": 0.15,
+    "int": 0.25,
+    "duels": 0.2,
+    "recov": 0.15
+   }
+  },
+  "covering_cb": {
+   "label": "Covering / Holding CB",
+   "macro_pos": [
+    "CB"
+   ],
+   "weights": {
+    "challenges_tkl_pct": 0.2,
+    "clr": 0.25,
+    "blocks": 0.2,
+    "touch_share_def_pen": 0.2,
+    "-fls": 0.1,
+    "-err": 0.05
+   }
+  },
+  "pressing_fb": {
+   "label": "Pressing FB/WB",
+   "macro_pos": [
+    "FB"
+   ],
+   "weights": {
+    "tkl_att_3rd": 0.3,
+    "tkl_mid_3rd": 0.2,
+    "int": 0.1,
+    "recov": 0.15,
+    "touch_share_att_3rd": 0.25
+   }
+  },
+  "holding_fb": {
+   "label": "Holding FB/WB",
+   "macro_pos": [
+    "FB"
+   ],
+   "weights": {
+    "tkl_def_3rd": 0.25,
+    "clr": 0.25,
+    "blocks": 0.15,
+    "touch_share_def_3rd": 0.25,
+    "aerial_won_pct": 0.1
+   }
+  },
+  "pressing_mid": {
+   "label": "Pressing Midfielder",
+   "macro_pos": [
+    "DM_CM"
+   ],
+   "weights": {
+    "tkl_att_3rd": 0.35,
+    "tkl_mid_3rd": 0.2,
+    "recov": 0.15,
+    "touch_share_att_3rd": 0.3
+   }
+  },
+  "screening_mid": {
+   "label": "Screening Midfielder",
+   "macro_pos": [
+    "DM_CM"
+   ],
+   "weights": {
+    "int": 0.3,
+    "blocks": 0.2,
+    "recov": 0.15,
+    "tkl_mid_3rd": 0.15,
+    "touch_share_mid_3rd": 0.2
+   }
+  },
+  "dropping_dm": {
+   "label": "Dropping DM",
+   "macro_pos": [
+    "DM_CM"
+   ],
+   "weights": {
+    "tkl_def_3rd": 0.25,
+    "clr": 0.3,
+    "touch_share_def_3rd": 0.35,
+    "aerial_won_pct": 0.1
+   }
+  },
+  "tracking_att": {
+   "label": "Tracking (Defensively Active)",
+   "macro_pos": [
+    "AM_W",
+    "CF"
+   ],
+   "weights": {
+    "tkl_def_3rd": 0.25,
+    "tkl_mid_3rd": 0.2,
+    "int": 0.15,
+    "recov": 0.15,
+    "blocks": 0.1,
+    "touch_share_def_3rd": 0.15
+   }
+  },
+  "outlet_att": {
+   "label": "Outlet (Stays High)",
+   "macro_pos": [
+    "AM_W",
+    "CF"
+   ],
+   "weights": {
+    "-tkl_def_3rd": 0.2,
+    "-tkl_mid_3rd": 0.15,
+    "-int": 0.1,
+    "-recov": 0.15,
+    "touch_share_att_3rd": 0.2,
+    "touch_share_att_pen": 0.2
+   }
+  }
+ },
+ "rows": {
+  "all": 19741,
+  "status": {
+   "scored": 11962,
+   "low_sample": 7778,
+   "position_unresolved": 1
+  },
+  "regulars_by_group": {
+   "DM_CM": 2799,
+   "CB": 2719,
+   "FB": 2342,
+   "W": 1679,
+   "CF": 1590,
+   "AM": 833
+  },
+  "regulars_without_group": [
+   {
+    "player": "Vagner Gonçalves",
+    "season_label": "2020-21",
+    "primary_club": "Metz",
+    "min": 967
+   }
+  ]
+ },
+ "role_counts": {
+  "AM": {
+   "Advanced Playmaker (#10)": 426,
+   "Second Striker (#10)": 407
+  },
+  "CB": {
+   "Stopper / Aerial CB": 1142,
+   "Advanced / Ball-Carrying CB": 870,
+   "Ball-Playing CB": 707
+  },
+  "CF": {
+   "Target Forward": 484,
+   "Channel / Mobile Forward": 412,
+   "Poacher / Box Finisher": 400,
+   "Deep-Lying Forward / False 9": 294
+  },
+  "DM_CM": {
+   "Progressive / Channel 8": 889,
+   "Ball-Winning 6 / Destroyer": 825,
+   "Deep-Lying Playmaker (DLP)": 751,
+   "Box-to-Box Midfielder": 334
+  },
+  "FB": {
+   "Attacking Wing-Back": 924,
+   "Defensive / Inside FB": 796,
+   "Inverted / Playmaking WB": 622
+  },
+  "W": {
+   "Touchline Winger / Creator": 869,
+   "Inside Forward": 810
+  }
+ },
+ "borderline_share": 0.18868082260491556,
+ "fit_spread": {
+  "ball_playing_cb": {
+   "sd": 21.49615581530231,
+   "p95": 86.96969696969697
+  },
+  "carrying_cb": {
+   "sd": 22.70238640942139,
+   "p95": 86.8158775090067
+  },
+  "stopper_cb": {
+   "sd": 18.84116653791089,
+   "p95": 80.08765822784811
+  },
+  "attacking_wb": {
+   "sd": 21.447743225876177,
+   "p95": 84.41642156862746
+  },
+  "inverted_wb": {
+   "sd": 19.519980874489217,
+   "p95": 84.23801886792451
+  },
+  "defensive_fb": {
+   "sd": 18.130027008637942,
+   "p95": 78.84035409035408
+  },
+  "deep_lying_playmaker": {
+   "sd": 20.193624910760562,
+   "p95": 81.87980769230768
+  },
+  "box_to_box": {
+   "sd": 13.227738689864701,
+   "p95": 71.28263403263405
+  },
+  "ball_winning_6": {
+   "sd": 17.157141273117073,
+   "p95": 76.53333333333333
+  },
+  "progressive_8": {
+   "sd": 23.03596568744898,
+   "p95": 88.34210526315789
+  },
+  "advanced_playmaker": {
+   "sd": 23.15479665112539,
+   "p95": 89.46666666666667
+  },
+  "second_striker": {
+   "sd": 19.998595547444303,
+   "p95": 82.26666666666667
+  },
+  "inside_forward": {
+   "sd": 20.71022921450783,
+   "p95": 84.46329331046309
+  },
+  "touchline_winger": {
+   "sd": 16.935795752903005,
+   "p95": 77.13095238095238
+  },
+  "target_forward": {
+   "sd": 21.78473158302969,
+   "p95": 85.41676201372998
+  },
+  "channel_forward": {
+   "sd": 22.5499111626767,
+   "p95": 86.45259638080252
+  },
+  "false_nine": {
+   "sd": 18.57719127038739,
+   "p95": 81.42857142857142
+  },
+  "poacher": {
+   "sd": 21.222822665971773,
+   "p95": 85.19642857142857
+  }
+ },
+ "stability": {
+  "by_role": {
+   "ball_playing_cb": {
+    "role": "Ball-Playing CB",
+    "group": "CB",
+    "pairs": 1540,
+    "spearman": 0.6919952832115543,
+    "pairs_new_club": 311,
+    "spearman_new_club": 0.449225288444231
+   },
+   "carrying_cb": {
+    "role": "Advanced / Ball-Carrying CB",
+    "group": "CB",
+    "pairs": 1540,
+    "spearman": 0.6686970204594835,
+    "pairs_new_club": 311,
+    "spearman_new_club": 0.560898702396083
+   },
+   "stopper_cb": {
+    "role": "Stopper / Aerial CB",
+    "group": "CB",
+    "pairs": 1540,
+    "spearman": 0.6715956746423832,
+    "pairs_new_club": 311,
+    "spearman_new_club": 0.5881893576459364
+   },
+   "attacking_wb": {
+    "role": "Attacking Wing-Back",
+    "group": "FB",
+    "pairs": 1237,
+    "spearman": 0.7212255040617304,
+    "pairs_new_club": 238,
+    "spearman_new_club": 0.6228830522901788
+   },
+   "inverted_wb": {
+    "role": "Inverted / Playmaking WB",
+    "group": "FB",
+    "pairs": 1237,
+    "spearman": 0.6724955621512438,
+    "pairs_new_club": 238,
+    "spearman_new_club": 0.4509910825712693
+   },
+   "defensive_fb": {
+    "role": "Defensive / Inside FB",
+    "group": "FB",
+    "pairs": 1237,
+    "spearman": 0.6600798671633544,
+    "pairs_new_club": 238,
+    "spearman_new_club": 0.5303387809216321
+   },
+   "deep_lying_playmaker": {
+    "role": "Deep-Lying Playmaker (DLP)",
+    "group": "DM_CM",
+    "pairs": 1538,
+    "spearman": 0.7960255268410897,
+    "pairs_new_club": 338,
+    "spearman_new_club": 0.7069933637232598
+   },
+   "box_to_box": {
+    "role": "Box-to-Box Midfielder",
+    "group": "DM_CM",
+    "pairs": 1538,
+    "spearman": 0.6901667893800413,
+    "pairs_new_club": 338,
+    "spearman_new_club": 0.6132929004355188
+   },
+   "ball_winning_6": {
+    "role": "Ball-Winning 6 / Destroyer",
+    "group": "DM_CM",
+    "pairs": 1538,
+    "spearman": 0.733225497996532,
+    "pairs_new_club": 338,
+    "spearman_new_club": 0.6790373384875573
+   },
+   "progressive_8": {
+    "role": "Progressive / Channel 8",
+    "group": "DM_CM",
+    "pairs": 1538,
+    "spearman": 0.7899104915718093,
+    "pairs_new_club": 338,
+    "spearman_new_club": 0.6597948268292974
+   },
+   "advanced_playmaker": {
+    "role": "Advanced Playmaker (#10)",
+    "group": "AM",
+    "pairs": 285,
+    "spearman": 0.688142249666899,
+    "pairs_new_club": 51,
+    "spearman_new_club": 0.5564379286023369
+   },
+   "second_striker": {
+    "role": "Second Striker (#10)",
+    "group": "AM",
+    "pairs": 285,
+    "spearman": 0.6640452737819011,
+    "pairs_new_club": 51,
+    "spearman_new_club": 0.5947511312217194
+   },
+   "inside_forward": {
+    "role": "Inside Forward",
+    "group": "W",
+    "pairs": 680,
+    "spearman": 0.7372797266225124,
+    "pairs_new_club": 115,
+    "spearman_new_club": 0.6217561385558902
+   },
+   "touchline_winger": {
+    "role": "Touchline Winger / Creator",
+    "group": "W",
+    "pairs": 680,
+    "spearman": 0.7035717147004795,
+    "pairs_new_club": 115,
+    "spearman_new_club": 0.6586219889186431
+   },
+   "target_forward": {
+    "role": "Target Forward",
+    "group": "CF",
+    "pairs": 807,
+    "spearman": 0.8148385445622577,
+    "pairs_new_club": 235,
+    "spearman_new_club": 0.7689919204860073
+   },
+   "channel_forward": {
+    "role": "Channel / Mobile Forward",
+    "group": "CF",
+    "pairs": 807,
+    "spearman": 0.8241185149785731,
+    "pairs_new_club": 235,
+    "spearman_new_club": 0.7125895744051529
+   },
+   "false_nine": {
+    "role": "Deep-Lying Forward / False 9",
+    "group": "CF",
+    "pairs": 807,
+    "spearman": 0.7208569664809529,
+    "pairs_new_club": 235,
+    "spearman_new_club": 0.5515774503783569
+   },
+   "poacher": {
+    "role": "Poacher / Box Finisher",
+    "group": "CF",
+    "pairs": 807,
+    "spearman": 0.6188794833932774,
+    "pairs_new_club": 235,
+    "spearman_new_club": 0.5274590816697717
+   }
+  },
+  "same_primary_label": {
+   "AM": {
+    "same_label": 0.7684210526315789,
+    "by_chance": 0.5109879963065558
+   },
+   "CB": {
+    "same_label": 0.6597402597402597,
+    "by_chance": 0.3404182830156856
+   },
+   "CF": {
+    "same_label": 0.6592317224287485,
+    "by_chance": 0.26103379813251154
+   },
+   "DM_CM": {
+    "same_label": 0.6196358907672301,
+    "by_chance": 0.273322894137422
+   },
+   "FB": {
+    "same_label": 0.6410670978172999,
+    "by_chance": 0.34163023822858785
+   },
+   "W": {
+    "same_label": 0.7308823529411764,
+    "by_chance": 0.5002595155709343
+   }
+  },
+  "pairs": 6087
+ },
+ "spearman_with_own_possession": {
+  "ball_playing_cb": 0.7188617430769717,
+  "carrying_cb": 0.36835790846951977,
+  "stopper_cb": -0.07107148538099967,
+  "attacking_wb": 0.28584222060087855,
+  "inverted_wb": 0.5089183513150305,
+  "defensive_fb": -0.2465749266977219,
+  "deep_lying_playmaker": 0.5165169003349458,
+  "box_to_box": 0.19655508339378028,
+  "ball_winning_6": -0.08477061045781978,
+  "progressive_8": 0.40273539291359856,
+  "advanced_playmaker": 0.5286449623042506,
+  "second_striker": 0.21874805738802794,
+  "inside_forward": 0.5005356754832169,
+  "touchline_winger": 0.25965600922892096,
+  "target_forward": -0.1552154448885238,
+  "channel_forward": 0.21195417953542667,
+  "false_nine": 0.2055763389422508,
+  "poacher": 0.42708984328201544
+ },
+ "leaders_2024_25": {
+  "Ball-Playing CB": [
+   {
+    "player": "Marquinhos",
+    "primary_club": "Paris S-G",
+    "min": 1725,
+    "fit": 98.125
+   },
+   {
+    "player": "Iñigo Martínez",
+    "primary_club": "Barcelona",
+    "min": 2490,
+    "fit": 96.1111111111111
+   },
+   {
+    "player": "Mario Gila",
+    "primary_club": "Lazio",
+    "min": 2741,
+    "fit": 94.93506493506494
+   }
+  ],
+  "Advanced / Ball-Carrying CB": [
+   {
+    "player": "Daley Blind",
+    "primary_club": "Girona",
+    "min": 2780,
+    "fit": 97.30158730158732
+   },
+   {
+    "player": "Alessandro Bastoni",
+    "primary_club": "Inter",
+    "min": 2401,
+    "fit": 96.88311688311687
+   },
+   {
+    "player": "Marcos Alonso",
+    "primary_club": "Celta Vigo",
+    "min": 2647,
+    "fit": 96.03174603174605
+   }
+  ],
+  "Stopper / Aerial CB": [
+   {
+    "player": "Charlie Cresswell",
+    "primary_club": "Toulouse",
+    "min": 2592,
+    "fit": 91.328125
+   },
+   {
+    "player": "Jubal",
+    "primary_club": "Auxerre",
+    "min": 2640,
+    "fit": 91.171875
+   },
+   {
+    "player": "Diego Coppola",
+    "primary_club": "Hellas Verona",
+    "min": 2927,
+    "fit": 87.79220779220779
+   }
+  ],
+  "Attacking Wing-Back": [
+   {
+    "player": "Nicola Zalewski",
+    "primary_club": "Roma",
+    "min": 968,
+    "fit": 93.6231884057971
+   },
+   {
+    "player": "Miguel Gutiérrez",
+    "primary_club": "Girona",
+    "min": 2458,
+    "fit": 91.10169491525424
+   },
+   {
+    "player": "Jeremie Frimpong",
+    "primary_club": "Leverkusen",
+    "min": 2314,
+    "fit": 90.95744680851065
+   }
+  ],
+  "Inverted / Playmaking WB": [
+   {
+    "player": "Joško Gvardiol",
+    "primary_club": "Manchester City",
+    "min": 3277,
+    "fit": 94.91071428571428
+   },
+   {
+    "player": "Alphonso Davies",
+    "primary_club": "Bayern Munich",
+    "min": 1560,
+    "fit": 91.38297872340428
+   },
+   {
+    "player": "Nuno Mendes",
+    "primary_club": "Paris S-G",
+    "min": 1676,
+    "fit": 91.1
+   }
+  ],
+  "Defensive / Inside FB": [
+   {
+    "player": "Omar El Hilali",
+    "primary_club": "Espanyol",
+    "min": 3153,
+    "fit": 87.03389830508475
+   },
+   {
+    "player": "Adam Obert",
+    "primary_club": "Cagliari",
+    "min": 1077,
+    "fit": 86.52173913043478
+   },
+   {
+    "player": "Valentin Rosier",
+    "primary_club": "Leganés",
+    "min": 2595,
+    "fit": 85.42372881355932
+   }
+  ],
+  "Deep-Lying Playmaker (DLP)": [
+   {
+    "player": "Manuel Locatelli",
+    "primary_club": "Juventus",
+    "min": 2822,
+    "fit": 95.1923076923077
+   },
+   {
+    "player": "Leandro Paredes",
+    "primary_club": "Roma",
+    "min": 1373,
+    "fit": 87.43589743589746
+   },
+   {
+    "player": "Pierre Højbjerg",
+    "primary_club": "Marseille",
+    "min": 2664,
+    "fit": 86.33333333333334
+   }
+  ],
+  "Box-to-Box Midfielder": [
+   {
+    "player": "Elliot Anderson",
+    "primary_club": "Nott'ham Forest",
+    "min": 2728,
+    "fit": 82.62295081967211
+   },
+   {
+    "player": "Eduardo Camavinga",
+    "primary_club": "Real Madrid",
+    "min": 1102,
+    "fit": 78.8888888888889
+   },
+   {
+    "player": "João Neves",
+    "primary_club": "Paris S-G",
+    "min": 1844,
+    "fit": 77.58333333333333
+   }
+  ],
+  "Ball-Winning 6 / Destroyer": [
+   {
+    "player": "Senne Lynen",
+    "primary_club": "Werder Bremen",
+    "min": 2733,
+    "fit": 84.23076923076923
+   },
+   {
+    "player": "Dario Essugo",
+    "primary_club": "Las Palmas",
+    "min": 1938,
+    "fit": 83.19444444444444
+   },
+   {
+    "player": "Soungoutou Magassa",
+    "primary_club": "Monaco",
+    "min": 1025,
+    "fit": 82.00000000000001
+   }
+  ],
+  "Progressive / Channel 8": [
+   {
+    "player": "Pedri",
+    "primary_club": "Barcelona",
+    "min": 2879,
+    "fit": 97.70833333333334
+   },
+   {
+    "player": "Luka Modrić",
+    "primary_club": "Real Madrid",
+    "min": 1827,
+    "fit": 95.69444444444444
+   },
+   {
+    "player": "Andy Diouf",
+    "primary_club": "Lens",
+    "min": 2225,
+    "fit": 93.75
+   }
+  ],
+  "Advanced Playmaker (#10)": [
+   {
+    "player": "Lazar Samardzic",
+    "primary_club": "Atalanta",
+    "min": 1169,
+    "fit": 94.6875
+   },
+   {
+    "player": "Florian Wirtz",
+    "primary_club": "Leverkusen",
+    "min": 2351,
+    "fit": 94.25925925925927
+   },
+   {
+    "player": "Bruno Fernandes",
+    "primary_club": "Manchester Utd",
+    "min": 3018,
+    "fit": 93.71428571428572
+   }
+  ],
+  "Second Striker (#10)": [
+   {
+    "player": "Nick Woltemade",
+    "primary_club": "Stuttgart",
+    "min": 1622,
+    "fit": 94.25925925925927
+   },
+   {
+    "player": "Oihan Sancet",
+    "primary_club": "Athletic Club",
+    "min": 1620,
+    "fit": 89.76190476190476
+   },
+   {
+    "player": "Ismaila Sarr",
+    "primary_club": "Crystal Palace",
+    "min": 2711,
+    "fit": 89.14285714285715
+   }
+  ],
+  "Inside Forward": [
+   {
+    "player": "Bradley Barcola",
+    "primary_club": "Paris S-G",
+    "min": 2181,
+    "fit": 97.11111111111113
+   },
+   {
+    "player": "Mohamed Salah",
+    "primary_club": "Liverpool",
+    "min": 3371,
+    "fit": 93.8888888888889
+   },
+   {
+    "player": "Vinicius Júnior",
+    "primary_club": "Real Madrid",
+    "min": 2253,
+    "fit": 91.53225806451611
+   }
+  ],
+  "Touchline Winger / Creator": [
+   {
+    "player": "Désiré Doué",
+    "primary_club": "Paris S-G",
+    "min": 1730,
+    "fit": 85.77777777777777
+   },
+   {
+    "player": "Matìas Soulé",
+    "primary_club": "Roma",
+    "min": 1781,
+    "fit": 85.3125
+   },
+   {
+    "player": "Michael Olise",
+    "primary_club": "Bayern Munich",
+    "min": 2334,
+    "fit": 85.00000000000001
+   }
+  ],
+  "Target Forward": [
+   {
+    "player": "Ludovic Ajorque",
+    "primary_club": "Brest",
+    "min": 2495,
+    "fit": 94.49999999999999
+   },
+   {
+    "player": "Paul Onuachu",
+    "primary_club": "Southampton",
+    "min": 1050,
+    "fit": 90.80645161290323
+   },
+   {
+    "player": "Milan Đurić",
+    "primary_club": "Monza",
+    "min": 1538,
+    "fit": 88.48484848484847
+   }
+  ],
+  "Channel / Mobile Forward": [
+   {
+    "player": "Kylian Mbappé",
+    "primary_club": "Real Madrid",
+    "min": 2907,
+    "fit": 97.02380952380952
+   },
+   {
+    "player": "Zito Luvumbo",
+    "primary_club": "Cagliari",
+    "min": 1606,
+    "fit": 96.21212121212119
+   },
+   {
+    "player": "Ousmane Dembélé",
+    "primary_club": "Paris S-G",
+    "min": 1730,
+    "fit": 95.99999999999999
+   }
+  ],
+  "Deep-Lying Forward / False 9": [
+   {
+    "player": "Danel Sinani",
+    "primary_club": "St. Pauli",
+    "min": 1250,
+    "fit": 90.76923076923077
+   },
+   {
+    "player": "Antoine Griezmann",
+    "primary_club": "Atlético Madrid",
+    "min": 2469,
+    "fit": 89.64285714285714
+   },
+   {
+    "player": "Jonas Wind",
+    "primary_club": "Wolfsburg",
+    "min": 1966,
+    "fit": 89.10256410256412
+   }
+  ],
+  "Poacher / Box Finisher": [
+   {
+    "player": "Erling Haaland",
+    "primary_club": "Manchester City",
+    "min": 2736,
+    "fit": 93.54838709677419
+   },
+   {
+    "player": "Robert Lewandowski",
+    "primary_club": "Barcelona",
+    "min": 2667,
+    "fit": 93.0952380952381
+   },
+   {
+    "player": "Gonçalo Ramos",
+    "primary_club": "Paris S-G",
+    "min": 1066,
+    "fit": 91.5
+   }
+  ]
+ },
+ "columns_read": [
+  "player_oop_profile.challenges_tkl_pct_lg_pos_pct",
+  "player_oop_profile.eb_padj_int_p90",
+  "player_oop_profile.eb_padj_tkl_att_3rd_p90",
+  "player_oop_profile.eb_padj_tkl_def_3rd_p90",
+  "player_oop_profile.eb_padj_tkl_mid_3rd_p90",
+  "player_oop_profile.fbref_player_uid",
+  "player_oop_profile.opp_poss_pct",
+  "player_oop_profile.padj_blocks_p90_lg_pos_pct",
+  "player_oop_profile.padj_clr_p90_lg_pos_pct",
+  "player_oop_profile.padj_fls_p90_lg_pos_pct",
+  "player_oop_profile.padj_recov_p90_lg_pos_pct",
+  "player_oop_profile.padj_tkl_def_3rd_p90_lg_pos_pct",
+  "player_oop_profile.season_start",
+  "player_season_master.aerial_lost",
+  "player_season_master.aerial_won",
+  "player_season_master.carries",
+  "player_season_master.carries_final_third",
+  "player_season_master.carries_pen_area",
+  "player_season_master.carries_prg_dist",
+  "player_season_master.crosses",
+  "player_season_master.crs_pa",
+  "player_season_master.fbref_player_uid",
+  "player_season_master.kp",
+  "player_season_master.long_att",
+  "player_season_master.long_cmp",
+  "player_season_master.min",
+  "player_season_master.npxg",
+  "player_season_master.offsides",
+  "player_season_master.pass_prg_dist",
+  "player_season_master.passes_att",
+  "player_season_master.passes_cmp",
+  "player_season_master.passes_final_third",
+  "player_season_master.player",
+  "player_season_master.ppa",
+  "player_season_master.prgc",
+  "player_season_master.prgp",
+  "player_season_master.prgr",
+  "player_season_master.primary_club",
+  "player_season_master.primary_league",
+  "player_season_master.primary_lineup_position",
+  "player_season_master.sca_pass_live",
+  "player_season_master.season_label",
+  "player_season_master.season_start",
+  "player_season_master.sh",
+  "player_season_master.switches",
+  "player_season_master.take_ons_att",
+  "player_season_master.through_balls",
+  "player_season_master.touches",
+  "player_season_master.touches_att_3rd",
+  "player_season_master.touches_att_pen",
+  "player_season_master.touches_def_3rd",
+  "player_season_master.touches_mid_3rd",
+  "player_season_master.xag",
+  "player_tactical_roles.fbref_player_uid",
+  "player_tactical_roles.macro_pos",
+  "player_tactical_roles.season_start",
+  "player_understat_shots.fbref_player_uid",
+  "player_understat_shots.season_start",
+  "player_understat_shots.us_headed_shots",
+  "player_understat_shots.us_headed_xg",
+  "player_understat_shots.us_headed_xg_share",
+  "player_understat_shots.us_minutes",
+  "player_understat_shots.us_open_play_shots",
+  "player_understat_shots.us_open_play_xg"
+ ]
+}

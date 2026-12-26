@@ -353,7 +353,7 @@ Build with `python -m src.understat_shots` (~20 s, needs `pyreadr`), test the va
 - The table is kept for Session 4 (does set-piece output last?) and the Session 5 cards.
 
 ## Goalkeepers & Out-of-Possession Layer (between Sessions 3 and 4)
-Run in this order, and again after `build_warehouse`, which replaces the whole database: `python -m src.gk_pipeline` (6 s), `src.gk_valuation` (~1.5 min), `src.team_possession_oop` (9 s), `src.check_gk_and_oop` (20 s, 54 gates). Numbers: `outputs/reports/gk_and_oop_audit.json`. New tables only: `gk_season_master`, `gk_season_injuries` (1,634 rows each), `gk_roles` (956), `gk_valuation_oof` (596), `team_season_possession` (780), `player_oop_profile` (19,741). The 27 existing tables are compared by SHA-256 with `outfield_table_hashes.json`, taken before the first write; after a deliberate rebuild run the check with `--rebaseline`.
+Run in this order, and again after `build_warehouse`, which replaces the whole database: `python -m src.gk_pipeline` (6 s), `src.gk_valuation` (~1.5 min), `src.team_possession_oop` (~30 s), `src.ip_roles` (~14 s), `src.check_gk_and_oop` (~50 s, 77 gates). Numbers: `outputs/reports/gk_and_oop_audit.json`. New tables only: `gk_season_master`, `gk_season_injuries` (1,634 rows each), `gk_roles` (956), `gk_valuation_oof` (596), `team_season_possession` (780), `player_oop_profile` and `player_ip_roles` (19,741 each). The 27 existing tables are compared by SHA-256 with `outfield_table_hashes.json`, taken before the first write; after a deliberate rebuild run the check with `--rebaseline`.
 
 **Goalkeeper sources.** Season tables from `worldfootballR_data` for 2017-18 to 2023-24, `players_data-2024_2025.csv` for 2024-25 (all league matches played, 120 keepers with 900+ minutes in the file).
 - 1,634 goalkeeper-seasons, 956 with 900+ minutes. Regulars: 100% have keeper stats and a Transfermarkt link, 99.7% a market value. All rows: 99.9% and 99.9%. Not linked: Alejandro Primo (90 min) and Churripi (244 min).
@@ -390,8 +390,31 @@ Run in this order, and again after `build_warehouse`, which replaces the whole d
 - **2024-25 stops on 2-3 February 2025** (58-63% of matches, `partial_season = 1`). The error cannot be measured for that season itself. Earlier seasons cut on 3 February differ from the full season by 0.91 points on average, 2.3 at the 95th percentile and 6.2 at most.
 - 60 repeated team rows were removed (matches listed under two URLs and the 2022-23 Spezia - Verona play-off).
 
-**Outfield profile.** `PAdj per 90 = actions / sum over clubs of (minutes / 90 x opp_poss_pct / 50)`: the rate if opponents had the ball half the time. Priors and percentiles stay inside season and position (percentiles also inside the league), so the fall in recoveries from 5.2 to 4.0 per 90 does not affect them.
-- **The adjustment is too strong for some actions.** Spearman with opponent possession, within season and position, before and after: clearances 0.33 to 0.08 and defensive-third tackles 0.17 to -0.05 (improved), but attacking-third tackles -0.13 to -0.27 and recoveries -0.03 to -0.44 (worse). Recoveries hardly depend on possession.
-- Players at dominant clubs (opponents under 42%) therefore gain 7 to 15 fit points in the active roles and lose 9 as outlets. Their label is the same as without adjustment in 89% of cases, 94% overall. Compare raw `*_p90` columns before calling such a player a presser.
-- Roles: FB pressing / holding, DM_CM pressing / screening / dropping, AM_W and CF tracking / outlet. Same label next season: 69%. Centre-backs have metrics but no role; 1,035 rows have no resolved position. Filter on `reliable_sample = 1` (900+ minutes).
+**Outfield profile.** `PAdj per 90 = actions / sum over clubs of (minutes / 90 x (opp_poss_pct / 50)^b)`. Priors and percentiles stay inside season and position (percentiles also inside the league), so the fall in recoveries from 5.2 to 4.0 per 90 does not affect them.
+- **The first version used b = 1 (linear) and over-corrected.** `b` is now fitted per action and position (Poisson, regulars of seasons <= t). In 2024-25 it runs from 1.2 for centre-backs' clearances through about 0 for midfielders' recoveries to -1.0 for midfielders' high tackles. Touch shares get the same correction on the logit scale (`padj_touch_share_*`). Raw `*_p90` and share columns are kept.
+
+| Spearman with opponent possession | None | Linear (before) | Fitted (now) |
+|---|---|---|---|
+| Recoveries | -0.03 | -0.44 | -0.01 |
+| Tackles, attacking third | -0.13 | -0.27 | -0.01 |
+| Tackles, middle third | -0.01 | -0.22 | -0.02 |
+| Clearances | 0.33 | 0.08 | 0.02 |
+| Fit: Pressing FB/WB | -0.25 | -0.52 | -0.02 |
+| Fit: Pressing Midfielder | -0.19 | -0.45 | 0.01 |
+
+- The largest remaining value is 0.04 for a metric and 0.06 for a fit (inside a position 0.06). At dominant clubs (opponents under 42%) the mean pressing fits fall from 69 to 49 (full-backs) and 51 (midfielders).
+- **What this costs.** A negative `b` means dominant teams really do win the ball higher up. Removing the whole correlation also removes that, so a fit now answers "compared with players whose team has as much of the ball", not "who presses most". Use the raw columns for the second question. Next-season correlation of the pressing full-back fit falls from 0.57 to 0.45: part of the old stability was the club.
+- Roles: CB stepping / covering, FB pressing / holding, DM_CM pressing / screening / dropping, AM_W and CF tracking / outlet. Same label next season: 68%. 1,035 rows have no resolved position. Filter on `reliable_sample = 1` (900+ minutes).
 - "Pressing" means tackles, recoveries and touches high up the pitch. There is no pressure or tracking data.
+
+### In-Possession Roles
+`src/ip_roles.py`, table `player_ip_roles`, numbers in `outputs/reports/tactical_roles_audit.json` (also holds every recipe, metric label and out-of-possession recipe for the Session 5 sliders). 18 templates in `ROLES`; `role_fit(table, weights)` scores any edited recipe.
+- Fit = weighted mean of percentiles (EB rates; season x league x position group), 0-100. The highest fit is `ip_role`, the next `ip_role_secondary`; 19% of labels have a margin under 5 (`ip_role_borderline`). Under 900 minutes: NULL and `low_sample`.
+- 11,962 of 11,963 regulars are scored. Vagner Gonçalves (2020-21, 967 min) has no known position.
+- AM_W is split by line-up: Attacking Midfield and Second Striker are AM, the rest W. **AM groups are small** (10 to 35 per league-season, median 19), so their percentiles move in large steps.
+- Next-season Spearman 0.62 (Poacher) to 0.82 (Channel Forward); after a change of club 0.45 (Ball-Playing CB, Inverted WB) to 0.77 (Target Forward).
+- **Volume is not possession-adjusted here.** Fits rise with the club's own possession: Ball-Playing CB 0.72, Advanced Playmaker 0.53, DLP 0.52, Inverted WB 0.51, Inside Forward 0.50. High scores are partly the team.
+- Goals minus xG was tested for the Poacher and dropped: next-season correlation 0.07, and the prior was at its cap in every group. Finishing is described by open-play xG, xG per shot and box touches.
+- Box-to-Box is rarely the primary role (12% of midfielders), because a recipe that mixes attack and defence seldom gives extreme scores. Compare its fit column directly.
+- "Inverted" is inferred from passing and few crosses. The data has no central-lane touches.
+- The recipe weights are judgement, not fitted.
