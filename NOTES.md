@@ -7,6 +7,7 @@ Running record of empirical findings, edge cases, and limits observed across ses
 - Spot-checked `2023/24` and `2024/25` stars (Salah, Haaland, Kane) against Transfermarkt `appearances.csv`; minutes and goals match, confirming `2425` is a full completed season.
 - Isolated a single upstream duplication defect: `1718` Milan player `Emanuele Torrasi` (1 MP, 6 minutes) appears 512 times; all other 22,417 rows are unique on `(season, league, team, player)`.
 - Dropped single-season 2025/26 FBref files lacking Opta advanced tables (`npxG`, `xAG`, `PrgP`, `Touches`, `SCA`) and unused Transfermarkt lookup/event tables (`club_games`, `countries`, `national_teams`, `game_events`). Retained `appearances.csv`, `games.csv`, `competitions.csv`, and `game_lineups.csv` for UEFA/cup workload, captaincy, and match-level position verification.
+- **Player performance data ends at 2024-25 on purpose: it is the last full Opta/FBref season.** FBref removed its advanced statistics on 20 January 2026, after Opta ended the data agreement. 2025-26 files made since then have no xG, passing, possession or advanced goalkeeper tables: a season file checked in December 2026 has 102 columns, against 267 for 2024-25. The role fits and fair values cannot be computed from that. 2025-26 is therefore not a feature season. It is used only as an out-of-sample price check of the 2024-25 picks in June 2026 (Session 7).
 - Excluded `contract_expiration_date` from historical model features because Transfermarkt `players.csv` stores only a July 2026 snapshot.
 
 ## Session 1 — Warehouse & Entity Resolution Audit
@@ -564,3 +565,31 @@ The dossier now takes the current price for the winter figure and warns while it
 - Shared recipes moved to `src/role_recipes.py`, so the app needs five packages. The rest is in `requirements-dev.txt`.
 
 **5. Not settled here.** The licence covers the code only. The bundle republishes derived FBref/Opta, Transfermarkt and Understat data, including injury spells of named players. Credits and the non-commercial note do not replace a check of the providers' terms.
+
+## Session 7 — 2024-25 Picks Against June 2026 Prices
+Rebuild with `python -m src.backtest_2024_25` (`--rehearse` runs the same code on 2023-24 and writes nothing), verify with `python -m src.check_backtest_2024_25`. Numbers: `outputs/reports/backtest_2024_25.json`. `football.db` is only read, no model is refitted, and no 2025-26 player statistic is used.
+
+**Rules, committed before the run.** Everything in this part was written before any growth figure of the 2024-25 picks was computed.
+- **Signals:** the stored strictly forward rows of 2024-25, 1,433 priced outfield regulars. Their tables still match the hashes taken before Session 4.
+- **Outcome:** log growth from the price of 30 June 2025 to the last Transfermarkt price after that day and up to 30 June 2026.
+- **Main test:** Strong Value against the five nearest Fairly Valued, Moderate Overvalued or Sell-High players of the same position in age and log price. This is the published +0.158 comparison.
+- **Second test, judged only if the main test is confirmed:** players the app marks "Favoured vs peers" against the app's five peers.
+- **Verdict:** the 95% player bootstrap interval of the mean. Above zero = confirmed, includes zero = not confirmed, below zero = reversed.
+- **Stale starting prices** (over 180 days old on 30 June 2025, 35 players) are left out of both tests. A late correction would look like a gap that closes. The main test is also reported with them.
+- **Robustness of the main test:** only later prices of the last 60 days before 30 June; missing later prices counted as -50%; without Salah, Haaland and Kane, whose later price is printed in `warehouse_audit.json`.
+- **Descriptive, no verdict:** everything else Session 4 reports (tiers, rank correlation, age bands, leagues, pick lists). Goalkeepers are context only, 18 are below their range.
+- The test is run once. A rerun because of an error is written down here.
+
+**Known before the run**
+- Only counts and price dates were looked at: 1,392 players have a later price, the newest from 5 June 2026. 93.5% of these prices fall in the last 60 days before 30 June, against 97 to 99.9% in earlier seasons.
+- One season is less precise than four. Session 4 split by season:
+
+| Season | Main test | n | Second test | n |
+|---|---|---|---|---|
+| 2020-21 | +0.090 (0.027 to 0.156) | 203 | +0.073 (0.005 to 0.138) | 193 |
+| 2021-22 | +0.241 (0.172 to 0.308) | 254 | +0.140 (0.070 to 0.207) | 239 |
+| 2022-23 | +0.155 (0.079 to 0.229) | 220 | +0.095 (0.019 to 0.177) | 212 |
+| 2023-24 | +0.112 (0.030 to 0.196) | 137 | +0.061 (-0.023 to 0.146) | 132 |
+
+- An effect of the usual size should show in the main test. The second test would miss a true +0.098 about one time in four.
+- The code was rehearsed on 2023-24, where it returns the published figures, and on 2024-25 with random numbers in place of the later prices.

@@ -111,7 +111,8 @@ def spearman_ci(d: pd.DataFrame, a: str, b: str, by: list[str] | None = None, n:
 # ---------------------------------------------------------------------------
 # 1. Inputs
 # ---------------------------------------------------------------------------
-def load(log: set | None = None) -> dict[str, pd.DataFrame]:
+def load(log: set | None = None, end: pd.Timestamp = END) -> dict[str, pd.DataFrame]:
+    """No price dated after `end` is selected. Only the separate 2024-25 test (backtest_2024_25) passes a later date."""
     con = connect(log)
     q = lambda sql, **k: pd.read_sql(sql, con, **k)
     try:
@@ -132,7 +133,7 @@ def load(log: set | None = None) -> dict[str, pd.DataFrame]:
              "gk_roles": q("SELECT * FROM gk_roles"),
              "work": q("SELECT fbref_player_uid, season_start, senior_min_season, pre21_senior_min, pre21_senior_min_full_seasons, pre21_window_closed,"
                        " workload_data_missing FROM player_career_workload_asof"),
-             "values": q("SELECT player_id AS pid, date, market_value_eur AS mv FROM tm_valuations WHERE market_value_eur > 0 AND date <= '2025-06-30'", parse_dates=["date"]),
+             "values": q(f"SELECT player_id AS pid, date, market_value_eur AS mv FROM tm_valuations WHERE market_value_eur > 0 AND date <= '{end:%Y-%m-%d}'", parse_dates=["date"]),
              "transfers": q("SELECT player_id AS pid, transfer_date, transfer_season, from_club_id, to_club_id, from_club_name, to_club_name, transfer_fee_eur,"
                             " player_name, is_future_scheduled FROM tm_transfers", parse_dates=["transfer_date"]),
              "shots": q("SELECT fbref_player_uid, season_start, primary_club, macro_pos, min, us_npxg, us_np_shots, us_set_piece_xg, us_set_piece_xg_share, us_open_play_xg_p90,"
@@ -198,10 +199,10 @@ def naive_gap(d: dict, t: int) -> pd.Series:
     return pd.Series((X @ b - y)[~tr], index=pd.MultiIndex.from_frame(m.loc[~tr, KEY]))
 
 
-def signal_panel(d: dict, kind: str) -> pd.DataFrame:
+def signal_panel(d: dict, kind: str, seasons: list[int] = SIGNAL) -> pd.DataFrame:
     """One row per rated regular and signal season with the realised price twelve months later, wherever the player went."""
     p = d[kind]
-    p = p[p["prediction_type"].eq("forward_oof") & p["season_start"].isin(SIGNAL) & p["is_regular"].eq(1) & p["mv_entry_eur"].gt(0)].reset_index(drop=True)
+    p = p[p["prediction_type"].eq("forward_oof") & p["season_start"].isin(seasons) & p["is_regular"].eq(1) & p["mv_entry_eur"].gt(0)].reset_index(drop=True)
     cut = ph.july1(p["season_start"] + 1) - DAY
     nxt = value_at(d["values"], p["pid"], ph.july1(p["season_start"] + 2) - DAY, after=cut)
     p["mv_next"], p["mv_next_date"] = nxt["mv"], nxt["date"].where(nxt["mv"].notna())
@@ -213,7 +214,7 @@ def signal_panel(d: dict, kind: str) -> pd.DataFrame:
     p["quintile"] = p.groupby("season_start")["gap"].transform(lambda s: pd.qcut(s, 5, labels=False)).astype(int) + 1
     p["excess"] = p["growth"] - p.groupby("season_start")["growth"].transform("mean")
     if kind == "out":
-        p["naive_gap"] = pd.concat([naive_gap(d, t).loc[lambda s: s.index.get_level_values(1) == t] for t in SIGNAL]).reindex(pd.MultiIndex.from_frame(p[KEY])).to_numpy()
+        p["naive_gap"] = pd.concat([naive_gap(d, t).loc[lambda s: s.index.get_level_values(1) == t] for t in seasons]).reindex(pd.MultiIndex.from_frame(p[KEY])).to_numpy()
     return p
 
 
@@ -243,7 +244,7 @@ def contrast(q: pd.DataFrame, a: pd.Series, b: pd.Series, n_boot: int = N_BOOT) 
         "n_a": int(A.sum()), "n_b": int((~A).sum()), "small_sample": bool(min(A.sum(), (~A).sum()) < MIN_CELL)}
 
 
-def matched_controls(p: pd.DataFrame, k: int = 5) -> dict:
+def matched_pairs(p: pd.DataFrame, k: int = 5) -> pd.DataFrame:
     """Each Strong Value player against his k nearest non-value peers of the same season and position in age and price."""
     q = p[p["growth"].notna()].reset_index(drop=True)
     pool = q["moneyball_tier"].isin(["Fairly Valued", "Moderate Overvalued", "Sell-High"])
@@ -255,8 +256,12 @@ def matched_controls(p: pd.DataFrame, k: int = 5) -> dict:
             j = c.loc[dist.nsmallest(k).index]
             rows.append({"pid": r.pid, "band": r.band, "diff": r.growth - j["growth"].mean(), "hit": float(r.growth > 0) - j["growth"].gt(0).mean(),
                          "age_gap": r.age_june30 - j["age_june30"].mean(), "log_price_gap": r.log_mv - j["log_mv"].mean()})
-    m = pd.DataFrame(rows)
-    out = {}
+    return pd.DataFrame(rows)
+
+
+def matched_controls(p: pd.DataFrame, k: int = 5) -> dict:
+    """Summary of matched_pairs, all ages and by age band."""
+    m, out = matched_pairs(p, k), {}
     for b, z in [("all", m), *m.groupby("band")]:
         x, h = z["diff"].to_numpy(), z["hit"].to_numpy()
         s = bootstrap(z["pid"], lambda i: np.array([x[i].mean(), np.median(x[i]), h[i].mean()]))
@@ -280,7 +285,7 @@ def regressions(p: pd.DataFrame, goalkeepers: bool = False) -> dict:
         y = q["growth"].to_numpy()
         out[k]["r2_without_gap"] = float(1 - (y - X @ np.linalg.lstsq(X, y, rcond=None)[0]).var() / y.var())
     full = steps["+ last year's price change, minutes"]
-    out["by_season"] = {int(t): ols(q[z], "growth", ["gap"], [c[z][:, c[z].std(0) > 0] for c in full[1:]]) for t in SIGNAL for z in [q["season_start"].eq(t).to_numpy()]}
+    out["by_season"] = {int(t): ols(q[z], "growth", ["gap"], [c[z][:, c[z].std(0) > 0] for c in full[1:]]) for t in sorted(q["season_start"].unique()) for z in [q["season_start"].eq(t).to_numpy()]}
     if not goalkeepers:
         out["by_age_band"] = {b: ols(q[z], "growth", ["gap"], [c[z][:, c[z].std(0) > 0] for c in full]) for b in BANDS for z in [q["band"].eq(b).to_numpy()]}
         q["strong"] = q["moneyball_tier"].eq("Strong Value").astype(float)
@@ -332,8 +337,8 @@ def stratified(p: pd.DataFrame) -> dict:
     return bootstrap(q["pid"], stat)[0] | {"cells_used": int(((np.bincount(cell[sv], minlength=C) > 0) & (np.bincount(cell[~sv], minlength=C) > 0)).sum()), "n_strong_value": int(sv.sum())}
 
 
-def alpha(d: dict) -> dict:
-    p, g = signal_panel(d, "out"), signal_panel(d, "gk")
+def alpha(d: dict, seasons: list[int] = SIGNAL) -> dict:
+    p, g = signal_panel(d, "out", seasons), signal_panel(d, "gk", seasons)
     out = {}
     for name, x, tiers in (("outfield", p, TIERS), ("goalkeepers", g, ["Undervalued (below P20)", "Within range", "Overvalued (above P80)"])):
         tier = {t: describe(x[x["moneyball_tier"].eq(t)]) for t in tiers}

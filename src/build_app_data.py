@@ -114,11 +114,11 @@ def tables() -> dict[str, pd.DataFrame]:
 # ---------------------------------------------------------------------------
 # Evidence for the app's own rules. Same seasons, prices and deals as Session 4; nothing dated after 30 June 2025 is read.
 # ---------------------------------------------------------------------------
-def peer_signal(out: pd.DataFrame) -> dict:
+def peer_signal(out: pd.DataFrame, seasons: list[int] = bt.SIGNAL, end: str = END) -> dict:
     """One-year log price growth of a player minus that of the five peers the app shows (any value tier), 2020-21 to 2023-24."""
-    v = query(f"SELECT player_id AS pid, date, market_value_eur AS mv FROM tm_valuations WHERE market_value_eur > 0 AND date <= '{END}'", parse_dates=["date"])
+    v = query(f"SELECT player_id AS pid, date, market_value_eur AS mv FROM tm_valuations WHERE market_value_eur > 0 AND date <= '{end}'", parse_dates=["date"])
     rows = []
-    for t in bt.SIGNAL:
+    for t in seasons:
         d = logic.add_value_signal(out[out["season_start"].eq(t)].reset_index(drop=True))
         r = d[d["min"].ge(rr.REGULAR_MIN)]
         nxt = bt.value_at(v, r["tm_player_id"], ph.july1(r["season_start"] + 2) - ph.DAY, after=ph.july1(r["season_start"] + 1) - ph.DAY)
