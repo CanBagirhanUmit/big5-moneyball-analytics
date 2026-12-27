@@ -3864,7 +3864,7 @@
  },
  "valuation_ablation": {
   "variants": {
-   "Baseline (15f5458, variant C)": {
+   "Baseline (b5f1f4c, variant C)": {
     "n_features": 128,
     "overall": {
      "n": 7478,
@@ -4413,7 +4413,7 @@
      "bias Bundesliga": 0.008028749254518047,
      "bias Serie A": -0.02085445443821651
     },
-    "Baseline (15f5458, variant C)": {
+    "Baseline (b5f1f4c, variant C)": {
      "rmse": 0.43259985334011736,
      "max_abs_bias": 0.06165091375355739,
      "mean_abs_bias": 0.028395951698531346,
@@ -4465,7 +4465,7 @@
      "bias Bundesliga": 0.0018724640515261984,
      "bias Serie A": 0.003364350128875539
     },
-    "Baseline (15f5458, variant C)": {
+    "Baseline (b5f1f4c, variant C)": {
      "rmse": 0.00046622632644862473,
      "max_abs_bias": 0.0022195231814731795,
      "mean_abs_bias": 0.0008848604219353584,

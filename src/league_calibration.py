@@ -4,7 +4,7 @@ Run:  python -m src.league_calibration            (~1 min with cached fits; need
 
   1. Diagnostic: eta^2 by league and season, league skew of the tactical roles, per-league valuation bias.
   2. Cross-league translation: what happened to the numbers of players who really changed Big 5 league.
-  3. Session 2 ablation: season-centred style space (c18f17c) vs league-season centred.
+  3. Session 2 ablation: season-centred style space (86925db) vs league-season centred.
   4. Session 3 ablation: valuation variants A / B / C in the same expanding-window folds.
 
 Writes outputs/reports/league_calibration_audit.json and one table, league_transfer_translation. That table is
@@ -319,7 +319,7 @@ def additive_vs_multiplicative(table: pd.DataFrame, df: pd.DataFrame, base: pd.D
 # ---------------------------------------------------------------------------
 # 4. Session 2 ablation
 # ---------------------------------------------------------------------------
-STYLE_VARIANTS = {"before: season-centred (c18f17c)": "season", "after: league-season centred": "league_season"}
+STYLE_VARIANTS = {"before: season-centred (86925db)": "season", "after: league-season centred": "league_season"}
 
 
 def position_mix_centre(X: pd.DataFrame, df: pd.DataFrame) -> pd.DataFrame:
@@ -547,7 +547,7 @@ RELATIVE = {f for fs in va.LEAGUE_RELATIVE.values() for f in fs}
 PILLARS_A = {p: [f for f in fs if f not in RELATIVE] for p, fs in va.CORE_PILLARS.items()}
 PCT = [f for fs in va.CORE_PILLARS.values() for f in fs if f.endswith("_lg_pos_pct")]
 PILLARS_D = {p: fs + [f for f in PCT if f in va.CORE_PILLARS[p]] for p, fs in PILLARS_A.items()}
-A, B, C = "A: season-centred metrics (3ceca99)", "B: league-season centred metrics", "C: A + key league-relative metrics"
+A, B, C = "A: season-centred metrics (b305959)", "B: league-season centred metrics", "C: A + key league-relative metrics"
 D = "control: A + the same position percentiles, season-wide (league ignored)"
 VARIANTS = {A: PILLARS_A, B: PILLARS_A, C: va.CORE_PILLARS, D: PILLARS_D}
 ADOPTED = C

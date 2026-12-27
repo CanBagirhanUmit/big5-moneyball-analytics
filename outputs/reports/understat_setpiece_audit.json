@@ -5801,7 +5801,7 @@
    "understat_data_missing"
   ],
   "variants": {
-   "Baseline (eb679fc)": {
+   "Baseline (ea8981e)": {
     "n_features": 141,
     "overall": {
      "n": 7478,
@@ -6074,7 +6074,7 @@
      "bias Bundesliga": 0.00029977167251692133,
      "bias Serie A": -0.027311986668980062
     },
-    "Baseline (eb679fc)": {
+    "Baseline (ea8981e)": {
      "rmse": 0.42646476488262897,
      "max_abs_bias": 0.06275367830365959,
      "mean_abs_bias": 0.030986702294146573,
@@ -6106,7 +6106,7 @@
      "bias Bundesliga": 0.0026261561194636097,
      "bias Serie A": 0.0015180955456748134
     },
-    "Baseline (eb679fc)": {
+    "Baseline (ea8981e)": {
      "rmse": 0.000551185714724815,
      "max_abs_bias": 0.0008168735505358427,
      "mean_abs_bias": 0.0009166916164941246,

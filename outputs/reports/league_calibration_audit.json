@@ -6086,7 +6086,7 @@
   }
  },
  "session2_roles_and_twins": {
-  "before: season-centred (c18f17c)": {
+  "before: season-centred (86925db)": {
    "k": 10,
    "covariance": "full",
    "pcs": 8,
@@ -6559,7 +6559,7 @@
  },
  "session2_marquee_twins_2024_25": {
   "Mohamed Salah": {
-   "before: season-centred (c18f17c)": [
+   "before: season-centred (86925db)": [
     {
      "twin": "Rafael Leão",
      "club": "Milan",
@@ -6625,7 +6625,7 @@
    ]
   },
   "Pedri": {
-   "before: season-centred (c18f17c)": [
+   "before: season-centred (86925db)": [
     {
      "twin": "Fabián Ruiz Peña",
      "club": "Paris S-G",
@@ -6691,7 +6691,7 @@
    ]
   },
   "Lamine Yamal": {
-   "before: season-centred (c18f17c)": [
+   "before: season-centred (86925db)": [
     {
      "twin": "Sávio",
      "club": "Manchester City",
@@ -6757,7 +6757,7 @@
    ]
   },
   "Virgil van Dijk": {
-   "before: season-centred (c18f17c)": [
+   "before: season-centred (86925db)": [
     {
      "twin": "Julian Chabot",
      "club": "Stuttgart",
@@ -6823,7 +6823,7 @@
    ]
   },
   "Jude Bellingham": {
-   "before: season-centred (c18f17c)": [
+   "before: season-centred (86925db)": [
     {
      "twin": "Adrien Rabiot",
      "club": "Marseille",
@@ -6889,7 +6889,7 @@
    ]
   },
   "Bukayo Saka": {
-   "before: season-centred (c18f17c)": [
+   "before: season-centred (86925db)": [
     {
      "twin": "Ademola Lookman",
      "club": "Atalanta",
@@ -6956,7 +6956,7 @@
   }
  },
  "session2_conversion": {
-  "before: season-centred (c18f17c)": {
+  "before: season-centred (86925db)": {
    "pooled_groupkfold": {
     "n": 11962,
     "log_loss": 0.27306504864364367,
@@ -7112,7 +7112,7 @@
   }
  },
  "session3_variants": {
-  "A: season-centred metrics (3ceca99)": {
+  "A: season-centred metrics (b305959)": {
    "overall": {
     "n": 7478,
     "rmse_log": 0.4336933369846562,
@@ -7562,7 +7562,7 @@
   "seed_replicates": {
    "replicates": 6,
    "mean": {
-    "A: season-centred metrics (3ceca99)": {
+    "A: season-centred metrics (b305959)": {
      "rmse": 0.4347336552190313,
      "max_abs_bias": 0.06745756516719749,
      "mean_abs_bias": 0.02941615858329877,
@@ -7604,7 +7604,7 @@
     }
    },
    "sd": {
-    "A: season-centred metrics (3ceca99)": {
+    "A: season-centred metrics (b305959)": {
      "rmse": 0.0007819319169820954,
      "max_abs_bias": 0.0014809244134980028,
      "mean_abs_bias": 0.0005067488896536631,

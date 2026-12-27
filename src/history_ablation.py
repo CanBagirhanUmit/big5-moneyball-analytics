@@ -18,7 +18,7 @@ from src import league_calibration as lc
 from src import player_history as ph
 from src import valuation_and_age_curves as va
 
-BASE, INJ, SET, BOTH, SHUFFLED = ("Baseline (15f5458, variant C)", "+ Injury history", "+ Set-piece portability", "+ Both",
+BASE, INJ, SET, BOTH, SHUFFLED = ("Baseline (b5f1f4c, variant C)", "+ Injury history", "+ Set-piece portability", "+ Both",
                                   "control: + Both, shuffled between players")
 BLOCKS = {BASE: (), INJ: ("injury",), SET: ("set_piece",), BOTH: ("injury", "set_piece"), SHUFFLED: ("injury", "set_piece")}
 VARIANTS = {v: va.with_blocks(va.CORE_PILLARS, b) for v, b in BLOCKS.items()}

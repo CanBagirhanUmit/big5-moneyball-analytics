@@ -2,7 +2,7 @@
 
 Run:  python -m src.understat_ablation           (needs player_understat_shots; ~5 min without cached fits)
 
-Same forward folds, production steps and refit seeds as src/history_ablation.py. The baseline is the stored model (eb679fc).
+Same forward folds, production steps and refit seeds as src/history_ablation.py. The baseline is the stored model (ea8981e).
 The shuffled control hands every player somebody else's Understat values from his season: same columns, no information.
 """
 from __future__ import annotations
@@ -18,8 +18,8 @@ from src import league_calibration as lc
 from src import understat_shots as us
 from src import valuation_and_age_curves as va
 
-BASE, US, SHUFFLED = "Baseline (eb679fc)", "+ Understat shot origin", "control: + Understat, shuffled between players"
-STORED = ("injury", "set_piece")                # the blocks of eb679fc, fixed here so that the baseline cannot drift
+BASE, US, SHUFFLED = "Baseline (ea8981e)", "+ Understat shot origin", "control: + Understat, shuffled between players"
+STORED = ("injury", "set_piece")                # the blocks of ea8981e, fixed here so that the baseline cannot drift
 VARIANTS = {BASE: va.with_blocks(va.CORE_PILLARS, STORED), US: va.with_blocks(va.CORE_PILLARS, (*STORED, "understat")),
             SHUFFLED: va.with_blocks(va.CORE_PILLARS, (*STORED, "understat"))}
 

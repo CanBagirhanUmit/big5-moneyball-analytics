@@ -339,7 +339,7 @@ Build with `python -m src.understat_shots` (~20 s, needs `pyreadr`), test the va
 
 **Session 3 ablation: not adopted.** Four features (`us_open_play_xg_p90`, `us_set_piece_xg_share`, `us_headed_xg_p90`, `understat_data_missing`) on top of the stored model, same forward folds, 7,478 regulars. About 5 min without cached fits.
 
-| | Baseline (eb679fc, stored) | + Understat | Shuffled control |
+| | Baseline (ea8981e, stored) | + Understat | Shuffled control |
 |---|---|---|---|
 | RMSE | 0.4269 | 0.4261 | 0.4266 |
 | RMSE, mean of 6 refits (SD) | 0.42646 (0.00055) | 0.42624 (0.00034) | 0.42725 (0.00054) |
@@ -555,7 +555,7 @@ The dossier now takes the current price for the winter figure and warns while it
 
 - Session 4 set one information date for prices, fees and injuries: 30 June 2025, the end of the last season with player statistics. That rules out both June 2026 outcomes.
 - It does not explain the two-year outcome of 2022-23, which lies inside the cutoff. Only one-year outcomes were programmed. That is an omission, not a finding.
-- The data would allow all three (June 2026 prices exist for 1,392 of 1,433 forward-priced 2024-25 regulars; two-year prices for 1,284 and 1,345 players of the earlier seasons). These players were only counted. **No result was computed or examined**, so 2024-25 is still an untouched test. The backtest does cover 2020-21 and 2021-22, which the plan did not name.
+- The data would allow all three (June 2026 prices exist for 1,392 of 1,433 forward-priced 2024-25 regulars; two-year prices for 1,284 and 1,345 players of the earlier seasons). These players were only counted. **No backtest result was computed or examined** for any of the three, so the 2024-25 test is still to be run. Exception: the spot checks in `warehouse_audit.json` (`mv_1y`) list the price one year later for three 2024-25 players, Salah, Haaland and Kane. They check the data join; no model, signal or backtest used them. The backtest does cover 2020-21 and 2021-22, which the plan did not name.
 
 **4. App bundle.** `python -m src.build_app_data` (~20 s) writes `outputs/app_data/`: 4.67 MB, limit 5 MB.
 - Values are lossless, except eleven display-only columns (Understat xG and career minutes) in single precision. Columns that only a dossier shows are blank below 900 minutes, because no dossier opens there.
