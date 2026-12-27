@@ -35,6 +35,8 @@ I tested extra information before trusting it, and kept what the results support
 | **Player dossier** | See one player's roles, fair-value range, five matched peers, minutes, injuries and a transfer-fee estimate |
 | **Evidence and limits** | Read the tests behind the numbers, including the ones that failed |
 
+The interface is in English by default. A switch in the sidebar changes it to Turkish.
+
 ## Key results
 
 Ranges in brackets are 95% confidence intervals. If a range includes zero, the data does not settle the question. Price growth is measured on a log scale, where +0.10 means roughly 10% more growth.
@@ -152,7 +154,7 @@ Install `requirements-dev.txt`, then run these modules in order with `python -m 
 </details>
 
 <details>
-<summary><b>The 367 automated checks</b> (they need the local database and raw files)</summary>
+<summary><b>The 386 automated checks</b> (they need the local database and raw files)</summary>
 
 Run each suite with `python -m src.<name>` after installing `requirements-dev.txt`.
 
@@ -165,6 +167,7 @@ Run each suite with `python -m src.<name>` after installing `requirements-dev.tx
 | `check_backtest` | 40 | Return signals, fees, winter discount, early workload |
 | `check_backtest_2024_25` | 24 | 2024-25 picks against June 2026 prices, rehearsal on published figures, unchanged predictions |
 | `check_app` | 69 | Bundle matches the database and stays under 5 MB, app runs without the database, stale prices, fee rules, all four tabs |
+| `check_i18n` | 19 | English and Turkish texts match key by key, both pages show the same elements and numbers, switching keeps every filter; needs only the app bundle |
 
 One check deletes the later seasons, replaces the held-out prices with noise, and requires the fair values to stay the same. Run `check_warehouse` and `check_valuation` one after the other, because both write the same report.
 

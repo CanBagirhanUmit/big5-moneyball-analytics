@@ -6,13 +6,13 @@ import math
 import pandas as pd
 import streamlit as st
 
-from src.workbench import charts, data, logic
+from src import role_recipes as rr
+from src.workbench import charts, data, i18n, logic
+from src.workbench.i18n import term, text
 
+ANY = ""                                                       # the value of "All" and "Any" choices: None would clear the box when the language changes
 POOLS = {"Outfield": "out", "Goalkeepers": "gk"}
 POSITIONS = {"CB": "Centre-back", "FB": "Full-back / wing-back", "DM_CM": "Defensive / central midfield", "AM": "Attacking midfield (#10)", "W": "Winger", "CF": "Centre-forward"}
-ALPHA_NOTE = "The value signal is a **tie-breaker between similar players**, not a buy list. As a stand-alone pick list it lost to simply buying everyone aged 22 or younger (tab 4)."
-CREDITS = ("**Data:** season statistics from [FBref](https://fbref.com) (Opta), prices, transfers and injuries from [Transfermarkt](https://www.transfermarkt.com), shots from [Understat](https://understat.com). "
-           "The data belongs to its providers. This is a non-commercial, educational portfolio project, not affiliated with or endorsed by them, and its estimates are not financial or transfer advice.")
 
 
 def stamp() -> float:
@@ -20,9 +20,11 @@ def stamp() -> float:
     return max(p.stat().st_mtime for p in data.FILES)
 
 
-@st.cache_data(show_spinner="Loading season…")
-def _frame(kind: str, season: int, _: float) -> pd.DataFrame:
+def _load(kind: str, season: int, _: float) -> pd.DataFrame:
     return logic.add_value_signal(data.season(kind, season), gk=kind == "gk")
+
+
+_FRAME = {k: st.cache_data(show_spinner=x["ui.loading"])(_load) for k, x in i18n.STRINGS.items()}         # one cache: only the spinner text differs
 
 
 @st.cache_data(show_spinner=False)
@@ -60,7 +62,7 @@ def evidence() -> dict:
 
 
 def frame(kind: str, season: int) -> pd.DataFrame:
-    return _frame(kind, season, stamp())
+    return _FRAME[i18n.lang()](kind, season, stamp())
 
 
 def reference(kind: str):
@@ -83,21 +85,22 @@ def report(name: str) -> dict:
     return _report(name, (data.REPORT_DIR / data.REPORTS[name]).stat().st_mtime)
 
 
+def estimate(name: str, x: dict) -> dict:
+    """Value, 95% interval and n of one result, as the placeholders name, name_lo, name_hi and name_n."""
+    return {name: x["value"], f"{name}_lo": x["ci95"][0], f"{name}_hi": x["ci95"][1], f"{name}_n": x.get("n")}
+
+
 def signal_note() -> str:
     """What the app's own signal was worth, and why the backtest figure is another comparison."""
     e, m = evidence()["peer_signal"], report("backtest")["alpha_backtest"]["outfield"]["matched_controls"]["all"]
-    up, young, a, new = e["by_signal"][logic.UP], e["favoured_up_to_22"], m["mean_log"], report("fresh")["second_test"]["result"]
-    return (f"**What this signal was worth:** from 2020-21 to 2023-24, players marked '{logic.UP}' grew {up['value']:+.3f} log points more in a year than the same five peers ({up['ci95'][0]:.3f} to {up['ci95'][1]:.3f}, n = {up['n']}). "
-            f"The fresh test on 2024-25 picks gave {new['value']:+.3f} ({new['ci95'][0]:.3f} to {new['ci95'][1]:.3f}, n = {new['n']}). "
-            f"Up to age 22 it was {young['value']:+.3f} and undecided ({young['ci95'][0]:.3f} to {young['ci95'][1]:.3f}, n = {young['n']}). "
-            f"The backtest figure of {a['value']:+.3f} is a different comparison: Strong Value players against peers the model did **not** call undervalued, who also cost more (the players were {-100 * math.expm1(m['balance_log_price']):.0f}% cheaper on average).")
+    return text("ui.signal_note", signal=term(logic.UP), **estimate("up", e["by_signal"][logic.UP]), **estimate("new", report("fresh")["second_test"]["result"]), **estimate("young", e["favoured_up_to_22"]),
+             back=m["mean_log"]["value"], cheaper=-100 * math.expm1(m["balance_log_price"]))
 
 
 def gk_note() -> str:
     b = report("backtest")
     rho, r = b["alpha_backtest"]["goalkeepers"]["spearman_gap_growth_within_season"], b["repeatability"]["continuous"]
-    return (f"**Goalkeeper prices: context only.** The valuation gap had zero out-of-sample link to next year's price (Spearman {rho['value']:.2f}, n = {rho['n']}), so no value signal is shown. "
-            f"Shot-stopping repeats poorly too: PSxG+/- correlates {r['GK psxg_pm_p90']['all']['value']:.2f} with next season, passing style {r['GK passes_launch_pct']['all']['value']:.2f}.")
+    return text("ui.gk_note", rho=rho["value"], rho_n=rho["n"], psxg=r["GK psxg_pm_p90"]["all"]["value"], launch=r["GK passes_launch_pct"]["all"]["value"])
 
 
 # ---------------------------------------------------------------------------
@@ -110,11 +113,11 @@ def plot(fig, key: str, alt: str) -> None:
 
 
 def eur(v) -> str:
-    return "n/a" if pd.isna(v) else f"€{v / 1e6:.0f}m" if v >= 99.5e6 else f"€{v / 1e6:.1f}m" if v >= 1e6 else f"€{v / 1e3:.0f}k"
+    return text("num.na") if pd.isna(v) else text("num.eur_m", v=f"{v / 1e6:.0f}" if v >= 99.5e6 else f"{v / 1e6:.1f}") if v >= 1e6 else text("num.eur_k", v=f"{v / 1e3:.0f}")
 
 
 def pct(v, sign: bool = True) -> str:
-    return "n/a" if pd.isna(v) else f"{v:+.0f}%" if sign and round(v) else f"{v:.0f}%"
+    return text("num.na") if pd.isna(v) else i18n.percent(f"{v:+.0f}" if sign and round(v) else f"{v:.0f}")
 
 
 def ci(lo, hi) -> str:
@@ -123,18 +126,46 @@ def ci(lo, hi) -> str:
 
 def price_flag(d: pd.DataFrame) -> pd.Series:
     """Text of the price-age column: a warning past 180 days."""
-    return pd.Series([("no price" if pd.isna(x) else f"⚠ {x:.0f} days old" if s else "current") for x, s in zip(d["mv_entry_staleness_days"], d["stale"])], index=d.index)
+    return pd.Series([(text("ui.price_none") if pd.isna(x) else text("ui.price_old", days=x) if s else text("ui.price_current")) for x, s in zip(d["mv_entry_staleness_days"], d["stale"])], index=d.index)
 
 
 def stale_warning(row: pd.Series) -> None:
     if row["stale"]:
-        st.warning(f"**Stale price.** Transfermarkt last updated this price {row['mv_entry_staleness_days']:.0f} days before 30 June ({str(row['mv_entry_date'])[:10]}). "
-                   "The gap to fair value mostly shows the missing update, so no value signal is given.", icon="⚠️")
+        st.warning(text("ui.stale", days=row["mv_entry_staleness_days"], date=str(row["mv_entry_date"])[:10]), icon="⚠️")
 
 
 def possession_note(row: pd.Series) -> str:
-    note = f"{row['primary_club']} had {row['team_poss_pct']:.0f}% of the ball (touch share)"
-    return note + (f"; {row['season_label']} is a partial season, matches up to {pd.Timestamp(row['last_match']):%d %b %Y}" if row["partial_season"] else "")
+    note = text("ui.poss_note", club=row["primary_club"], poss=row["team_poss_pct"])
+    return note + (text("ui.poss_partial", season=row["season_label"], date=i18n.date(row["last_match"])) if row["partial_season"] else "")
+
+
+def metric_label(m: str) -> str:
+    name = term(rr.METRICS[m.lstrip("-")][0])
+    return text("ui.metric_low", name=name) if m.startswith("-") else name
+
+
+def foot(v) -> str:
+    return term(v).capitalize() if isinstance(v, str) else text("num.na")
+
+
+def cells(d: pd.DataFrame, *columns: str) -> pd.DataFrame:
+    """The table with display names in these columns. Column names stay English: headers() labels them."""
+    return d if i18n.lang() == "EN" else d.assign(**{c: d[c].map(term) for c in columns if c in d})
+
+
+def headers(d: pd.DataFrame, config: dict | None = None) -> dict:
+    """column_config with a display name for every column that has no label yet. Turkish writes the percent sign before the number."""
+    config = config or {}
+    if i18n.lang() == "EN":
+        return config
+    out = dict(config)
+    for c in d:
+        x = dict(config.get(c) or st.column_config.Column())
+        kind = dict(x.get("type_config") or {})
+        if str(kind.get("format")).endswith("%%"):
+            x["type_config"] = kind | {"format": "%%" + kind["format"].removesuffix("%%")}
+        out[c] = x | {"label": x.get("label") or term(c)}
+    return out
 
 
 def set_player(prefix: str, pool: str, season: int, uid: str) -> None:
@@ -145,8 +176,8 @@ def pick_player(prefix: str, default: str = "Florian Wirtz") -> tuple[str, int, 
     """Pool, season and player selectors. Only players with 900+ minutes have role fits, so only they are listed."""
     a, b, c = st.columns([1.2, 1, 3])
     st.session_state.setdefault(f"{prefix}_pool", "Outfield")
-    pool = a.segmented_control("Player pool", list(POOLS), key=f"{prefix}_pool", required=True)
-    season = b.selectbox("Season", data.SEASONS, format_func=data.season_label, key=f"{prefix}_season")
+    pool = a.segmented_control(text("ui.pool"), list(POOLS), format_func=i18n.names(POOLS), key=f"{prefix}_pool", required=True)
+    season = b.selectbox(text("ui.season"), data.SEASONS, format_func=data.season_label, key=f"{prefix}_season")
     kind = POOLS[pool]
     d = frame(kind, season)
     r = d[d["min"].ge(data.REG) & d["ip_role"].notna()].set_index("fbref_player_uid")
@@ -154,13 +185,13 @@ def pick_player(prefix: str, default: str = "Florian Wirtz") -> tuple[str, int, 
     if st.session_state.get(key) not in names:
         wanted = r.index[r["player"].eq("David Raya" if kind == "gk" else default)]
         st.session_state[key] = wanted[0] if len(wanted) else r["mv_entry_eur"].fillna(0).idxmax()
-    uid = c.selectbox("Player (900+ minutes, type to search)", list(names), format_func=names.get, key=key)
+    uid = c.selectbox(text("ui.player"), list(names), format_func=names.get, key=key)
     return kind, season, d, d[d["fbref_player_uid"].eq(uid)].iloc[0]
 
 
 @st.cache_data(show_spinner=False)
 def _peers(kind: str, season: int, _: float) -> dict:
-    return logic.peer_index(_frame(kind, season, _))
+    return logic.peer_index(_FRAME["EN"](kind, season, _))
 
 
 def peers(kind: str, season: int, d: pd.DataFrame, row: pd.Series) -> pd.DataFrame:

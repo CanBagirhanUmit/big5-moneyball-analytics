@@ -77,10 +77,6 @@ def custom_fit(d: pd.DataFrame, group: str, weights: dict[str, float]) -> pd.Ser
     return rr.role_fit(d, w).where(d["min"].ge(REG) & d["ip_group"].eq(group))
 
 
-def metric_label(m: str) -> str:
-    return ("Low: " if m.startswith("-") else "") + rr.METRICS[m.lstrip("-")][0]
-
-
 # ---------------------------------------------------------------------------
 # Tactical twins
 # ---------------------------------------------------------------------------

@@ -6,6 +6,8 @@ import math
 import pandas as pd
 import plotly.graph_objects as go
 
+from src.workbench.i18n import term, text
+
 PALETTE = {"light": {"series": ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac"], "ink": "#191919", "muted": "#666666", "grid": "#e6e6e6", "surface": "#ffffff", "band": "#c9c9c9"},
            "dark": {"series": ["#338ced", "#e76624", "#00a888", "#d28e05", "#e24d8b"], "ink": "#efefef", "muted": "#9c9c9c", "grid": "#333333", "surface": "#191919", "band": "#5a5a5a"}}
 
@@ -21,8 +23,8 @@ def _figure(c: dict, height: int, x_title: str = "", legend: bool = False, **x) 
 
 def role_bars(ip: dict[str, float], oop: dict[str, float], c: dict) -> go.Figure:
     """Both axes of one player: fit 0-100 inside the position group."""
-    f = _figure(c, 90 + 34 * (len(ip) + len(oop)), "Fit, 0-100 (50 = middle of the position group)", True, range=[0, 108], tickvals=[0, 25, 50, 75, 100])
-    for name, x, colour in (("In possession", ip, c["series"][0]), ("Out of possession", oop, c["series"][1])):
+    f = _figure(c, 90 + 34 * (len(ip) + len(oop)), text("chart.fit_axis"), True, range=[0, 108], tickvals=[0, 25, 50, 75, 100])
+    for name, x, colour in ((text("chart.in"), ip, c["series"][0]), (text("chart.out"), oop, c["series"][1])):
         f.add_bar(name=name, y=list(x), x=list(x.values()), orientation="h", marker=dict(color=colour, cornerradius=4), text=[f"{v:.0f}" for v in x.values()], textposition="outside",
                   textfont=dict(color=c["ink"]), cliponaxis=False, hovertemplate="%{y}: %{x:.1f}<extra>" + name + "</extra>")
     f.update_layout(barmode="overlay")
@@ -32,7 +34,7 @@ def role_bars(ip: dict[str, float], oop: dict[str, float], c: dict) -> go.Figure
 
 
 def comparison_bars(labels: list[str], a: list[float], b: list[float], names: tuple[str, str], c: dict) -> go.Figure:
-    f = _figure(c, 90 + 48 * len(labels), "Role fit, 0-100", True, range=[0, 108], tickvals=[0, 25, 50, 75, 100])
+    f = _figure(c, 90 + 48 * len(labels), text("chart.role_fit"), True, range=[0, 108], tickvals=[0, 25, 50, 75, 100])
     for name, v, colour in ((names[0], a, c["series"][0]), (names[1], b, c["series"][1])):
         f.add_bar(name=name, y=labels, x=v, orientation="h", marker=dict(color=colour, cornerradius=4), text=[f"{x:.0f}" for x in v], textposition="outside", textfont=dict(color=c["ink"]), cliponaxis=False,
                   hovertemplate="%{y}: %{x:.1f}<extra>" + name + "</extra>")
@@ -46,24 +48,24 @@ def value_bands(t: pd.DataFrame, c: dict) -> go.Figure:
     lo, hi = m.min().min() / 1.15, m.max().max() * 1.15
     steps = (0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, 100, 200) if hi / lo > 8 else (0.1, 0.15, 0.2, 0.3, 0.5, 0.7, 1, 1.5, 2, 3, 5, 7, 10, 15, 20, 30, 50, 70, 100, 150, 200, 300)
     ticks = [v for v in steps if lo <= v <= hi]
-    f = _figure(c, 90 + 38 * len(t), "EUR m, log scale", True, type="log", range=[math.log10(lo), math.log10(hi)], tickvals=ticks, ticktext=[f"{v:g}" for v in ticks])
+    f = _figure(c, 90 + 38 * len(t), text("chart.eur_axis"), True, type="log", range=[math.log10(lo), math.log10(hi)], tickvals=ticks, ticktext=[f"{v:g}" for v in ticks])
     y = t["label"].tolist()
     band_x, band_y = [], []
     for name, lo, hi in zip(y, m["fair_value_low_eur"], m["fair_value_high_eur"]):
         band_x += [lo, hi, None]
         band_y += [name, name, None]
-    f.add_scatter(name="Fair value P20-P80", x=band_x, y=band_y, mode="lines", line=dict(color=c["band"], width=8), hoverinfo="skip")
-    f.add_scatter(name="Fair value, median", x=m["fair_value_mid_eur"], y=y, mode="markers", marker=dict(color=c["series"][0], size=11, line=dict(color=c["surface"], width=2)),
-                  customdata=m[["fair_value_low_eur", "fair_value_high_eur"]], hovertemplate="%{y}<br>fair value €%{x:.1f}m (€%{customdata[0]:.1f}m to €%{customdata[1]:.1f}m)<extra></extra>")
-    f.add_scatter(name="Listed price", x=m["mv_entry_eur"], y=y, mode="markers", marker=dict(color=c["series"][1], size=12, symbol="diamond", line=dict(color=c["surface"], width=2)),
-                  hovertemplate="%{y}<br>listed €%{x:.1f}m<extra></extra>")
+    f.add_scatter(name=text("chart.band"), x=band_x, y=band_y, mode="lines", line=dict(color=c["band"], width=8), hoverinfo="skip")
+    f.add_scatter(name=text("chart.median"), x=m["fair_value_mid_eur"], y=y, mode="markers", marker=dict(color=c["series"][0], size=11, line=dict(color=c["surface"], width=2)),
+                  customdata=m[["fair_value_low_eur", "fair_value_high_eur"]], hovertemplate=text("chart.fair_hover"))
+    f.add_scatter(name=text("ui.listed"), x=m["mv_entry_eur"], y=y, mode="markers", marker=dict(color=c["series"][1], size=12, symbol="diamond", line=dict(color=c["surface"], width=2)),
+                  hovertemplate=text("chart.listed_hover"))
     f.update_yaxes(autorange="reversed", categoryorder="array", categoryarray=y)
     return f
 
 
 def shot_origin(parts: dict[str, float], c: dict) -> go.Figure:
     """Season xG by origin as one stacked bar."""
-    f = _figure(c, 130, "Expected goals (Understat)", True)
+    f = _figure(c, 130, text("chart.xg_axis"), True)
     for (name, v), colour in zip(parts.items(), c["series"]):
         f.add_bar(name=name, y=["xG"], x=[v], orientation="h", marker=dict(color=colour, line=dict(color=c["surface"], width=2)), hovertemplate=f"{name}: %{{x:.2f}} xG<extra></extra>")
     f.update_layout(barmode="stack")
@@ -79,10 +81,11 @@ def intervals(series: dict[str, pd.DataFrame], c: dict, x_title: str, zero: floa
     for k, (name, t) in enumerate(series.items()):
         off = (k - (len(series) - 1) / 2) * 2 * step
         t = t.assign(y=[rows.index(x) + off for x in t["label"]], n=t["n"] if "n" in t else None)
-        note = [f"{v:+.{nd}f}{suffix}" if not log and zero == 0 else f"{v:.{nd}f}{suffix}" for v in t["value"]]
+        note = [text("num.unit", v=f"{v:+.{nd}f}" if not log and zero == 0 else f"{v:.{nd}f}", unit=suffix) for v in t["value"]]
+        hover = text("chart.interval_hover", label="%{customdata[0]}", x=f"%{{x:.{nd}f}}", lo=f"%{{customdata[1]:.{nd}f}}", hi=f"%{{customdata[2]:.{nd}f}}", n="%{customdata[3]}", unit=suffix)
         f.add_scatter(name=name, x=t["value"], y=t["y"], mode="markers+text", text=note, textposition="bottom center" if k else "top center", textfont=dict(color=c["ink"], size=13), marker=dict(color=c["series"][k], size=10),
                       error_x=dict(type="data", symmetric=False, array=t["hi"] - t["value"], arrayminus=t["value"] - t["lo"], color=c["series"][k], thickness=2, width=0),
-                      customdata=t[["label", "lo", "hi", "n"]], hovertemplate=f"%{{customdata[0]}}<br>%{{x:.{nd}f}}{suffix}, 95% CI %{{customdata[1]:.{nd}f}} to %{{customdata[2]:.{nd}f}}{suffix}<br>n = %{{customdata[3]}}<extra>{name}</extra>")
+                      customdata=t[["label", "lo", "hi", "n"]], hovertemplate=f"{hover}<extra>{name}</extra>")
     if zero is not None:
         f.add_vline(x=zero, line=dict(color=c["muted"], width=1))
     f.update_yaxes(tickvals=list(range(len(rows))), ticktext=rows, range=[len(rows) - 0.45, -0.65])
@@ -91,11 +94,11 @@ def intervals(series: dict[str, pd.DataFrame], c: dict, x_title: str, zero: floa
 
 def ladder(t: pd.DataFrame, c: dict) -> go.Figure:
     """Next-season rank correlation per signal, outfield and goalkeepers."""
-    f = _figure(c, 90 + 30 * len(t), "Next-season rank correlation (1 = repeats exactly, 0 = no memory)", True, range=[0, 1])
+    f = _figure(c, 90 + 30 * len(t), text("chart.ladder_axis"), True, range=[0, 1])
     for kind, colour in (("Outfield", c["series"][0]), ("Goalkeepers", c["series"][1])):
         q = t[t["kind"].eq(kind)]
-        f.add_bar(name=kind, y=q["label"], x=q["value"], orientation="h", marker=dict(color=colour, cornerradius=4), text=[f"{v:.2f}" for v in q["value"]], textposition="outside", cliponaxis=False,
-                  textfont=dict(color=c["ink"]), customdata=q[["lo", "hi", "n"]], hovertemplate="%{y}: %{x:.2f}<br>95% CI %{customdata[0]:.2f} to %{customdata[1]:.2f}, n = %{customdata[2]}<extra></extra>")
+        f.add_bar(name=term(kind), y=q["label"], x=q["value"], orientation="h", marker=dict(color=colour, cornerradius=4), text=[f"{v:.2f}" for v in q["value"]], textposition="outside", cliponaxis=False,
+                  textfont=dict(color=c["ink"]), customdata=q[["lo", "hi", "n"]], hovertemplate=text("chart.ladder_hover"))
     f.update_layout(barmode="overlay")
     f.update_yaxes(autorange="reversed", categoryorder="array", categoryarray=t["label"].tolist())
     return f
@@ -103,7 +106,7 @@ def ladder(t: pd.DataFrame, c: dict) -> go.Figure:
 
 def injury_days(t: pd.DataFrame, c: dict) -> go.Figure:
     f = _figure(c, 210, "")
-    f.add_bar(x=t["season"], y=t["days"], marker=dict(color=c["series"][0], cornerradius=4), text=t["days"], textposition="outside", textfont=dict(color=c["ink"]), cliponaxis=False, hovertemplate="%{x}: %{y} days<extra></extra>")
+    f.add_bar(x=t["season"], y=t["days"], marker=dict(color=c["series"][0], cornerradius=4), text=t["days"], textposition="outside", textfont=dict(color=c["ink"]), cliponaxis=False, hovertemplate=text("chart.days_hover"))
     f.update_xaxes(showgrid=False, type="category")
-    f.update_yaxes(showgrid=True, gridcolor=c["grid"], title=dict(text="Days out", font=dict(color=c["muted"], size=12)), rangemode="tozero")
+    f.update_yaxes(showgrid=True, gridcolor=c["grid"], title=dict(text=text("chart.days_axis"), font=dict(color=c["muted"], size=12)), rangemode="tozero")
     return f

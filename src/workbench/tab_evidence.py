@@ -6,7 +6,8 @@ import math
 import pandas as pd
 import streamlit as st
 
-from src.workbench import charts, logic, ui
+from src.workbench import charts, i18n, logic, ui
+from src.workbench.i18n import term, text
 
 row = lambda label, x, n=None, key="value": {"label": label, "value": x[key], "lo": x["ci95"][0], "hi": x["ci95"][1], "n": n if n is not None else x.get("n")}
 SIGNALS = {"GK passes_launch_pct": "Passing style: launch share", "GK short_med_att_p90": "Passing style: short passes per 90", "open_play_sca_p90": "Open-play shot creation per 90", "GK launched_cmp_pct": "Long-pass completion",
@@ -16,132 +17,127 @@ BLIND = {"wages": "Wages", "contract years": "Contract history", "off-ball movem
 
 
 def numbers(t: pd.DataFrame, nd: int = 3) -> None:
-    with st.expander("Table"):
-        st.dataframe(t.rename(columns={"label": "Group", "value": "Estimate", "lo": "95% low", "hi": "95% high", "series": "Model"}).round(nd), hide_index=True)
+    with st.expander(text("ev.table")):
+        t = t.rename(columns={"label": "Group", "value": "Estimate", "lo": "95% low", "hi": "95% high", "series": "Model"}).round(nd)
+        st.dataframe(ui.cells(t, "kind"), hide_index=True, column_config=ui.headers(t))
 
 
 def fresh(o: dict, r: dict, c: dict) -> None:
     """The season that was tested once, with rules fixed before: the same comparisons beside the earlier seasons."""
-    st.markdown("**One fresh season: 2024-25 picks at prices of June 2026.** The rules were written down before the run")
+    st.markdown(text("ev.fresh_title"))
     new, e = r["descriptive"]["outfield"], ui.evidence()["peer_signal"]
     young, simple = "Strong Value vs every player <= 22", "Strong Value vs largest spreadsheet gap"
-    rows = {"Strong Value vs peers": (o["matched_controls"]["all"]["mean_log"], o["matched_controls"]["all"]["n"], r["main_test"]["result"]["mean_log"], r["main_test"]["result"]["n"]),
-            "Favoured vs the app's peers": (e["by_signal"][logic.UP], None, r["second_test"]["result"], None),
-            "Strong Value vs everyone up to 22": (o["strategy_differences"][young]["mean_log"], o["strategy_differences"][young]["n_a"], new["strategy_differences"][young]["mean_log"], new["strategy_differences"][young]["n_a"]),
-            "Strong Value vs simple regression": (o["strategy_differences"][simple]["mean_log"], o["strategy_differences"][simple]["n_a"], new["strategy_differences"][simple]["mean_log"], new["strategy_differences"][simple]["n_a"])}
-    s = {"2020-21 to 2023-24": pd.DataFrame([row(k, a, n) for k, (a, n, _, _) in rows.items()]), "2024-25, fresh": pd.DataFrame([row(k, b, n) for k, (_, _, b, n) in rows.items()])}
+    rows = {"ev.fresh_peers": (o["matched_controls"]["all"]["mean_log"], o["matched_controls"]["all"]["n"], r["main_test"]["result"]["mean_log"], r["main_test"]["result"]["n"]),
+            "ev.fresh_app": (e["by_signal"][logic.UP], None, r["second_test"]["result"], None),
+            "ev.fresh_22": (o["strategy_differences"][young]["mean_log"], o["strategy_differences"][young]["n_a"], new["strategy_differences"][young]["mean_log"], new["strategy_differences"][young]["n_a"]),
+            "ev.fresh_regression": (o["strategy_differences"][simple]["mean_log"], o["strategy_differences"][simple]["n_a"], new["strategy_differences"][simple]["mean_log"], new["strategy_differences"][simple]["n_a"])}
+    s = {text("ev.fresh_old"): pd.DataFrame([row(text(k), a, n) for k, (a, n, _, _) in rows.items()]), text("ev.fresh_new"): pd.DataFrame([row(text(k), b, n) for k, (_, _, b, n) in rows.items()])}
     left, right = st.columns([3, 2])
     with left:
-        ui.plot(charts.intervals(s, c, "Extra price growth in one year, log points", nd=3), "e_fresh_season", "2024-25 picks against the earlier seasons")
+        ui.plot(charts.intervals(s, c, text("ev.growth_axis"), nd=3), "e_fresh_season", text("ev.fresh_alt"))
         numbers(pd.concat([t.assign(series=k) for k, t in s.items()]))
     m, x, mid = r["main_test"], r["second_test"]["result"], r["main_test"]["by_age_band"]["23-26"]["mean_log"]
     strict = new["stratified_difference"]
     with right:
-        st.markdown(f"- **Between similar players: {m['verdict']}.** Strong Value {m['result']['mean_log']['value']:+.3f}, players this app marks '{logic.UP}' {x['value']:+.3f}. Both intervals exclude zero.\n"
-                    f"- **As a buy list: still no.** Everyone up to 22 did better again.\n"
-                    f"- **Weaker spots.** Ages 23 to 26 are undecided ({mid['value']:+.3f}, {mid['ci95'][0]:.3f} to {mid['ci95'][1]:.3f}). The Strong Value players were {-100 * math.expm1(m['result']['balance_log_price']):.0f}% cheaper than their peers, "
-                    f"and a stricter comparison inside age, price and position groups includes zero ({strict['value']:+.3f}, {strict['ci95'][0]:.3f} to {strict['ci95'][1]:.3f}).\n"
-                    f"- One season, prices up to {pd.Timestamp(r['sample']['latest_outcome_date']):%d %B %Y}.")
-        st.caption("Player statistics end with 2024-25, the last full Opta season on FBref. 2025-26 serves only as this price check.")
+        st.markdown(text("ev.fresh_text", verdict=term(m["verdict"]), main=m["result"]["mean_log"]["value"], signal=term(logic.UP), app=x["value"], **ui.estimate("mid", mid), **ui.estimate("strict", strict),
+                         cheaper=-100 * math.expm1(m["result"]["balance_log_price"]), date=i18n.date(r["sample"]["latest_outcome_date"], "%B")))
+        st.caption(text("ev.fresh_note"))
 
 
 def alpha(o: dict, c: dict) -> None:
-    st.markdown("### 1. Does the valuation gap work?")
+    st.markdown(text("ev.alpha_title"))
     m = o["matched_controls"]
     left, right = st.columns(2)
     with left:
-        st.markdown("**Yes, between similar players.** Strong Value against five peers of the same season and position and of similar age and price. Players the model also calls undervalued are left out of these peers")
-        t = pd.DataFrame([row(k, m[v]["mean_log"], m[v]["n"]) for k, v in (("All ages", "all"), ("Up to 22", "<=22"), ("23 to 26", "23-26"), ("27 and older", "27+"))])
-        ui.plot(charts.intervals({"Strong Value minus peers": t}, c, "Extra price growth in one year, log points", nd=3), "e_alpha", "Matched-peer alpha by age band")
+        st.markdown(text("ev.alpha_yes"))
+        t = pd.DataFrame([row(text(k), m[v]["mean_log"], m[v]["n"]) for k, v in (("ev.age_all", "all"), ("ev.age_22", "<=22"), ("ev.age_26", "23-26"), ("ev.age_27", "27+"))])
+        ui.plot(charts.intervals({text("ev.sv_minus_peers"): t}, c, text("ev.growth_axis"), nd=3), "e_alpha", text("ev.alpha_alt"))
         y = m["<=22"]
-        st.caption(f"The youngest group is small (n = {y['n']}) and its players are {abs(y['balance_age_years']):.1f} years younger than their peers, which helps them. Its median ({y['median_log']['value']:+.2f}) has an interval that touches zero.")
+        st.caption(text("ev.young_note", n=y["n"], years=abs(y["balance_age_years"]), median=y["median_log"]["value"]))
         numbers(t)
-        st.markdown("**The signal of this app is weaker,** because its five peers can be undervalued too")
+        st.markdown(text("ev.app_signal"))
         e = ui.evidence()["peer_signal"]
-        t = pd.DataFrame([row(k, x) for k, x in e["by_signal"].items()] + [row(f"{logic.UP}, up to 22", e["favoured_up_to_22"])])
-        ui.plot(charts.intervals({"Against the app's peers": t}, c, "Extra price growth in one year, log points", nd=3), "e_signal", "Price growth by value signal of the app")
+        t = pd.DataFrame([row(term(k), x) for k, x in e["by_signal"].items()] + [row(text("ev.signal_22", signal=term(logic.UP)), e["favoured_up_to_22"])])
+        ui.plot(charts.intervals({text("ev.against_app"): t}, c, text("ev.growth_axis"), nd=3), "e_signal", text("ev.signal_alt"))
         st.caption(ui.signal_note())
         numbers(t)
     with right:
-        st.markdown("**No, as a stand-alone buy list.** Price growth of each pick list against the season average")
+        st.markdown(text("ev.alpha_no"))
         s = o["strategies"]
-        t = pd.DataFrame([row(k, s[v]["mean_log_vs_season"], s[v]["n"]) for k, v in (("Strong Value (model)", "Strong Value (model)"), ("Everyone up to 22", "Naive: every player <= 22"), ("Largest price rise last year", "Naive: largest price rise last year"),
-                                                                                       ("Simple regression gap", "Naive: largest spreadsheet gap"), ("Cheap starters", "Naive: cheap starters"))])
-        ui.plot(charts.intervals({"Pick list": t}, c, "Price growth against the season average, log points", nd=3), "e_naive", "Model pick list against naive baselines")
+        t = pd.DataFrame([row(text(k), s[v]["mean_log_vs_season"], s[v]["n"]) for k, v in (("ev.list_model", "Strong Value (model)"), ("ev.list_22", "Naive: every player <= 22"), ("ev.list_rise", "Naive: largest price rise last year"),
+                                                                                       ("ev.list_regression", "Naive: largest spreadsheet gap"), ("ev.list_cheap", "Naive: cheap starters"))])
+        ui.plot(charts.intervals({text("ev.pick_list"): t}, c, text("ev.naive_axis"), nd=3), "e_naive", text("ev.naive_alt"))
         x = o["strategy_differences"]["Strong Value vs every player <= 22"]["mean_log"]
-        st.caption(f"Buying everyone up to 22 beats the model list by {-x['value']:.3f} ({-x['ci95'][1]:.3f} to {-x['ci95'][0]:.3f}). Age matters more than the gap, so use the gap only after age, price and role are fixed.")
+        st.caption(text("ev.young_wins", v=-x["value"], lo=-x["ci95"][1], hi=-x["ci95"][0]))
         y = o["strategy_differences"]["Strong Value vs largest spreadsheet gap"]["mean_log"]
-        st.caption(f"**A simple regression also beats it:** the largest gaps of an age, position, league and minutes regression did better by {-y['value']:.3f} ({-y['ci95'][1]:.3f} to {-y['ci95'][0]:.3f}).")
+        st.caption(text("ev.regression_wins", v=-y["value"], lo=-y["ci95"][1], hi=-y["ci95"][0]))
         numbers(t)
-    st.caption(f"{o['with_outcome']:,} outfield signals, 2020-21 to 2023-24, price one year later. This part stops at prices of 30 June 2025; the 2024-25 picks are tested separately below. Two-year outcomes were planned but not evaluated. Transfermarkt prices are crowd estimates: this shows the crowd moving towards the model, not profit.")
+    st.caption(text("ev.alpha_note", n=o["with_outcome"]))
 
 
 def winter(table: dict, c: dict) -> None:
-    st.markdown("### 2. Winter against summer fees")
+    st.markdown(text("ev.winter_title"))
     r = [x for x in table["rows"] if x["primary"] and x["metric"] == "fee / MV_pre"]
-    t = pd.DataFrame([{"label": x["segment"].replace("of which ", "… "), "value": x["premium_pct"], "lo": x["premium_pct_lo95"], "hi": x["premium_pct_hi95"], "n": x["n_winter"], "usable": x["usable"]} for x in r])
+    t = pd.DataFrame([{"label": term(x["segment"]).replace("of which ", "… "), "value": x["premium_pct"], "lo": x["premium_pct_lo95"], "hi": x["premium_pct_hi95"], "n": x["n_winter"], "usable": x["usable"]} for x in r])
     left, right = st.columns([3, 2])
     with left:
-        ui.plot(charts.intervals({"Winter premium": t}, c, "Winter fee against summer fee, each relative to listed price, %", suffix="%", nd=0), "e_winter", "Winter premium by group")
+        ui.plot(charts.intervals({text("ev.winter_premium"): t}, c, text("ev.winter_axis"), suffix="%", nd=0), "e_winter", text("ev.winter_alt"))
     with right:
         big = ui.report("backtest")["transfers"]["sensitivity_fee_to_mv_2022_2024"]["price at least EUR 5m"]["Fringe / out of favour / injured"]
         base, hurt = ui.evidence()["winter_price_base"]["segments"]["Fringe / out of favour / injured"], next(x for x in r if "injured or returning" in x["segment"])
         fringe, regular = (next(x for x in r if x["segment"].startswith(s)) for s in ("Fringe", "Healthy"))
-        st.markdown(f"- **Fringe or injured: {ui.pct(fringe['premium_pct'])} {ui.ci(fringe['premium_pct_lo95'], fringe['premium_pct_hi95'])}.** The interval excludes zero, so the fee estimate applies it. It is uncertain for prices of €5m and more ({ui.pct(big['premium_pct']['value'])} {ui.ci(*big['premium_pct']['ci95'])}) and for injured players alone ({ui.pct(hurt['premium_pct'])} {ui.ci(hurt['premium_pct_lo95'], hurt['premium_pct_hi95'])}).\n"
-                    f"- **Healthy regulars: {ui.pct(regular['premium_pct'])} {ui.ci(regular['premium_pct_lo95'], regular['premium_pct_hi95'])}.** Suggestive only, shown but never applied.\n"
-                    f"- Both are relative to the last price before the deal, not to the price of the previous 30 June. For fringe or injured winter deals the fee was {base['fee_to_june_price']['value']:.2f} times the June price.\n"
-                    "- Paid permanent deals only. Loans, the usual winter exit, are not in the data.")
+        both = lambda name, x: {name: ui.pct(x["premium_pct"]), f"{name}_ci": ui.ci(x["premium_pct_lo95"], x["premium_pct_hi95"])}
+        st.markdown(text("ev.winter_text", **both("fringe", fringe), **both("hurt", hurt), **both("regular", regular), big=ui.pct(big["premium_pct"]["value"]), big_ci=ui.ci(*big["premium_pct"]["ci95"]), ratio=base["fee_to_june_price"]["value"]))
     numbers(t, 1)
 
 
 def u21(u: dict, c: dict) -> None:
-    st.markdown("### 3. Heavy football before 21: burnout not supported")
+    st.markdown(text("ev.u21_title"))
     top = u["top_quartile_vs_rest"]
-    pick = lambda ys, k: pd.DataFrame([row(label, top[y][k], key="effect") for y, label in ys])
-    odds = [("muscle", "Any muscle injury (odds)"), ("severe", "Any 60+ day injury (odds)"), ("injuries_per_minute", "Injuries per minute (ratio)")]
-    days = [("inj_days", "Injury days"), ("muscle_days", "Muscle-injury days"), ("games_missed", "Games missed")]
+    pick = lambda ys, k: pd.DataFrame([row(text(label), top[y][k], key="effect") for y, label in ys])
+    odds = [("muscle", "ev.u21_muscle"), ("severe", "ev.u21_severe"), ("injuries_per_minute", "ev.u21_per_minute")]
+    days = [("inj_days", "ev.u21_days"), ("muscle_days", "ev.u21_muscle_days"), ("games_missed", "ev.u21_games")]
     left, right = st.columns(2)
-    for col, ys, zero, log, title, key in ((left, odds, 1.0, True, "Ratio, heavy workload against the rest (1 = no difference)", "e_u21_odds"), (right, days, 0.0, False, "Difference over the next three seasons", "e_u21_days")):
-        s = {"Raw": pick(ys, "raw"), "Same age, price, position, league": pick(ys, "controlled")}
+    for col, ys, zero, log, title, key in ((left, odds, 1.0, True, text("ev.u21_ratio_axis"), "e_u21_odds"), (right, days, 0.0, False, text("ev.u21_days_axis"), "e_u21_days")):
+        s = {text("ev.u21_raw"): pick(ys, "raw"), text("ev.u21_same"): pick(ys, "controlled")}
         with col:
             ui.plot(charts.intervals(s, c, title, zero=zero, log=log, nd=2 if log else 1), key, title)
             numbers(pd.concat([t.assign(series=k) for k, t in s.items()]), 2)
     m = top["muscle"]
-    st.caption(f"{u['players']} players, top quarter of senior minutes before 21 against the rest. The naive comparison shows muscle-injury odds of {m['raw']['effect']:.2f}; among comparable players it is {m['controlled']['effect']:.2f}. "
-               "Highly priced talents play more and are recorded more closely, which probably explains the raw link. Muscle-injury days stay slightly positive, which is undecided. Burnout at 28 to 30 cannot be observed yet.")
+    st.caption(text("ev.u21_note", n=u["players"], raw=m["raw"]["effect"], same=m["controlled"]["effect"]))
 
 
 def repeats(r: dict, roles: dict, c: dict) -> None:
-    st.markdown("### 4. What repeats next season")
+    st.markdown(text("ev.repeat_title"))
     k = r["continuous"]
-    t = pd.DataFrame([{**row(("GK: " if s.startswith("GK") else "") + label, k[s]["all"]), "kind": "Goalkeepers" if s.startswith("GK") else "Outfield", "new club": k[s]["new_club"]["value"]} for s, label in SIGNALS.items()]).sort_values("value", ascending=False)
+    t = pd.DataFrame([{**row(text("ev.gk_prefix", label=term(label)) if s.startswith("GK") else term(label), k[s]["all"]), "kind": "Goalkeepers" if s.startswith("GK") else "Outfield", "new club": k[s]["new_club"]["value"]} for s, label in SIGNALS.items()]).sort_values("value", ascending=False)
     left, right = st.columns([3, 2])
     with left:
-        ui.plot(charts.ladder(t, c), "e_ladder", "Next-season repeatability of each signal")
+        ui.plot(charts.ladder(t, c), "e_ladder", text("ev.repeat_alt"))
         numbers(t, 2)
     with right:
-        st.markdown("**Role fits and how much of them is the team**")
+        st.markdown(text("ev.repeat_roles"))
         s, p = roles["stability"]["by_role"], roles["spearman_with_own_possession"]
         q = pd.DataFrame([{"In-possession role": v["role"], "Next season": v["spearman"], "After a move": v["spearman_new_club"], "Team possession": p[x]} for x, v in s.items()]).sort_values("Next season", ascending=False)
-        st.dataframe(q, hide_index=True, height=460, column_config={x: st.column_config.NumberColumn(format="%.2f", help=h) for x, h in (
-            ("Next season", "Rank correlation of the fit with the same player's fit one season later"), ("After a move", "The same for players who changed club"), ("Team possession", "Rank correlation of the fit with the club's possession"))})
+        st.dataframe(ui.cells(q, "In-possession role"), hide_index=True, height=460, column_config=ui.headers(q, {x: st.column_config.NumberColumn(format="%.2f", help=h) for x, h in (
+            ("Next season", text("ev.next_help")), ("After a move", text("ev.move_help")), ("Team possession", text("ev.poss_help")))}))
         x = r["roles"]
-        st.caption("Same label next season: " + ", ".join(f"{a} {100 * v['same_label']['value']:.0f}% ({100 * v['by_chance']:.0f}% by chance)" for a, v in x.items()) + ".")
+        st.caption(text("ev.same_label", list=", ".join(text("ev.same_item", role=term(a), same=100 * v["same_label"]["value"], chance=100 * v["by_chance"]) for a, v in x.items())))
 
 
 def limits(b: dict) -> None:
-    st.markdown("### 5. Blind spots")
+    st.markdown(text("ev.limits_title"))
     x = b["blind_spots"]
     order = [*BLIND, *(k for k in x if k not in BLIND)]
-    st.table(pd.DataFrame({"What is missing": [BLIND.get(k, k.capitalize()) for k in order], "Why it matters": [x[k] for k in order]}).set_index("What is missing"))
-    st.markdown("**Largest misses of 2024-25**")
+    st.table(pd.DataFrame({term("What is missing"): [term(BLIND.get(k, k.capitalize())) for k in order], term("Why it matters"): [term(x[k]) for k in order]}).set_index(term("What is missing")))
+    st.markdown(text("ev.misses"))
     a, c = st.columns([1.4, 4], vertical_alignment="bottom")
-    pool, fresh = a.segmented_control("Pool", ["Outfield", "Goalkeepers"], default="Outfield", required=True, key="e_pool"), c.toggle("Only current prices", key="e_fresh")
+    pool, fresh = a.segmented_control(text("ev.pool"), list(ui.POOLS), format_func=i18n.names(ui.POOLS), default="Outfield", required=True, key="e_pool"), c.toggle(text("ev.current_only"), key="e_fresh")
     m = pd.DataFrame(b["misses_2024_25"][pool.lower()]["largest_log_fresh_prices" if fresh else "largest_log"])
-    st.dataframe(pd.DataFrame({"Player": m["player"], "Club": m["primary_club"], "Listed €m": m["mv_entry_eur"] / 1e6, "Model €m": m["fair_value_mid_eur"] / 1e6, "Model is": m["model_is"], "Main cause": m["main_cause"], "Price age, days": m["mv_entry_staleness_days"]}),
-                 hide_index=True, column_config={x: st.column_config.NumberColumn(format="%.1f") for x in ("Listed €m", "Model €m")})
+    t = pd.DataFrame({"Player": m["player"], "Club": m["primary_club"], "Listed €m": m["mv_entry_eur"] / 1e6, "Model €m": m["fair_value_mid_eur"] / 1e6, "Model is": m["model_is"], "Main cause": m["main_cause"], "Price age, days": m["mv_entry_staleness_days"]})
+    st.dataframe(ui.cells(t, "Model is", "Main cause"), hide_index=True, column_config=ui.headers(t, {x: st.column_config.NumberColumn(format="%.1f") for x in ("Listed €m", "Model €m")}))
     if pool == "Outfield" and not fresh:
-        st.caption(f"{int(m['main_cause'].eq('stale price').sum())} of the ten are prices Transfermarkt had not updated, not model errors. That is why stale prices are hidden by default.")
+        st.caption(text("ev.misses_note", n=int(m["main_cause"].eq("stale price").sum())))
 
 
 def render() -> None:
