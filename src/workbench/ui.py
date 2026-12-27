@@ -12,6 +12,8 @@ from src.workbench.i18n import term, text
 
 ANY = ""                                                       # the value of "All" and "Any" choices: None would clear the box when the language changes
 POOLS = {"Outfield": "out", "Goalkeepers": "gk"}
+# Columns that need a set width: the browser measures the first rows only and cuts longer names, and it cuts the longer Turkish headers.
+ROOMY = ("IP role", "OOP role", "Role", "In-possession role", "Listed €m", "Fair €m", "Fair P20-P80", "Saving €m", "After a move", "Team possession", "Injury")
 POSITIONS = {"CB": "Centre-back", "FB": "Full-back / wing-back", "DM_CM": "Defensive / central midfield", "AM": "Attacking midfield (#10)", "W": "Winger", "CF": "Centre-forward"}
 
 
@@ -131,7 +133,7 @@ def price_flag(d: pd.DataFrame) -> pd.Series:
 
 def stale_warning(row: pd.Series) -> None:
     if row["stale"]:
-        st.warning(text("ui.stale", days=row["mv_entry_staleness_days"], date=str(row["mv_entry_date"])[:10]), icon="⚠️")
+        st.warning(text("ui.stale", days=row["mv_entry_staleness_days"], date=i18n.date(row["mv_entry_date"])), icon="⚠️")
 
 
 def possession_note(row: pd.Series) -> str:
@@ -154,17 +156,19 @@ def cells(d: pd.DataFrame, *columns: str) -> pd.DataFrame:
 
 
 def headers(d: pd.DataFrame, config: dict | None = None) -> dict:
-    """column_config with a display name for every column that has no label yet. Turkish writes the percent sign before the number."""
-    config = config or {}
-    if i18n.lang() == "EN":
-        return config
-    out = dict(config)
+    """column_config with room for long names and, in Turkish, a display name for every column that has no label yet.
+    Turkish writes -%18, which a number format cannot do: the sign is left to the header, which has it in every such column."""
+    out = dict(config or {})
     for c in d:
-        x = dict(config.get(c) or st.column_config.Column())
-        kind = dict(x.get("type_config") or {})
-        if str(kind.get("format")).endswith("%%"):
-            x["type_config"] = kind | {"format": "%%" + kind["format"].removesuffix("%%")}
-        out[c] = x | {"label": x.get("label") or term(c)}
+        x = dict(out.get(c) or st.column_config.Column())
+        if c in ROOMY:
+            x["width"] = round(22 + 6.4 * max(len(term(v)) for v in (c, *d[c].dropna()) if isinstance(v, str)))
+        if i18n.lang() == "TR":
+            kind = dict(x.get("type_config") or {})
+            if str(kind.get("format")).endswith("%%"):
+                x["type_config"] = kind | {"format": kind["format"].removesuffix("%%")}
+            x["label"] = x.get("label") or term(c)
+        out[c] = x
     return out
 
 

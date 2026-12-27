@@ -505,8 +505,9 @@ def leaders(m: pd.DataFrame, roles: pd.DataFrame, season: int = LAST) -> dict[st
 
 
 def save_audit(sections: dict) -> None:
+    from src.backtest_and_audit import plain                                  # writes null for NaN; a top-level import would be circular
     old = json.loads(AUDIT_JSON.read_text(encoding="utf-8")) if AUDIT_JSON.exists() else {}
-    AUDIT_JSON.write_text(json.dumps(old | sections, indent=1, ensure_ascii=False, default=float), encoding="utf-8")
+    AUDIT_JSON.write_text(json.dumps(plain(old | sections), indent=1, ensure_ascii=False), encoding="utf-8")
 
 
 def main() -> None:

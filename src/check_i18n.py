@@ -85,6 +85,14 @@ def texts(at) -> list[tuple[str, str]]:
     return out
 
 
+def blocks(x):
+    """Every container of the page."""
+    for b in x.children.values():
+        if hasattr(b, "children"):
+            yield b
+            yield from blocks(b)
+
+
 def app(lang: str | None = None, **state):
     from streamlit.testing.v1 import AppTest
     logging.getLogger("streamlit").setLevel(logging.CRITICAL)
@@ -131,7 +139,7 @@ def check_dictionaries(g) -> None:
                 strings.add(node.value)
             if isinstance(node, ast.Call) and getattr(node.func, "id", getattr(node.func, "attr", "")) == "text" and node.args and isinstance(node.args[0], ast.Constant):
                 called.add(node.args[0].value)
-    unknown, idle = sorted(called - set(en)), sorted(k for k in en if k not in strings and k.rsplit(".", 1)[0] not in strings and k != "app.language")
+    unknown, idle = sorted(called - set(en)), sorted(k for k in en if k not in strings and k.rsplit(".", 1)[0] not in strings and k not in ("app.language", "num.unit"))         # those two are used inside i18n.py
     g.add("every key the app asks for exists, and every key is used", not unknown and not idle, unknown + idle or f"{len(called)} direct calls", "none missing, none idle")
 
 
@@ -231,6 +239,7 @@ def switch() -> dict:
             "s_base_CB_ball_playing_cb": "stopper_cb", "s_more_stopper_cb": ["-crosses"], "t_younger": True, "t_n": 14, "t_budget": 60.0, "d_season": 2023, "e_pool": "Goalkeepers"}
     at, other = app(), app()
     at.run()
+    at.session_state["tab"] = i18n.EN["tab.evidence"]                          # as if the visitor had opened the last tab
     for k, v in keep.items():
         w = next(x for kind in ("multiselect", "selectbox", "slider", "number_input", "toggle", "button_group") for x in at.get(kind) if x.key == k) if k != "s_ip_min" else at.slider(key=k)
         w.set_value(v)
@@ -239,6 +248,8 @@ def switch() -> dict:
     deal.set_value(logic.FRINGE)
     at.run()
     state = lambda: {k: at.session_state[k] for k in (*keep, "t_player", "d_player", deal.key)}
+    tab = lambda: (at.session_state["tab"], next(b.proto.tab_container.default_tab_index for b in blocks(at._tree) if b.type == "tab_container"))
+    opened = [tab()]
     first, was, rows = texts(at), state(), at.tabs[0].dataframe[0].value["Player"].tolist()
     old = choices(at)
     at.button_group(key="lang").set_value("TR")
@@ -246,15 +257,19 @@ def switch() -> dict:
     # A relabelled box that holds a choice must get its new label from the server: the browser still shows the old one and would send it with the next click.
     new = {k: v for k, v in choices(at).items() if k in old and v[0] != old[k][0] and at.session_state[k] != []}
     stuck = [k for k, (labels, sent) in new.items() if not sent or not set(sent) <= set(labels)]
+    opened.append(tab())
     turkish = {"state": state() == was, "rows": at.tabs[0].dataframe[0].value["Player"].tolist() == rows, "title": at.title[0].value}
     second = other.run().title[0].value
     at.button_group(key="lang").set_value("EN")
     at.run()
-    return {"set": all(was[k] == v for k, v in (keep | {deal.key: logic.FRINGE}).items()), "n": len(rows), **turkish, "relabelled": len(new), "stuck": stuck, "other visitor": second, "back": texts(at) == first and state() == was, "errors": [e.message for e in [*at.exception, *other.exception]]}
+    opened.append(tab())
+    return {"opened": opened, "set": all(was[k] == v for k, v in (keep | {deal.key: logic.FRINGE}).items()), "n": len(rows), **turkish, "relabelled": len(new), "stuck": stuck, "other visitor": second, "back": texts(at) == first and state() == was, "errors": [e.message for e in [*at.exception, *other.exception]]}
 
 
 def check_switch(g, x: dict) -> None:
     g.add("the switch keeps every filter, the chosen players and the ranking", x["set"] and x["state"] and x["rows"] and x["n"] > 3 and x["title"] == i18n.TR["app.title"] and not x["errors"], f"{x['n']} ranked players, {x['title']}", "nothing resets")
+    want = [(x["tab.evidence"], 3) for x in (i18n.EN, i18n.TR, i18n.EN)]
+    g.add("the open tab stays open in both directions", x["opened"] == want, x["opened"], "fourth tab, named in the new language")
     g.add("every relabelled choice is sent to the browser in the new language", not x["stuck"] and x["relabelled"] >= 10, x["stuck"] or f"{x['relabelled']} choices", "none keeps its old label")
     g.add("switching back gives the first page again", x["back"], x["back"], "same page")
     g.add("the language belongs to one visitor", x["other visitor"] == i18n.EN["app.title"], x["other visitor"], "second visitor stays in English")

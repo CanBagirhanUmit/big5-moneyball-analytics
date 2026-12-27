@@ -28,7 +28,7 @@ EN = {
     "tab.twins": "Moneyball twins",
     "tab.dossier": "Player dossier",
     "tab.evidence": "Evidence and limits",
-    "num.unit": "{v}{unit}",
+    "num.unit": "{sign}{v}{unit}",
     "num.eur_m": "€{v}m",
     "num.eur_k": "€{v}k",
     "num.na": "n/a",
@@ -57,7 +57,7 @@ EN = {
                       "The fresh test on 2024-25 picks gave {new:+.3f} ({new_lo:.3f} to {new_hi:.3f}, n = {new_n}). "
                       "Up to age 22 it was {young:+.3f} and undecided ({young_lo:.3f} to {young_hi:.3f}, n = {young_n}). "
                       "The backtest figure of {back:+.3f} is a different comparison: Strong Value players against peers the model did **not** call undervalued, who also cost more (the players were {cheaper:.0f}% cheaper on average).",
-    "ui.gk_note": "**Goalkeeper prices: context only.** The valuation gap had zero out-of-sample link to next year's price (Spearman {rho:.2f}, n = {rho_n}), so no value signal is shown. "
+    "ui.gk_note": "**Goalkeeper prices: context only.** The valuation gap had no measurable out-of-sample link to next year's price (Spearman {rho:.2f}, n = {rho_n}), so no value signal is shown. "
                   "Shot-stopping repeats poorly too: PSxG+/- correlates {psxg:.2f} with next season, passing style {launch:.2f}.",
     # charts
     "chart.fit_axis": "Fit, 0-100 (50 = middle of the position group)",
@@ -161,7 +161,7 @@ EN = {
     "dossier.minutes": "League minutes",
     "dossier.height": "Height",
     "dossier.fair": "Fair value",
-    "dossier.gap": "{gap:+.0f}% gap",
+    "dossier.gap": "{gap} gap",
     "dossier.roles_title": "#### In possession × out of possession",
     "dossier.roles_alt": "Role fits in and out of possession",
     "dossier.roles_text": "**In possession:** {ip} ({ip_fit:.0f})  \n**Out of possession:** {oop} ({oop_fit:.0f})",
@@ -265,7 +265,7 @@ EN = {
     "ev.age_27": "27 and older",
     "ev.sv_minus_peers": "Strong Value minus peers",
     "ev.alpha_alt": "Matched-peer alpha by age band",
-    "ev.young_note": "The youngest group is small (n = {n}) and its players are {years:.1f} years younger than their peers, which helps them. Its median ({median:+.2f}) has an interval that touches zero.",
+    "ev.young_note": "The youngest group is small (n = {n}) and its players are {years:.2f} years younger than their peers, which helps them. Its median ({median:+.2f}) has an interval that touches zero.",
     "ev.app_signal": "**The signal of this app is weaker,** because its five peers can be undervalued too",
     "ev.signal_22": "{signal}, up to 22",
     "ev.against_app": "Against the app's peers",
@@ -346,7 +346,7 @@ TR = {
     "tab.twins": "Moneyball ikizleri",
     "tab.dossier": "Oyuncu dosyası",
     "tab.evidence": "Kanıtlar ve sınırlar",
-    "num.unit": "{unit}{v}",
+    "num.unit": "{sign}{unit}{v}",
     "num.eur_m": "{v}M\u202f€",
     "num.eur_k": "{v}\u202fbin\u202f€",
     "num.na": "veri yok",
@@ -375,7 +375,7 @@ TR = {
                       "2024-25 seçimleriyle yapılan yeni testin sonucu {new:+.3f} oldu ({new_lo:.3f} ile {new_hi:.3f} arası, n = {new_n}). "
                       "22 yaş ve altında sonuç {young:+.3f}, ama kesin değil ({young_lo:.3f} ile {young_hi:.3f} arası, n = {young_n}). "
                       "Geriye dönük testteki {back:+.3f} ise başka bir karşılaştırmadır: Güçlü Değer grubunu, modelin ucuz **bulmadığı** ve zaten daha pahalı olan emsallerle kıyaslar (gruptaki oyuncular ortalama %{cheaper:.0f} daha ucuzdu).",
-    "ui.gk_note": "**Kaleci değerleri yalnızca bilgi amaçlıdır.** Değerleme farkının, modelin görmediği veride ertesi yılın piyasa değeriyle hiçbir ilişkisi çıkmadı (Spearman {rho:.2f}, n = {rho_n}); bu yüzden değer sinyali gösterilmiyor. "
+    "ui.gk_note": "**Kaleci değerleri yalnızca bilgi amaçlıdır.** Değerleme farkının, modelin görmediği veride ertesi yılın piyasa değeriyle ölçülebilir bir ilişkisi çıkmadı (Spearman {rho:.2f}, n = {rho_n}); bu yüzden değer sinyali gösterilmiyor. "
                   "Kurtarış performansı da sezondan sezona pek tekrarlanmıyor: ertesi sezonla korelasyon PSxG+/- için {psxg:.2f}, pas stili için {launch:.2f}.",
     # charts
     "chart.fit_axis": "Uyum, 0-100 (50 = mevki grubunun ortası)",
@@ -479,7 +479,7 @@ TR = {
     "dossier.minutes": "Lig dakikası",
     "dossier.height": "Boy",
     "dossier.fair": "Adil değer",
-    "dossier.gap": "fark %{gap:+.0f}",
+    "dossier.gap": "fark {gap}",
     "dossier.roles_title": "#### Toplu oyun × topsuz oyun",
     "dossier.roles_alt": "Toplu ve topsuz oyundaki rol uyumları",
     "dossier.roles_text": "**Toplu oyun:** {ip} ({ip_fit:.0f})  \n**Topsuz oyun:** {oop} ({oop_fit:.0f})",
@@ -550,10 +550,10 @@ TR = {
     "dossier.big_prices": "Piyasa değeri 5M € ve üzerindeyse indirim daha zayıf ve artık kesin değil: {premium} {ci}.",
     "dossier.no_winter": "kış düzeltmesi yok",
     "dossier.suggestive": "**Yalnızca fikir verir, uygulanmadı:** sağlıklı ve düzenli oynayan oyuncularda kış primi {premium}, %95 GA {ci}. Aralık sıfıra değiyor (`usable: false`), bu yüzden her iki dönemde de aynı bonservis/piyasa değeri oranı kullanılıyor.",
-    "dossier.june_high": "**Kış tahmini, 30 Haziran'daki piyasa değerinin hâlâ geçerli olduğunu varsayar.** Çoğu zaman öyle olmaz: bu gruptaki {n} geçmiş kış transferinde piyasa değeri, haziran seviyesinin %{move:.0f} düzeyine gelmişti; medyan bonservis ise haziran değerinin {ratio:.2f} katıydı. "
-                         "Haziran değeri kullanılsaydı bu tahmin yaklaşık %{error:.0f} fazla yüksek çıkardı. Güncel değeri sol tarafa girin.",
-    "dossier.june_low": "**Kış tahmini, 30 Haziran'daki piyasa değerinin hâlâ geçerli olduğunu varsayar.** Çoğu zaman öyle olmaz: bu gruptaki {n} geçmiş kış transferinde piyasa değeri, haziran seviyesinin %{move:.0f} düzeyine gelmişti; medyan bonservis ise haziran değerinin {ratio:.2f} katıydı. "
-                        "Haziran değeri kullanılsaydı bu tahmin yaklaşık %{error:.0f} fazla düşük çıkardı. Güncel değeri sol tarafa girin.",
+    "dossier.june_high": "**Kış tahmini, 30 Haziran'daki piyasa değerinin hâlâ geçerli olduğunu varsayar.** Çoğu zaman öyle olmaz: bu gruptaki {n} geçmiş kış transferinde, transferden önceki piyasa değerinin haziran değerine oranı %{move:.0f} idi; medyan bonservis ise haziran değerinin {ratio:.2f} katıydı. "
+                         "Haziran değeri kullanılsaydı bu tahmin yaklaşık %{error:.0f} daha yüksek çıkardı. Güncel değeri sol tarafa girin.",
+    "dossier.june_low": "**Kış tahmini, 30 Haziran'daki piyasa değerinin hâlâ geçerli olduğunu varsayar.** Çoğu zaman öyle olmaz: bu gruptaki {n} geçmiş kış transferinde, transferden önceki piyasa değerinin haziran değerine oranı %{move:.0f} idi; medyan bonservis ise haziran değerinin {ratio:.2f} katıydı. "
+                        "Haziran değeri kullanılsaydı bu tahmin yaklaşık %{error:.0f} daha düşük çıkardı. Güncel değeri sol tarafa girin.",
     "dossier.fee_stale": "⚠ Bu tahminin dayandığı piyasa değeri güncel değil.",
     "dossier.fee_note": "2022-23 ile 2024-25 arasındaki bonservisli kalıcı transferlerin medyanı, her transferden önceki son piyasa değerine göre. Aralıklar tek bir transferi değil bu medyanı anlatır: tek tek bonservisler çok daha geniş dağılır. Kiralık, bedelsiz transferler ve bonuslar dahil değildir.",
     "dossier.context_title": "#### Sakatlık geçmişi ve bağlam",
@@ -583,7 +583,7 @@ TR = {
     "ev.age_27": "27 ve üstü",
     "ev.sv_minus_peers": "Güçlü Değer eksi emsaller",
     "ev.alpha_alt": "Yaş grubuna göre emsallerin üzerindeki getiri",
-    "ev.young_note": "En genç grup küçük (n = {n}) ve oyuncuları emsallerinden {years:.1f} yaş daha genç; bu da işlerine yarıyor. Medyanın ({median:+.2f}) güven aralığı sıfıra değiyor.",
+    "ev.young_note": "En genç grup küçük (n = {n}) ve oyuncuları emsallerinden {years:.2f} yaş daha genç; bu da işlerine yarıyor. Medyanın ({median:+.2f}) güven aralığı sıfıra değiyor.",
     "ev.app_signal": "**Bu uygulamadaki sinyal daha zayıf,** çünkü beş emsalin kendisi de ucuz kalmış olabilir",
     "ev.signal_22": "{signal}, 22 ve altı",
     "ev.against_app": "Uygulamadaki emsallere göre",
@@ -700,7 +700,7 @@ TERMS = {
         "Similarity %": "Benzerlik %", "Δ IP fit": "Δ Toplu", "Δ OOP fit": "Δ Topsuz", "Δ Age": "Δ Yaş", "Saving €m": "Tasarruf (M €)", "Saving %": "Tasarruf %",
         "Axis": "Oyun", "Metric": "Metrik", "Weight": "Ağırlık", "Percentile": "Yüzdelik dilim", "Role": "Rol", "From": "Başlangıç", "To": "Bitiş", "Days": "Gün", "Injury": "Sakatlık (kaynak metni)", "Muscle": "Kas", "Type": "Tür",
         "Still out on 30 June": "30 Haziran'da hâlâ sakat",
-        "Group": "Grup", "Estimate": "Tahmin", "95% low": "%95 alt", "95% high": "%95 üst", "n": "n", "Model": "Karşılaştırma", "usable": "Kullanılabilir", "kind": "Oyuncu grubu", "new club": "Yeni kulüpte",
+        "Group": "Grup", "Estimate": "Tahmin", "95% low": "%95 alt", "95% high": "%95 üst", "n": "n", "Comparison": "Karşılaştırma", "usable": "Kullanılabilir", "kind": "Oyuncu grubu", "new club": "Yeni kulüpte",
         "In-possession role": "Toplu oyundaki rol", "Next season": "Ertesi sezon", "After a move": "Transferden sonra", "Team possession": "Topla oynama",
         "What is missing": "Eksik olan", "Why it matters": "Neden önemli", "Model €m": "Model (M €)", "Model is": "Model tahmini", "Main cause": "Ana neden", "Price age, days": "Değerin yaşı, gün"},
     "repeat": {
@@ -778,14 +778,15 @@ def number(value, spec: str = ",.0f") -> str:
     return _FORMAT[lang()].format_field(value, spec)
 
 
-def percent(v: str) -> str:
-    """18% in English, %18 in Turkish."""
-    return text("num.unit", v=v, unit="%")
+def percent(v: str, unit: str = "%") -> str:
+    """-18% in English, -%18 in Turkish."""
+    sign = v[0] if v[0] in "+-" else ""
+    return text("num.unit", sign=sign, v=v.removeprefix(sign), unit=unit)
 
 
 def date(value, month: str = "%b") -> str:
     d = pd.Timestamp(value)
-    return f"{d.day} {MONTHS[d.month - 1]} {d.year}" if lang() == "TR" else f"{d:%d {month} %Y}"
+    return f"{d.day} {MONTHS[d.month - 1]} {d.year}" if lang() == "TR" else f"{d.day} {d:{month} %Y}"
 
 
 def _keep_choices() -> None:
@@ -794,8 +795,12 @@ def _keep_choices() -> None:
     for k, v in st.session_state.items():
         if k.startswith(("s_", "t_", "d_")) and isinstance(v, (str, list)):
             st.session_state[k] = v
+    # The open tab is stored by its label too: write it in the new language.
+    key = next((k for x in STRINGS.values() for k, label in x.items() if k.startswith("tab.") and label == st.session_state.get("tab")), None)
+    if key:
+        st.session_state["tab"] = text(key)
 
 
 def switcher() -> None:
     st.session_state.setdefault("lang", LANGS[0])
-    st.sidebar.segmented_control(text("app.language"), LANGS, key="lang", required=True, on_change=_keep_choices)
+    st.segmented_control(text("app.language"), LANGS, key="lang", required=True, on_change=_keep_choices)

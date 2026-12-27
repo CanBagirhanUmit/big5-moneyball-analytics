@@ -525,7 +525,7 @@ Spearman 0.14; the highest of the shuffled runs is 0.04.
 - Two goalkeeper regulars also have a stale 2024-25 price, in addition to the 35 outfield players.
 
 ## Session 6 — Audit & Publication
-A sceptical review before publishing. No table, model or backtest output was changed: `football.db` has the same SHA-256 and the reports are the same files. Verify with `python -m src.check_app` (~45 s, 68/68 gates).
+A sceptical review before publishing. No table, model or backtest output was changed: `football.db` has the same SHA-256 and the reports are the same files. Verify with `python -m src.check_app` (~45 s, 68/68 gates at the time; 69 since Session 7).
 
 **1. The app quoted a result for a comparison it does not make.** The backtest peers exclude undervalued players; the app's peers do not, and 40% of a Strong Value player's app peers are value-tier themselves. One-year log growth against the app's own peers, 2020-21 to 2023-24:
 
@@ -624,3 +624,21 @@ Rebuild with `python -m src.backtest_2024_25` (`--rehearse` runs the same code o
 - Four figures equal those of 2020-21 to 2023-24 to three decimals (-0.233, +0.149, +0.082, -0.072). They were recomputed from the database and differ from the fourth or fifth decimal on: a coincidence, not a repeated sample.
 
 **Limits.** One season. Transfermarkt is a crowd estimate, so this shows the crowd moving towards the model, not profit. The newest price is from 5 June 2026, before the World Cup. The two-year outcomes of the 2022-23 and 2023-24 picks are still not evaluated.
+
+## Session 8 — Turkish Interface & Pre-Release Audit
+Interface only. No table, model or backtest result was changed. All eight suites together: 387 gates (`check_warehouse` 61, `check_roles` 52, `check_valuation` 44, `check_gk_and_oop` 77, `check_backtest` 40, `check_backtest_2024_25` 24, `check_app` 69, `check_i18n` 20).
+
+**1. English and Turkish.** English is the default; a switch at the top of the page changes the language for one visitor.
+- Every text sits in `src/workbench/i18n.py`. Table columns, filter values and reports stay English inside the app, and only their labels are translated. Injury names stay as Transfermarkt writes them.
+- `check_i18n` compares the two dictionaries key by key, then draws 16 scenarios in both languages and requires the same elements, the same numbers and no English sentence in the Turkish page.
+- The browser sends the *label* of a choice, not its value. After a language change it would send a label the server no longer knows, so the switch writes every choice back in the new language.
+
+**2. Found in the audit before the release, and fixed**
+- **The language switch sent visitors back to the first tab.** Streamlit knows an open tab by its label only. The server now follows the open tab and renames it, at the price of one rerun per tab click. `check_i18n` has a gate for it, which fails without the fix.
+- Long Turkish role names were cut off in tables: the browser measures the first rows only. These columns now have a set width.
+- The switch sat in the sidebar, which is closed on phones. It is now under the title there.
+- Season labels of the injury chart were cut off for players with eight seasons.
+- The goalkeeper note said the valuation gap had "zero" link to next year's price. It is -0.01 (-0.10 to 0.08), so the app now says "no measurable link".
+- The README left out two results of Session 7: the loss to the simple regression is undecided, and every single-league interval includes zero.
+- Two reports, `gk_and_oop_audit.json` and `understat_setpiece_audit.json`, held bare `NaN`, which is not valid JSON. The eight values are now `null`; no other value changed.
+- `check_backtest_2024_25` printed "Mean of empty slice" warnings. They come from one group, the La Liga goalkeepers with 7 value players: a bootstrap resample without any of them is left out of the interval. That figure is not quoted anywhere, and the check now silences this warning.

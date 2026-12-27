@@ -143,7 +143,7 @@ def rebuilt() -> list[str]:
     return bad + [k for k in e if e[k] != data.evidence()[k]]
 
 
-# Runs inside a copy that holds only the app, the bundle and three reports. Pipeline modules and modelling packages cannot be imported, and every opened file is noted.
+# Runs inside a copy that holds only the app, the bundle and four reports. Pipeline modules and modelling packages cannot be imported, and every opened file is noted.
 PROBE = r"""
 import json, logging, sys
 from importlib.abc import MetaPathFinder

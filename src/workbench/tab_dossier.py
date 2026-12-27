@@ -25,7 +25,7 @@ def header(r: pd.Series, gk: bool) -> None:
     m[2].metric(text("ui.foot"), ui.foot(r["foot"]))
     m[3].metric(text("dossier.height"), text("num.na") if pd.isna(r["height_in_cm"]) else f"{r['height_in_cm']:.0f} cm")
     m[4].metric(text("ui.listed"), ui.eur(r["mv_entry_eur"]))
-    m[5].metric(text("dossier.fair"), ui.eur(r["fair_value_mid_eur"]), None if pd.isna(r["gap_pct"]) else text("dossier.gap", gap=r["gap_pct"]), delta_color="off", delta_arrow="off")
+    m[5].metric(text("dossier.fair"), ui.eur(r["fair_value_mid_eur"]), None if pd.isna(r["gap_pct"]) else text("dossier.gap", gap=ui.pct(r["gap_pct"])), delta_color="off", delta_arrow="off")
 
 
 def roles(r: pd.Series, gk: bool) -> None:
@@ -194,7 +194,8 @@ def availability(kind: str, season: int, r: pd.Series, spells: pd.DataFrame) -> 
         show = pd.DataFrame({"From": s["from_date"].dt.date, "To": s["end_date"].dt.date, "Days": s["days"], "Injury": s["reasons"], "Muscle": s["has_muscle_injury"].eq(1), "Type": s["injury_class"], "Still out on 30 June": s["active"]})
         right.dataframe(ui.cells(show, "Type"), hide_index=True, height=250, column_config=ui.headers(show))
     if season == data.SEASONS[0]:
-        st.info(text("dossier.contract", date=ui.contract(r["tm_player_id"]) or text("dossier.status_unknown")), icon="📄")
+        until = ui.contract(r["tm_player_id"])
+        st.info(text("dossier.contract", date=i18n.date(until) if until else text("dossier.status_unknown")), icon="📄")
 
 
 def render() -> None:

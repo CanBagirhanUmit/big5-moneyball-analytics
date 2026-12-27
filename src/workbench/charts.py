@@ -6,7 +6,7 @@ import math
 import pandas as pd
 import plotly.graph_objects as go
 
-from src.workbench.i18n import term, text
+from src.workbench.i18n import percent, term, text
 
 PALETTE = {"light": {"series": ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac"], "ink": "#191919", "muted": "#666666", "grid": "#e6e6e6", "surface": "#ffffff", "band": "#c9c9c9"},
            "dark": {"series": ["#338ced", "#e76624", "#00a888", "#d28e05", "#e24d8b"], "ink": "#efefef", "muted": "#9c9c9c", "grid": "#333333", "surface": "#191919", "band": "#5a5a5a"}}
@@ -81,7 +81,7 @@ def intervals(series: dict[str, pd.DataFrame], c: dict, x_title: str, zero: floa
     for k, (name, t) in enumerate(series.items()):
         off = (k - (len(series) - 1) / 2) * 2 * step
         t = t.assign(y=[rows.index(x) + off for x in t["label"]], n=t["n"] if "n" in t else None)
-        note = [text("num.unit", v=f"{v:+.{nd}f}" if not log and zero == 0 else f"{v:.{nd}f}", unit=suffix) for v in t["value"]]
+        note = [percent(f"{v:+.{nd}f}" if not log and zero == 0 else f"{v:.{nd}f}", suffix) for v in t["value"]]
         hover = text("chart.interval_hover", label="%{customdata[0]}", x=f"%{{x:.{nd}f}}", lo=f"%{{customdata[1]:.{nd}f}}", hi=f"%{{customdata[2]:.{nd}f}}", n="%{customdata[3]}", unit=suffix)
         f.add_scatter(name=name, x=t["value"], y=t["y"], mode="markers+text", text=note, textposition="bottom center" if k else "top center", textfont=dict(color=c["ink"], size=13), marker=dict(color=c["series"][k], size=10),
                       error_x=dict(type="data", symmetric=False, array=t["hi"] - t["value"], arrayminus=t["value"] - t["lo"], color=c["series"][k], thickness=2, width=0),
@@ -105,8 +105,8 @@ def ladder(t: pd.DataFrame, c: dict) -> go.Figure:
 
 
 def injury_days(t: pd.DataFrame, c: dict) -> go.Figure:
-    f = _figure(c, 210, "")
+    f = _figure(c, 230)
     f.add_bar(x=t["season"], y=t["days"], marker=dict(color=c["series"][0], cornerradius=4), text=t["days"], textposition="outside", textfont=dict(color=c["ink"]), cliponaxis=False, hovertemplate=text("chart.days_hover"))
-    f.update_xaxes(showgrid=False, type="category")
+    f.update_xaxes(showgrid=False, type="category", automargin=True)          # eight season labels are drawn at an angle and need the room
     f.update_yaxes(showgrid=True, gridcolor=c["grid"], title=dict(text=text("chart.days_axis"), font=dict(color=c["muted"], size=12)), rangemode="tozero")
     return f

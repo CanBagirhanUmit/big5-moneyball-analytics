@@ -2531,12 +2531,12 @@
     "spearman": 0.8492736232275435,
     "mdape": 0.3333333333333319,
     "bias_log": -0.1003861500832748,
-    "coverage": NaN,
-    "below_p20": NaN,
-    "above_p80": NaN,
-    "mean_width": NaN,
-    "rmse_seed_mean": NaN,
-    "rmse_seed_sd": NaN
+    "coverage": null,
+    "below_p20": null,
+    "above_p80": null,
+    "mean_width": null,
+    "rmse_seed_mean": null,
+    "rmse_seed_sd": null
    }
   ],
   "by_season": {

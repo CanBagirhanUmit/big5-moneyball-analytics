@@ -5474,7 +5474,7 @@
     "player": "Aiden O'Neill",
     "primary_club": "Burnley",
     "min": 1,
-    "sh": NaN
+    "sh": null
    },
    {
     "fbref_player_uid": "christian-rutjens_na_na",
@@ -5482,7 +5482,7 @@
     "player": "Christian Rutjens",
     "primary_club": "Benevento",
     "min": 1,
-    "sh": NaN
+    "sh": null
    }
   ]
  },

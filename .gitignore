@@ -6,3 +6,5 @@ data/processed/
 *.db
 *.sqlite
 .ipynb_checkpoints/
+.env
+.streamlit/secrets.toml

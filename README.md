@@ -35,7 +35,7 @@ I tested extra information before trusting it, and kept what the results support
 | **Player dossier** | See one player's roles, fair-value range, five matched peers, minutes, injuries and a transfer-fee estimate |
 | **Evidence and limits** | Read the tests behind the numbers, including the ones that failed |
 
-The interface is in English by default. A switch in the sidebar changes it to Turkish.
+The interface is in English by default. A switch at the top of the page changes it to Turkish.
 
 ## Key results
 
@@ -69,8 +69,8 @@ The seasons above were also the ones I used while designing the app's signal. So
 | Main test: *Strong Value* against similar players | **+0.100** (0.038 to 0.166) | 237 | Confirmed |
 | Second test: *Favoured* against the app's own peers | **+0.090** (0.032 to 0.151) | 225 | Confirmed |
 
-- **Still not a shopping list.** *Strong Value* players again lost to "buy every regular aged 22 or younger", by 0.233 (0.146 to 0.322).
-- **Not equally strong everywhere.** For ages 23 to 26 the result is undecided (+0.042, −0.088 to +0.168). The *Strong Value* players were also about 14% cheaper than their peers. A stricter comparison inside groups of the same age, price and position gives +0.061, and its range includes zero (−0.013 to +0.134).
+- **Still not a shopping list.** *Strong Value* players again lost to "buy every regular aged 22 or younger", by 0.233 (0.146 to 0.322). Against the simple regression the result is undecided this time: 0.045 behind, with a range that includes zero (−0.117 to +0.022).
+- **Not equally strong everywhere.** Taken one league at a time, every range includes zero. For ages 23 to 26 the result is undecided (+0.042, −0.088 to +0.168). The *Strong Value* players were also about 14% cheaper than their peers. A stricter comparison inside groups of the same age, price and position gives +0.061, and its range includes zero (−0.013 to +0.134).
 - **Most prices fell.** Only 24% of the *Strong Value* players were worth more a year later. The signal means "fell less than similar players" more often than "went up".
 - **For goalkeepers, still no.** The rank correlation is −0.03 (−0.21 to 0.15) over 113 cases.
 
@@ -154,7 +154,7 @@ Install `requirements-dev.txt`, then run these modules in order with `python -m 
 </details>
 
 <details>
-<summary><b>The 386 automated checks</b> (they need the local database and raw files)</summary>
+<summary><b>The 387 automated checks</b> (they need the local database and raw files)</summary>
 
 Run each suite with `python -m src.<name>` after installing `requirements-dev.txt`.
 
@@ -167,7 +167,7 @@ Run each suite with `python -m src.<name>` after installing `requirements-dev.tx
 | `check_backtest` | 40 | Return signals, fees, winter discount, early workload |
 | `check_backtest_2024_25` | 24 | 2024-25 picks against June 2026 prices, rehearsal on published figures, unchanged predictions |
 | `check_app` | 69 | Bundle matches the database and stays under 5 MB, app runs without the database, stale prices, fee rules, all four tabs |
-| `check_i18n` | 19 | English and Turkish texts match key by key, both pages show the same elements and numbers, switching keeps every filter; needs only the app bundle |
+| `check_i18n` | 20 | English and Turkish texts match key by key, both pages show the same elements and numbers, switching keeps every filter and the open tab; needs only the app bundle |
 
 One check deletes the later seasons, replaces the held-out prices with noise, and requires the fair values to stay the same. Run `check_warehouse` and `check_valuation` one after the other, because both write the same report.
 

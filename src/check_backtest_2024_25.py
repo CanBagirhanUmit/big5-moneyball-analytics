@@ -10,6 +10,7 @@ from __future__ import annotations
 import json
 import sqlite3
 import sys
+import warnings
 from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
@@ -104,6 +105,8 @@ def check_report(g: Gates, r: dict) -> None:
 def main() -> int:
     rehearse = "--rehearse" in sys.argv[1:]
     g, reads = Gates(), set()
+    for message in ("Mean of empty slice", "invalid value encountered in scalar divide"):       # one group, the goalkeepers of La Liga, has seven value players: a resample without any of them gives NaN and is left out
+        warnings.filterwarnings("ignore", message, RuntimeWarning)
     with ProcessPoolExecutor(3) as pool:                       # the hashes are taken next to the runs
         jobs = [pool.submit(fingerprint, t) for t in FROZEN]
         past = nb.run(nb.REHEARSAL)

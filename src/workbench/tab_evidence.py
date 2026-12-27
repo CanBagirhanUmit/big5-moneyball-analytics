@@ -18,7 +18,7 @@ BLIND = {"wages": "Wages", "contract years": "Contract history", "off-ball movem
 
 def numbers(t: pd.DataFrame, nd: int = 3) -> None:
     with st.expander(text("ev.table")):
-        t = t.rename(columns={"label": "Group", "value": "Estimate", "lo": "95% low", "hi": "95% high", "series": "Model"}).round(nd)
+        t = t.rename(columns={"label": "Group", "value": "Estimate", "lo": "95% low", "hi": "95% high", "series": "Comparison"}).round(nd)
         st.dataframe(ui.cells(t, "kind"), hide_index=True, column_config=ui.headers(t))
 
 
@@ -111,7 +111,7 @@ def repeats(r: dict, roles: dict, c: dict) -> None:
     st.markdown(text("ev.repeat_title"))
     k = r["continuous"]
     t = pd.DataFrame([{**row(text("ev.gk_prefix", label=term(label)) if s.startswith("GK") else term(label), k[s]["all"]), "kind": "Goalkeepers" if s.startswith("GK") else "Outfield", "new club": k[s]["new_club"]["value"]} for s, label in SIGNALS.items()]).sort_values("value", ascending=False)
-    left, right = st.columns([3, 2])
+    left, right = st.columns(2)
     with left:
         ui.plot(charts.ladder(t, c), "e_ladder", text("ev.repeat_alt"))
         numbers(t, 2)
