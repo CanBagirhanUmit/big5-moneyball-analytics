@@ -1,4 +1,4 @@
-"""Reading for the workbench: the bundle in outputs/app_data/ and three report files. No database and no pipeline module is needed.
+"""Reading for the workbench: the bundle in outputs/app_data/ and four report files. No database and no pipeline module is needed.
 
 src.build_app_data writes the bundle. It holds no future price. The contract date of the July 2026 snapshot sits in a file of its own:
 contract() reads it for display on 2024-25 cards and nothing computes with it.
@@ -18,7 +18,7 @@ APP_DIR, REPORT_DIR = ROOT / "outputs/app_data", ROOT / "outputs/reports"
 SEASONS = list(range(rr.LAST, rr.FIRST - 1, -1))
 TABLES = {"out": "outfield", "gk": "goalkeepers"}
 BUNDLE = [f"{x}.parquet" for x in (*TABLES.values(), "injuries", "gk_minutes", "contracts")] + ["evidence.json"]
-REPORTS = {"backtest": "session4_backtest_audit.json", "roles": "tactical_roles_audit.json", "premiums": "transfer_window_premiums.json"}
+REPORTS = {"backtest": "session4_backtest_audit.json", "roles": "tactical_roles_audit.json", "premiums": "transfer_window_premiums.json", "fresh": "backtest_2024_25.json"}
 FILES = [*(APP_DIR / x for x in BUNDLE), *(REPORT_DIR / x for x in REPORTS.values())]
 OOP_FITS = [f"fit_{k}" for k in rr.OOP_RECIPES]
 OOP_PCTS = sorted({f"oop_{rr.oop_col(k.lstrip('-'))}" for r in rr.OOP_RECIPES.values() for k in r})

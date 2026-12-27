@@ -384,6 +384,9 @@ def check_ui(g: Gates) -> list[dict]:
     page, proof = words(at), words(at.tabs[3])
     g.add("footer: three sources and the non-commercial disclaimer", all(x in page for x in ("FBref", "Transfermarkt", "Understat", "non-commercial", "not affiliated")), "shown", "shown")
     g.add("evidence tab: signal of the app beside the backtest figure, and what beat the model", all(x in proof for x in ("+0.098", "+0.072", "n = 80", "+0.158", "left out of these peers", "9% cheaper", "simple regression", "0.062", "not evaluated")), "all shown", "shown")
+    x = data.report("fresh")
+    figures = [f"{v['value']:+.3f}" for v in (x["main_test"]["result"]["mean_log"], x["second_test"]["result"], x["main_test"]["by_age_band"]["23-26"]["mean_log"], x["descriptive"]["outfield"]["stratified_difference"])]
+    g.add("evidence tab: the fresh 2024-25 test with its weak spots, from a report whose gates passed", all(f in proof for f in figures) and x["main_test"]["verdict"] in proof and x["gates"]["passed"] == x["gates"]["total"], f"{figures}, gates {x['gates']['passed']}/{x['gates']['total']}", "shown")
     runs, failed = 0, []
 
     def step(label: str) -> None:

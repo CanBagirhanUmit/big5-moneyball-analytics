@@ -2,7 +2,7 @@
 
 > **This is the original plan, kept as written before the work started.** It is not a description of the finished project: see [README.md](README.md) for that and [NOTES.md](NOTES.md) for the reasons. Main differences:
 >
-> - **Backtest cohorts:** no outcome after 30 June 2025 was used and only one-year outcomes were measured. `2024/25` picks to June 2026 and every `+2y` comparison below were **not evaluated**.
+> - **Backtest cohorts:** only one-year outcomes were measured. The main backtest uses no outcome after 30 June 2025. `2024/25` picks to June 2026 were tested later on their own (NOTES.md, Session 7). Every `+2y` comparison below was **not evaluated**.
 > - **Goalkeepers** were excluded here and later added with their own tables, roles and price model.
 > - **More sources:** injuries, career minutes, Understat shots, goalkeeper and team possession files.
 > - **Names:** `train_valuation.py` became `valuation_and_age_curves.py`, `backtest_moneyball.py` became `backtest_and_audit.py`, and `views/` became `src/workbench/`.

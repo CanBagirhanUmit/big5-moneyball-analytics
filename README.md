@@ -26,7 +26,7 @@ I tested extra information before trusting it, and kept what the results support
 
 **4. Checking if the signals actually hold up without peeking ahead.** Each season is judged with what was known on 30 June of its final year. Every season from 2020-21 on is priced by a model that was trained on earlier seasons only, and the code that prepares its data is blocked from reading future prices and transfers. The player clusters it uses are relearned inside each training window, because the stored ones were built from all seasons. Then I look at what happened to the price a year later, and compare each player with others of similar age and price. I also checked real transfer fees, winter against summer deals, and the cases the model gets wrong.
 
-**5. Turning it into a scouting workbench.** The [Streamlit app](https://big5-moneyball-analytics.streamlit.app) runs from a 4.67 MB bundle of prepared files and three small reports. It never opens the database, and the bundle contains no player's future price. It does hold contract dates from a July 2026 snapshot, which are shown on 2024-25 player cards and used in no calculation.
+**5. Turning it into a scouting workbench.** The [Streamlit app](https://big5-moneyball-analytics.streamlit.app) runs from a 4.67 MB bundle of prepared files and four small reports. It never opens the database, and the bundle contains no player's future price. It does hold contract dates from a July 2026 snapshot, which are shown on 2024-25 player cards and used in no calculation.
 
 | Tab | What you can do |
 |---|---|
@@ -58,6 +58,20 @@ I took the picks from 2020-21 to 2023-24 and checked their prices one year later
 
 **Young players are not a proven edge.** For *Favoured* players aged 22 or younger the result is +0.072, but the range runs from −0.068 to 0.217 with only **80** players. The backtest shows +0.257 for this age group, from **84** players. They were 0.75 years younger than their peers, which matters a lot at that age, and the interval of the median touches zero.
 
+### Did it hold up on a fresh season?
+
+The seasons above were also the ones I used while designing the app's signal. So I ran one more test: the 2024-25 picks against Transfermarkt prices of June 2026. I wrote the rules down and committed them before computing any result.
+
+| 2024-25 picks, one year later | Extra growth | Players | Verdict |
+|---|---|---|---|
+| Main test: *Strong Value* against similar players | **+0.100** (0.038 to 0.166) | 237 | Confirmed |
+| Second test: *Favoured* against the app's own peers | **+0.090** (0.032 to 0.151) | 225 | Confirmed |
+
+- **Still not a shopping list.** *Strong Value* players again lost to "buy every regular aged 22 or younger", by 0.233 (0.146 to 0.322).
+- **Not equally strong everywhere.** For ages 23 to 26 the result is undecided (+0.042, −0.088 to +0.168). The *Strong Value* players were also about 14% cheaper than their peers. A stricter comparison inside groups of the same age, price and position gives +0.061, and its range includes zero (−0.013 to +0.134).
+- **Most prices fell.** Only 24% of the *Strong Value* players were worth more a year later. The signal means "fell less than similar players" more often than "went up".
+- **For goalkeepers, still no.** The rank correlation is −0.03 (−0.21 to 0.15) over 113 cases.
+
 ### Is January a good time to buy?
 
 These figures come from paid deals between 2022-23 and 2024-25. They compare each fee with the player's listed price just before the deal.
@@ -77,8 +91,9 @@ These figures come from paid deals between 2022-23 and 2024-25. They compare eac
 
 - **A correct signal is not a profit.** Transfermarkt prices are crowd estimates. A hit means the crowd later moved towards the model.
 - **Fair value means "at this club".** Part of a player's value at an elite side comes from the side, and a buyer does not get that part.
-- **Three planned tests were never run.** The backtest uses nothing dated after **30 June 2025**, the end of the last season with player statistics. That rules out 2024-25 picks against June 2026 prices, and 2023-24 picks after two years. The third, 2022-23 picks after two years, was inside the cutoff: I only programmed one-year outcomes, so that one is an omission. The raw data has prices for all three, but I computed and examined no backtest results for them. One exception: a data spot check in `outputs/reports/warehouse_audit.json` lists the price one year later for three 2024-25 players (Salah, Haaland and Kane). No pick was scored against those prices, so the 2024-25 backtest is still to be run.
-- **The app's signal has not had a fresh test.** It was checked on the same seasons as the main backtest.
+- **Player statistics end at 2024-25.** That is the last full Opta season on FBref: on 20 January 2026, FBref removed its advanced statistics after Opta ended the data agreement. Without expected goals, passing and possession data, a 2025-26 season cannot be scored the same way. So 2025-26 is not a new season in this project. It serves only as an out-of-sample check of the 2024-25 picks against June 2026 prices.
+- **Two planned tests were never run:** the 2022-23 and 2023-24 picks after two years. The raw data has the prices, but I computed no results for them.
+- **The app's signal has had one fresh test.** It passed on 2024-25, but one season is not a track record.
 - **Some prices are out of date.** In 2024-25, **35 outfield regulars and 2 goalkeepers** had a listed price more than 180 days old. The app hides them by default, marks them when shown, and gives them no value signal.
 - **Possession data for 2024-25 is partial.** The match files stop on **2-3 February 2025**, so team possession and possession-adjusted defending for that season rest on matches up to then. Player totals cover the full season.
 - **One season breaks the 30 June rule.** 2019-20 finished late because of COVID, so its outfield totals include matches played after that date.
@@ -130,14 +145,14 @@ The raw files are not included. Place them under `data/raw/`:
 
 Install `requirements-dev.txt`, then run these modules in order with `python -m src.<name>`, using the Python of the virtual environment:
 
-`build_warehouse`, `roles_and_conversion`, `player_history`, `understat_shots`, `valuation_and_age_curves`, `league_calibration`, `history_ablation`, `understat_ablation`, `gk_pipeline`, `gk_valuation`, `team_possession_oop`, `ip_roles`, `backtest_and_audit`, `build_app_data`.
+`build_warehouse`, `roles_and_conversion`, `player_history`, `understat_shots`, `valuation_and_age_curves`, `league_calibration`, `history_ablation`, `understat_ablation`, `gk_pipeline`, `gk_valuation`, `team_possession_oop`, `ip_roles`, `backtest_and_audit`, `backtest_2024_25`, `build_app_data`.
 
 `build_warehouse` replaces the whole database, so every later step has to run again after it.
 
 </details>
 
 <details>
-<summary><b>The 342 automated checks</b> (they need the local database and raw files)</summary>
+<summary><b>The 367 automated checks</b> (they need the local database and raw files)</summary>
 
 Run each suite with `python -m src.<name>` after installing `requirements-dev.txt`.
 
@@ -148,7 +163,8 @@ Run each suite with `python -m src.<name>` after installing `requirements-dev.tx
 | `check_valuation` | 44 | Forward testing, future-data leaks, price ranges; also runs the two suites above |
 | `check_gk_and_oop` | 77 | Goalkeepers, possession adjustment, role recipes, unchanged tables |
 | `check_backtest` | 40 | Return signals, fees, winter discount, early workload |
-| `check_app` | 68 | Bundle matches the database and stays under 5 MB, app runs without the database, stale prices, fee rules, all four tabs |
+| `check_backtest_2024_25` | 24 | 2024-25 picks against June 2026 prices, rehearsal on published figures, unchanged predictions |
+| `check_app` | 69 | Bundle matches the database and stays under 5 MB, app runs without the database, stale prices, fee rules, all four tabs |
 
 One check deletes the later seasons, replaces the held-out prices with noise, and requires the fair values to stay the same. Run `check_warehouse` and `check_valuation` one after the other, because both write the same report.
 

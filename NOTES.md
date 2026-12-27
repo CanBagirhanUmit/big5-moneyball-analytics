@@ -546,7 +546,7 @@ The app and README now show these beside +0.158 and +0.257. They describe the sa
 
 The dossier now takes the current price for the winter figure and warns while it holds the June price. The error is that of the app's formula (0.79 and 0.92 times the price). Summer is not affected. The sales in the table are players who were sold, so their price path is not a forecast for others.
 
-**3. Cohorts of the plan that were not evaluated.** SPEC.md planned five comparisons. Two were run.
+**3. Cohorts of the plan that were not evaluated.** SPEC.md planned five comparisons. Two were run. *(State of Session 6. The 2024-25 picks have been tested since, see Session 7.)*
 
 | Picks | +1 year | +2 years |
 |---|---|---|
@@ -593,3 +593,34 @@ Rebuild with `python -m src.backtest_2024_25` (`--rehearse` runs the same code o
 
 - An effect of the usual size should show in the main test. The second test would miss a true +0.098 about one time in four.
 - The code was rehearsed on 2023-24, where it returns the published figures, and on 2024-25 with random numbers in place of the later prices.
+
+**Results.** Run once, from commit `3cc1483`, 24/24 gates. No rerun was needed.
+
+| Test | Mean, 95% interval | n | Verdict |
+|---|---|---|---|
+| Main: Strong Value against peers | +0.100 (0.038 to 0.166) | 237 | confirmed |
+| Second: Favoured against the app's peers | +0.090 (0.032 to 0.151) | 225 | confirmed |
+
+- **Robustness of the main test:** later prices of the last 60 days +0.137 (0.069 to 0.206, n = 212); missing later prices as -50% +0.102 (0.041 to 0.167); without Salah, Haaland and Kane +0.101 (0.040 to 0.167).
+- **The stale-price rule changed nothing.** None of the 35 players got a new price within the year, so they have no outcome either way. They are 35 of the 41 players without one. No Strong Value player is among the 41.
+- **Size.** The main test is below the published +0.158 and inside the range of the single seasons (+0.090 to +0.241). The app signal is close to its +0.098. Its five groups fall in the right order: +0.090, +0.084, +0.008, -0.066, -0.103.
+- **Balance.** The Strong Value players were 0.05 years older and 14% cheaper than their peers (log -0.145, against -0.09 in Session 4). Part of the main figure may come from that. With price, age, position, league, last year's price change and minutes held fixed, the Strong Value label is worth +0.070 (0.006 to 0.135). Inside season x age x price x position cells it is +0.061 (-0.013 to 0.134), which includes zero.
+- **By age:** up to 22 +0.265 (0.002 to 0.522, only 23 players), 23-26 +0.042 (-0.088 to 0.168), 27+ +0.107 (0.044 to 0.168).
+
+**Descriptive, all 1,392 outfield players with a later price.** Median -0.18 log, 25.7% rise.
+
+| Tier | n | Mean log return | Against season mean | Rising |
+|---|---|---|---|---|
+| Strong Value | 237 | -0.095 | +0.043 (-0.019 to 0.105) | 24.5% |
+| Moderate Value | 250 | -0.056 | +0.082 (0.023 to 0.146) | 30.8% |
+| Fairly Valued | 481 | -0.150 | -0.013 (-0.055 to 0.031) | 25.2% |
+| Moderate Overvalued | 192 | -0.178 | -0.040 (-0.103 to 0.027) | 22.9% |
+| Sell-High | 232 | -0.210 | -0.072 (-0.135 to -0.010) | 25.0% |
+
+- Rank correlation of gap and growth 0.10 (0.05 to 0.15). About 18% of a gap closes in the year (0.179, 0.113 to 0.244, all controls). Gap quintiles are monotone, tiers are not: Moderate Value beats Strong Value again.
+- **As a pick list it loses again** to everyone aged 22 or younger, by 0.233 (0.146 to 0.322). Against the simple regression the difference is -0.045 (-0.117 to 0.022), undecided. It beats cheap starters by 0.149 (0.071 to 0.223).
+- **By league every interval includes zero.** Ligue 1 +0.201, La Liga +0.131, Serie A +0.082, Bundesliga -0.075, Premier League -0.079 (23 to 87 value players each).
+- **Goalkeepers:** Spearman -0.03 (-0.21 to 0.15, n = 113). Still no usable signal.
+- Four figures equal those of 2020-21 to 2023-24 to three decimals (-0.233, +0.149, +0.082, -0.072). They were recomputed from the database and differ from the fourth or fifth decimal on: a coincidence, not a repeated sample.
+
+**Limits.** One season. Transfermarkt is a crowd estimate, so this shows the crowd moving towards the model, not profit. The newest price is from 5 June 2026, before the World Cup. The two-year outcomes of the 2022-23 and 2023-24 picks are still not evaluated.

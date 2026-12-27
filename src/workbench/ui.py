@@ -86,8 +86,9 @@ def report(name: str) -> dict:
 def signal_note() -> str:
     """What the app's own signal was worth, and why the backtest figure is another comparison."""
     e, m = evidence()["peer_signal"], report("backtest")["alpha_backtest"]["outfield"]["matched_controls"]["all"]
-    up, young, a = e["by_signal"][logic.UP], e["favoured_up_to_22"], m["mean_log"]
+    up, young, a, new = e["by_signal"][logic.UP], e["favoured_up_to_22"], m["mean_log"], report("fresh")["second_test"]["result"]
     return (f"**What this signal was worth:** from 2020-21 to 2023-24, players marked '{logic.UP}' grew {up['value']:+.3f} log points more in a year than the same five peers ({up['ci95'][0]:.3f} to {up['ci95'][1]:.3f}, n = {up['n']}). "
+            f"The fresh test on 2024-25 picks gave {new['value']:+.3f} ({new['ci95'][0]:.3f} to {new['ci95'][1]:.3f}, n = {new['n']}). "
             f"Up to age 22 it was {young['value']:+.3f} and undecided ({young['ci95'][0]:.3f} to {young['ci95'][1]:.3f}, n = {young['n']}). "
             f"The backtest figure of {a['value']:+.3f} is a different comparison: Strong Value players against peers the model did **not** call undervalued, who also cost more (the players were {-100 * math.expm1(m['balance_log_price']):.0f}% cheaper on average).")
 

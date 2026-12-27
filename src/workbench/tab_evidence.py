@@ -1,5 +1,7 @@
-"""Tab 4: what the signals are worth. Every number comes from the three report files and evidence.json."""
+"""Tab 4: what the signals are worth. Every number comes from the four report files and evidence.json."""
 from __future__ import annotations
+
+import math
 
 import pandas as pd
 import streamlit as st
@@ -16,6 +18,31 @@ BLIND = {"wages": "Wages", "contract years": "Contract history", "off-ball movem
 def numbers(t: pd.DataFrame, nd: int = 3) -> None:
     with st.expander("Table"):
         st.dataframe(t.rename(columns={"label": "Group", "value": "Estimate", "lo": "95% low", "hi": "95% high", "series": "Model"}).round(nd), hide_index=True)
+
+
+def fresh(o: dict, r: dict, c: dict) -> None:
+    """The season that was tested once, with rules fixed before: the same comparisons beside the earlier seasons."""
+    st.markdown("**One fresh season: 2024-25 picks at prices of June 2026.** The rules were written down before the run")
+    new, e = r["descriptive"]["outfield"], ui.evidence()["peer_signal"]
+    young, simple = "Strong Value vs every player <= 22", "Strong Value vs largest spreadsheet gap"
+    rows = {"Strong Value vs peers": (o["matched_controls"]["all"]["mean_log"], o["matched_controls"]["all"]["n"], r["main_test"]["result"]["mean_log"], r["main_test"]["result"]["n"]),
+            "Favoured vs the app's peers": (e["by_signal"][logic.UP], None, r["second_test"]["result"], None),
+            "Strong Value vs everyone up to 22": (o["strategy_differences"][young]["mean_log"], o["strategy_differences"][young]["n_a"], new["strategy_differences"][young]["mean_log"], new["strategy_differences"][young]["n_a"]),
+            "Strong Value vs simple regression": (o["strategy_differences"][simple]["mean_log"], o["strategy_differences"][simple]["n_a"], new["strategy_differences"][simple]["mean_log"], new["strategy_differences"][simple]["n_a"])}
+    s = {"2020-21 to 2023-24": pd.DataFrame([row(k, a, n) for k, (a, n, _, _) in rows.items()]), "2024-25, fresh": pd.DataFrame([row(k, b, n) for k, (_, _, b, n) in rows.items()])}
+    left, right = st.columns([3, 2])
+    with left:
+        ui.plot(charts.intervals(s, c, "Extra price growth in one year, log points", nd=3), "e_fresh_season", "2024-25 picks against the earlier seasons")
+        numbers(pd.concat([t.assign(series=k) for k, t in s.items()]))
+    m, x, mid = r["main_test"], r["second_test"]["result"], r["main_test"]["by_age_band"]["23-26"]["mean_log"]
+    strict = new["stratified_difference"]
+    with right:
+        st.markdown(f"- **Between similar players: {m['verdict']}.** Strong Value {m['result']['mean_log']['value']:+.3f}, players this app marks '{logic.UP}' {x['value']:+.3f}. Both intervals exclude zero.\n"
+                    f"- **As a buy list: still no.** Everyone up to 22 did better again.\n"
+                    f"- **Weaker spots.** Ages 23 to 26 are undecided ({mid['value']:+.3f}, {mid['ci95'][0]:.3f} to {mid['ci95'][1]:.3f}). The Strong Value players were {-100 * math.expm1(m['result']['balance_log_price']):.0f}% cheaper than their peers, "
+                    f"and a stricter comparison inside age, price and position groups includes zero ({strict['value']:+.3f}, {strict['ci95'][0]:.3f} to {strict['ci95'][1]:.3f}).\n"
+                    f"- One season, prices up to {pd.Timestamp(r['sample']['latest_outcome_date']):%d %B %Y}.")
+        st.caption("Player statistics end with 2024-25, the last full Opta season on FBref. 2025-26 serves only as this price check.")
 
 
 def alpha(o: dict, c: dict) -> None:
@@ -46,7 +73,7 @@ def alpha(o: dict, c: dict) -> None:
         y = o["strategy_differences"]["Strong Value vs largest spreadsheet gap"]["mean_log"]
         st.caption(f"**A simple regression also beats it:** the largest gaps of an age, position, league and minutes regression did better by {-y['value']:.3f} ({-y['ci95'][1]:.3f} to {-y['ci95'][0]:.3f}).")
         numbers(t)
-    st.caption(f"{o['with_outcome']:,} outfield signals, 2020-21 to 2023-24, price one year later. The test stops at prices of 30 June 2025: 2024-25 picks and two-year outcomes were planned but not evaluated. Transfermarkt prices are crowd estimates: this shows the crowd moving towards the model, not profit.")
+    st.caption(f"{o['with_outcome']:,} outfield signals, 2020-21 to 2023-24, price one year later. This part stops at prices of 30 June 2025; the 2024-25 picks are tested separately below. Two-year outcomes were planned but not evaluated. Transfermarkt prices are crowd estimates: this shows the crowd moving towards the model, not profit.")
 
 
 def winter(table: dict, c: dict) -> None:
@@ -120,6 +147,7 @@ def limits(b: dict) -> None:
 def render() -> None:
     b, c = ui.report("backtest"), ui.colours()
     alpha(b["alpha_backtest"]["outfield"], c)
+    fresh(b["alpha_backtest"]["outfield"], ui.report("fresh"), c)
     st.info(ui.gk_note(), icon="🧤")
     st.divider()
     winter(ui.report("premiums"), c)
