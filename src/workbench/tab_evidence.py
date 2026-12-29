@@ -55,12 +55,6 @@ def alpha(o: dict, c: dict) -> None:
         y = m["<=22"]
         st.caption(text("ev.young_note", n=y["n"], years=abs(y["balance_age_years"]), median=y["median_log"]["value"]))
         numbers(t)
-        st.markdown(text("ev.app_signal"))
-        e = ui.evidence()["peer_signal"]
-        t = pd.DataFrame([row(term(k), x) for k, x in e["by_signal"].items()] + [row(text("ev.signal_22", signal=term(logic.UP)), e["favoured_up_to_22"])])
-        ui.plot(charts.intervals({text("ev.against_app"): t}, c, text("ev.growth_axis"), nd=3), "e_signal", text("ev.signal_alt"))
-        st.caption(ui.signal_note())
-        numbers(t)
     with right:
         st.markdown(text("ev.alpha_no"))
         s = o["strategies"]
@@ -72,6 +66,16 @@ def alpha(o: dict, c: dict) -> None:
         y = o["strategy_differences"]["Strong Value vs largest spreadsheet gap"]["mean_log"]
         st.caption(text("ev.regression_wins", v=-y["value"], lo=-y["ci95"][1], hi=-y["ci95"][0]))
         numbers(t)
+    st.markdown(text("ev.app_signal"))
+    e = ui.evidence()["peer_signal"]
+    t = pd.DataFrame([row(term(k), x) for k, x in e["by_signal"].items()] + [row(text("ev.signal_22", signal=term(logic.UP)), e["favoured_up_to_22"])])
+    left, right = st.columns([1.3, 1])
+    with left:
+        ui.plot(charts.intervals({text("ev.against_app"): t}, c, text("ev.growth_axis"), nd=3), "e_signal", text("ev.signal_alt"))
+    with right:
+        st.markdown(ui.signal_note())
+        st.markdown(text("ev.signal_short"))
+    numbers(t)
     st.caption(text("ev.alpha_note", n=o["with_outcome"]))
 
 

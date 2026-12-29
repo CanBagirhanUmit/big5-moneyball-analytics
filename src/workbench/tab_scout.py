@@ -36,57 +36,64 @@ def filters(d: pd.DataFrame, gk: bool) -> tuple[pd.DataFrame, str | None]:
             unpriced = st.toggle(i18n.plural("scout.unpriced", k), key="s_unpriced", help=text("scout.unpriced_help"))
         q = q[q["mv_entry_eur"].le(budget * 1e6) | (q["mv_entry_eur"].isna() if k and unpriced else False)]
     if n := int(q["stale"].sum()):
-        st.caption(i18n.plural("scout.stale_hidden" if fresh else "scout.stale_shown", n))
+        c.caption(i18n.plural("scout.stale_hidden" if fresh else "scout.stale_shown", n))
     return q[~q["stale"]] if fresh else q, group
 
 
 def role_layers(q: pd.DataFrame, group: str | None, gk: bool) -> tuple[pd.DataFrame, dict[str, str]]:
-    """Applies the layers that are switched on. Returns the rows with `score` and the extra fit columns to show."""
-    extra, by = {}, []
-    with st.container(border=True):
-        st.markdown(text("scout.layer1"))
-        a, b, c, e = st.columns([3, 1.5, 3, 1.5])
-        ips = logic.group_roles("GK") if gk else {k: v for g in ([group] if group else ui.POSITIONS) for k, v in logic.group_roles(g).items()}
-        ip_col = a.selectbox(text("scout.ip_role"), [ui.ANY, *ips], format_func=i18n.names([ui.ANY, *ips], lambda k: term(ips[k]) if k else text("scout.any")), key=f"s_ip_{gk}_{group}") or None
-        ip_min = b.slider(text("scout.min_fit"), 0, 100, 60, 5, key="s_ip_min", disabled=ip_col is None)
-        g = group or next((g for g in ui.POSITIONS if ip_col in logic.group_roles(g)), None)
-        oops = logic.oop_roles("GK" if gk else logic.macro_of(g))
-        oop_col = c.selectbox(text("scout.oop_role"), [ui.ANY, *oops], format_func=i18n.names([ui.ANY, *oops], lambda k: term(oops[k]) if k else text("scout.any")), key=f"s_oop_{gk}_{g}") or None
-        oop_min = e.slider(text("scout.min_fit") + " ", 0, 100, 60, 5, key="s_oop_min", disabled=oop_col is None)
-        for col, low, names in ((ip_col, ip_min, ips), (oop_col, oop_min, oops)):
-            if col:
-                q, extra[col] = q[q[col].ge(low)], f"{names[col]} fit"
-                by.append(col)
-    if not gk:
+    """Applies the layers that are switched on. Returns the rows with `score` and the extra fit columns to show.
+    The layers start closed, so a caption below them names whatever is switched on."""
+    extra, by, active = {}, [], []
+    with st.expander(text("scout.layers")):
         with st.container(border=True):
-            st.markdown(text("scout.layer2"))
-            a, b = st.columns([4, 1.5])
-            clusters = sorted(q["cluster"].dropna().unique()) if len(q) else []
-            chosen = a.multiselect(text("scout.cluster"), clusters, format_func=i18n.names(clusters), placeholder=text("scout.all_clusters"), key="s_cluster")
-            p = b.slider(text("scout.membership"), 0.0, 1.0, 0.0, 0.05, key="s_cluster_p", disabled=not chosen, help=text("scout.membership_help"))
-            if chosen:
-                q = q[q["cluster"].isin(chosen) & q["cluster_prob"].ge(p)]
-        with st.container(border=True):
-            if st.toggle(text("scout.layer3"), key="s_custom"):
-                keys = [k for k, r in rr.ROLES.items() if group in (None, r["group"])]
-                start = ip_col[4:] if ip_col else keys[0]
-                st.session_state.setdefault(f"s_base_{group}_{start}", start)
-                base = st.selectbox(text("scout.base_role"), keys, format_func=i18n.names(keys, lambda k: f"{term(rr.ROLES[k]['label'])} ({term(ui.POSITIONS[rr.ROLES[k]['group']])})"), key=f"s_base_{group}_{start}")
-                recipe = rr.ROLES[base]["weights"]
-                others = [m for x in rr.METRICS for m in (x, f"-{x}") if x not in {r.lstrip("-") for r in recipe}]
-                more = st.multiselect(text("scout.add_metrics"), others, format_func=i18n.names(others, ui.metric_label), key=f"s_more_{base}")
-                cols, weights = st.columns(3), {}
-                for i, m in enumerate([*recipe, *more]):
-                    weights[m] = cols[i % 3].slider(ui.metric_label(m), 0, 100, round(100 * recipe.get(m, 0.1)), 5, key=f"s_w_{base}_{m}")
-                st.caption(text("scout.weights_note"))
-                n, own = len(q), rr.ROLES[base]["group"]
-                q = q.assign(custom=logic.custom_fit(q, own, weights))
-                q = q[q["custom"].notna()]
-                if sum(weights.values()) and n > len(q):
-                    st.info(text("scout.only_position", position=term(ui.POSITIONS[own]), n=n - len(q)), icon="ℹ️")
-                extra, by = {"custom": "Custom fit"} | ({f"fit_{base}": "Template fit"} if f"fit_{base}" not in extra else {}) | extra, ["custom"]
-                if not sum(weights.values()):
-                    st.warning(text("scout.zero_weights"))
+            st.markdown(text("scout.layer1"))
+            a, b, c, e = st.columns([3, 1.5, 3, 1.5])
+            ips = logic.group_roles("GK") if gk else {k: v for g in ([group] if group else ui.POSITIONS) for k, v in logic.group_roles(g).items()}
+            ip_col = a.selectbox(text("scout.ip_role"), [ui.ANY, *ips], format_func=i18n.names([ui.ANY, *ips], lambda k: term(ips[k]) if k else text("scout.any")), key=f"s_ip_{gk}_{group}") or None
+            ip_min = b.slider(text("scout.min_fit"), 0, 100, 60, 5, key="s_ip_min", disabled=ip_col is None)
+            g = group or next((g for g in ui.POSITIONS if ip_col in logic.group_roles(g)), None)
+            oops = logic.oop_roles("GK" if gk else logic.macro_of(g))
+            oop_col = c.selectbox(text("scout.oop_role"), [ui.ANY, *oops], format_func=i18n.names([ui.ANY, *oops], lambda k: term(oops[k]) if k else text("scout.any")), key=f"s_oop_{gk}_{g}") or None
+            oop_min = e.slider(text("scout.min_fit") + " ", 0, 100, 60, 5, key="s_oop_min", disabled=oop_col is None)
+            for col, low, names in ((ip_col, ip_min, ips), (oop_col, oop_min, oops)):
+                if col:
+                    q, extra[col] = q[q[col].ge(low)], f"{names[col]} fit"
+                    by.append(col)
+                    active.append(text("scout.active_role", role=term(names[col]), fit=low))
+        if not gk:
+            with st.container(border=True):
+                st.markdown(text("scout.layer2"))
+                a, b = st.columns([4, 1.5])
+                clusters = sorted(q["cluster"].dropna().unique()) if len(q) else []
+                chosen = a.multiselect(text("scout.cluster"), clusters, format_func=i18n.names(clusters), placeholder=text("scout.all_clusters"), key="s_cluster")
+                p = b.slider(text("scout.membership"), 0.0, 1.0, 0.0, 0.05, key="s_cluster_p", disabled=not chosen, help=text("scout.membership_help"))
+                if chosen:
+                    q = q[q["cluster"].isin(chosen) & q["cluster_prob"].ge(p)]
+                    active.append(text("scout.active_cluster", list=", ".join(map(term, chosen))) + (text("scout.active_member", p=p) if p else ""))
+            with st.container(border=True):
+                if st.toggle(text("scout.layer3"), key="s_custom"):
+                    keys = [k for k, r in rr.ROLES.items() if group in (None, r["group"])]
+                    start = ip_col[4:] if ip_col else keys[0]
+                    st.session_state.setdefault(f"s_base_{group}_{start}", start)
+                    base = st.selectbox(text("scout.base_role"), keys, format_func=i18n.names(keys, lambda k: f"{term(rr.ROLES[k]['label'])} ({term(ui.POSITIONS[rr.ROLES[k]['group']])})"), key=f"s_base_{group}_{start}")
+                    active.append(text("scout.active_custom", role=term(rr.ROLES[base]["label"])))
+                    recipe = rr.ROLES[base]["weights"]
+                    others = [m for x in rr.METRICS for m in (x, f"-{x}") if x not in {r.lstrip("-") for r in recipe}]
+                    more = st.multiselect(text("scout.add_metrics"), others, format_func=i18n.names(others, ui.metric_label), key=f"s_more_{base}")
+                    cols, weights = st.columns(3), {}
+                    for i, m in enumerate([*recipe, *more]):
+                        weights[m] = cols[i % 3].slider(ui.metric_label(m), 0, 100, round(100 * recipe.get(m, 0.1)), 5, key=f"s_w_{base}_{m}")
+                    st.caption(text("scout.weights_note"))
+                    n, own = len(q), rr.ROLES[base]["group"]
+                    q = q.assign(custom=logic.custom_fit(q, own, weights))
+                    q = q[q["custom"].notna()]
+                    if sum(weights.values()) and n > len(q):
+                        st.info(text("scout.only_position", position=term(ui.POSITIONS[own]), n=n - len(q)), icon="ℹ️")
+                    extra, by = {"custom": "Custom fit"} | ({f"fit_{base}": "Template fit"} if f"fit_{base}" not in extra else {}) | extra, ["custom"]
+                    if not sum(weights.values()):
+                        st.warning(text("scout.zero_weights"))
+    if active:
+        st.caption(text("scout.active", list=" · ".join(active)))
     score = q[by].mean(axis=1) if by else q["ip_role_fit"]
     return q.assign(score=score).sort_values(["score", "min"], ascending=False, na_position="last"), extra
 
@@ -132,7 +139,8 @@ def render() -> None:
     season = b.selectbox(text("ui.season"), data.SEASONS, format_func=data.season_label, key="s_season", width=160)
     kind = ui.POOLS[pool]
     gk, d = kind == "gk", ui.frame(kind, season)
-    q, group = filters(d, gk)
+    with st.container():                                       # one fixed slot: a toggle that appears in it would otherwise move the expander below and close it
+        q, group = filters(d, gk)
     if gk:
         st.info(ui.gk_note(), icon="🧤")
         if season < 2020:

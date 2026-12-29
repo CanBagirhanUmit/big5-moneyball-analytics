@@ -53,10 +53,10 @@ EN = {
     "ui.poss_note": "{club} had {poss:.0f}% of the ball (touch share)",
     "ui.poss_partial": "; {season} is a partial season, matches up to {date}",
     "ui.alpha_note": "The value signal is a **tie-breaker between similar players**, not a buy list. As a stand-alone pick list it lost to simply buying everyone aged 22 or younger (tab 4).",
-    "ui.signal_note": "**What this signal was worth:** from 2020-21 to 2023-24, players marked '{signal}' grew {up:+.3f} log points more in a year than the same five peers ({up_lo:.3f} to {up_hi:.3f}, n = {up_n}). "
-                      "The fresh test on 2024-25 picks gave {new:+.3f} ({new_lo:.3f} to {new_hi:.3f}, n = {new_n}). "
-                      "Up to age 22 it was {young:+.3f} and undecided ({young_lo:.3f} to {young_hi:.3f}, n = {young_n}). "
-                      "The backtest figure of {back:+.3f} is a different comparison: Strong Value players against peers the model did **not** call undervalued, who also cost more (the players were {cheaper:.0f}% cheaper on average).",
+    "ui.signal_note": "- **What this signal was worth:** from 2020-21 to 2023-24, players marked '{signal}' grew {up:+.3f} log points more in a year than the same five peers ({up_lo:.3f} to {up_hi:.3f}, n = {up_n}). "
+                      "Up to age 22 it was {young:+.3f} and undecided ({young_lo:.3f} to {young_hi:.3f}, n = {young_n}).\n"
+                      "- **The fresh test on 2024-25 picks** gave {new:+.3f} ({new_lo:.3f} to {new_hi:.3f}, n = {new_n}).\n"
+                      "- **The backtest figure of {back:+.3f}** is a different comparison: Strong Value players against peers the model did **not** call undervalued, who also cost more (the players were {cheaper:.0f}% cheaper on average).",
     "ui.gk_note": "**Goalkeeper prices: context only.** The valuation gap had no measurable out-of-sample link to next year's price (Spearman {rho:.2f}, n = {rho_n}), so no value signal is shown. "
                   "Shot-stopping repeats poorly too: PSxG+/- correlates {psxg:.2f} with next season, passing style {launch:.2f}.",
     # charts
@@ -89,6 +89,12 @@ EN = {
     "scout.stale_hidden.many": "{n} players with a stale price hidden.",
     "scout.stale_shown.one": "{n} player with a stale price shown with a ⚠ badge and no value signal.",
     "scout.stale_shown.many": "{n} players with a stale price shown with a ⚠ badge and no value signal.",
+    "scout.layers": "Tactical role & cluster filters (Layers 1–3)",
+    "scout.active": "**Active role filters:** {list}",
+    "scout.active_role": "{role} (fit {fit}+)",
+    "scout.active_cluster": "Cluster: {list}",
+    "scout.active_member": " (membership {p:.2f}+)",
+    "scout.active_custom": "Custom role based on {role}",
     "scout.layer1": "**Layer 1: tactical preset** (in possession × out of possession)",
     "scout.ip_role": "In-possession role",
     "scout.oop_role": "Out-of-possession role",
@@ -267,6 +273,7 @@ EN = {
     "ev.alpha_alt": "Matched-peer alpha by age band",
     "ev.young_note": "The youngest group is small (n = {n}) and its players are {years:.2f} years younger than their peers, which helps them. Its median ({median:+.2f}) has an interval that touches zero.",
     "ev.app_signal": "**The signal of this app is weaker,** because its five peers can be undervalued too",
+    "ev.signal_short": "**In short:** a tie-breaker between similar players, with a smaller edge than the backtest figure, and not a buy list.",
     "ev.signal_22": "{signal}, up to 22",
     "ev.against_app": "Against the app's peers",
     "ev.signal_alt": "Price growth by value signal of the app",
@@ -371,10 +378,10 @@ TR = {
     "ui.poss_note": "{club}: topla oynama oranı %{poss:.0f} (topla temas payına göre)",
     "ui.poss_partial": "; {season} sezonunun verisi eksik, son maç tarihi {date}",
     "ui.alpha_note": "Değer sinyali **birbirine benzeyen oyuncular arasında seçim yapmaya yarar**, alım listesi değildir. Tek başına alım listesi olarak kullanıldığında, 22 yaş ve altındaki herkesi almaktan daha kötü sonuç verdi (4. sekme).",
-    "ui.signal_note": "**Bu sinyal ne kadar işe yaradı?** 2020-21'den 2023-24'e kadar '{signal}' işaretli oyuncuların değeri, bir yılda aynı beş emsaline göre {up:+.3f} log puan daha fazla arttı ({up_lo:.3f} ile {up_hi:.3f} arası, n = {up_n}). "
-                      "2024-25 seçimleriyle yapılan yeni testin sonucu {new:+.3f} oldu ({new_lo:.3f} ile {new_hi:.3f} arası, n = {new_n}). "
-                      "22 yaş ve altında sonuç {young:+.3f}, ama kesin değil ({young_lo:.3f} ile {young_hi:.3f} arası, n = {young_n}). "
-                      "Geriye dönük testteki {back:+.3f} ise başka bir karşılaştırmadır: Güçlü Değer grubunu, modelin ucuz **bulmadığı** ve zaten daha pahalı olan emsallerle kıyaslar (gruptaki oyuncular ortalama %{cheaper:.0f} daha ucuzdu).",
+    "ui.signal_note": "- **Bu sinyal ne kadar işe yaradı?** 2020-21'den 2023-24'e kadar '{signal}' işaretli oyuncuların değeri, bir yılda aynı beş emsaline göre {up:+.3f} log puan daha fazla arttı ({up_lo:.3f} ile {up_hi:.3f} arası, n = {up_n}). "
+                      "22 yaş ve altında sonuç {young:+.3f}, ama kesin değil ({young_lo:.3f} ile {young_hi:.3f} arası, n = {young_n}).\n"
+                      "- **2024-25 seçimleriyle yapılan yeni testin** sonucu {new:+.3f} oldu ({new_lo:.3f} ile {new_hi:.3f} arası, n = {new_n}).\n"
+                      "- **Geriye dönük testteki {back:+.3f}** ise başka bir karşılaştırmadır: Güçlü Değer grubunu, modelin ucuz **bulmadığı** ve zaten daha pahalı olan emsallerle kıyaslar (gruptaki oyuncular ortalama %{cheaper:.0f} daha ucuzdu).",
     "ui.gk_note": "**Kaleci değerleri yalnızca bilgi amaçlıdır.** Değerleme farkının, modelin görmediği veride ertesi yılın piyasa değeriyle ölçülebilir bir ilişkisi çıkmadı (Spearman {rho:.2f}, n = {rho_n}); bu yüzden değer sinyali gösterilmiyor. "
                   "Kurtarış performansı da sezondan sezona pek tekrarlanmıyor: ertesi sezonla korelasyon PSxG+/- için {psxg:.2f}, pas stili için {launch:.2f}.",
     # charts
@@ -407,6 +414,12 @@ TR = {
     "scout.stale_hidden.many": "Piyasa değeri güncel olmayan {n} oyuncu gizlendi.",
     "scout.stale_shown.one": "Piyasa değeri güncel olmayan {n} oyuncu ⚠ işaretiyle ve değer sinyali olmadan gösteriliyor.",
     "scout.stale_shown.many": "Piyasa değeri güncel olmayan {n} oyuncu ⚠ işaretiyle ve değer sinyali olmadan gösteriliyor.",
+    "scout.layers": "Taktik rol ve küme filtreleri (1–3. katmanlar)",
+    "scout.active": "**Etkin rol filtreleri:** {list}",
+    "scout.active_role": "{role} (uyum {fit}+)",
+    "scout.active_cluster": "Küme: {list}",
+    "scout.active_member": " (üyelik {p:.2f}+)",
+    "scout.active_custom": "Özel rol, temeli {role}",
     "scout.layer1": "**1. katman: hazır taktik roller** (toplu oyun × topsuz oyun)",
     "scout.ip_role": "Toplu oyundaki rol",
     "scout.oop_role": "Topsuz oyundaki rol",
@@ -585,6 +598,7 @@ TR = {
     "ev.alpha_alt": "Yaş grubuna göre emsallerin üzerindeki getiri",
     "ev.young_note": "En genç grup küçük (n = {n}) ve oyuncuları emsallerinden {years:.2f} yaş daha genç; bu da işlerine yarıyor. Medyanın ({median:+.2f}) güven aralığı sıfıra değiyor.",
     "ev.app_signal": "**Bu uygulamadaki sinyal daha zayıf,** çünkü beş emsalin kendisi de ucuz kalmış olabilir",
+    "ev.signal_short": "**Kısacası:** benzer oyuncular arasında seçim yapmaya yarar, avantajı geriye dönük testteki rakamdan küçüktür ve alım listesi değildir.",
     "ev.signal_22": "{signal}, 22 ve altı",
     "ev.against_app": "Uygulamadaki emsallere göre",
     "ev.signal_alt": "Uygulamanın değer sinyaline göre değer artışı",

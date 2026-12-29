@@ -104,7 +104,8 @@ def valuation(kind: str, season: int, d: pd.DataFrame, r: pd.Series) -> None:
             if not r["stale"]:
                 if pd.notna(r["peer_edge_pct"]):
                     st.markdown(text("dossier.edge_higher" if r["peer_edge"] > 0 else "dossier.edge_lower", signal=term(r["signal"]), edge=abs(r["peer_edge_pct"])))
-            st.caption(ui.signal_note() + " " + text("ui.alpha_note"))
+            st.caption(ui.signal_note())
+            st.caption(text("ui.alpha_note"))
             st.caption(text("dossier.at_club"))
         else:
             st.caption(text("dossier.gk_model"))
